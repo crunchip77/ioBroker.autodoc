@@ -77,7 +77,8 @@ Configure the instance in **ioBroker Admin** (basics, manual notes, advanced, no
 | `getExportMeta` | timestamps, HTML URLs, SHA-256 `hashes`, `hasContextPack` |
 | `getRoomBrief` | optional payload `Wohnzimmer` or `{ room: 'Wohnzimmer' }` → `{ result, query, items }` |
 | `getForumCard` | **string** (forum plaintext; jsonConfig) |
-| `generateNow` / `getStatus` / `cancelScriptSourceAi` | as before |
+| `generateNow` | `{ result: 'ok' }` or `{ result: 'error', error: 'forbidden' }` if `obj.user` is set and that user lacks group **object.write**. No `user` (older controller / script / adapter) → same as before |
+| `getStatus` / `cancelScriptSourceAi` | as before |
 
 ### Media, Redis, and state storage (short)
 
@@ -228,7 +229,7 @@ h2 { border-bottom-color: var(--link); }
 
 - **Mermaid:** removed auto host topology (`autoMermaidHostGraph`). Manual diagram is **opt-in** (`enableManualMermaid`); existing instances that already have diagram text keep it until they turn the option off. `io-package.json` no longer defaults the flag to `false` (that would wipe diagrams on Git/npm upgrade).
 - **Context-Pack:** each generate writes compact `autodoc-context.json` under `/files/` (inventory, delta, rooms, forum card, maintenance gaps). Full model stays `autodoc-latest.json`.
-- **`sendTo`:** `getContextPack`, `getExportMeta`, `getRoomBrief` (plus existing `generateNow` / `getStatus` / `getForumCard`). No ACL yet — that is the next step.
+- **`sendTo`:** `getContextPack`, `getExportMeta`, `getRoomBrief` (plus existing `generateNow` / `getStatus` / `getForumCard`). `generateNow` checks the sender when js-controller ≥ 7.2.5 sets `obj.user` (needs group object.write); older controllers / scripts unchanged. js-controller minimum stays ≥ 6.0.11.
 
 ### 0.9.48 (2026-09-22)
 

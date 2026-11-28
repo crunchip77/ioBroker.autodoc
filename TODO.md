@@ -99,7 +99,7 @@ Ein Paket nach dem anderen. Begründung: [PLAN — Plattform](PLAN.md#plattform-
 
 - [x] **1 — Context-Pack** — `autodoc-context.json` unter `/files/` (Inventar-Kurz, Delta, Raum-/Gäste-Kurz, Forum-Karte, Lücken). `autodoc-latest.json` bleibt Vollmodell.
 - [x] **2 — `sendTo`-API** — `getContextPack`, `getExportMeta`, `getRoomBrief` (neben `generateNow` / `cancelScriptSourceAi` / `getStatus` / `getForumCard`).
-- [ ] **3 — `sendTo`-Absender** — wo Controller **≥ 7.2.5** den User setzt: `generateNow` nur mit passenden Rechten; ältere Controller unverändert.
+- [x] **3 — `sendTo`-Absender** — wo Controller **≥ 7.2.5** den User setzt: `generateNow` nur mit Gruppenrecht **object.write**; ohne `obj.user` unverändert. Minimum js-controller bleibt ≥ 6.0.11.
 - [ ] **4 — React-Instanz** — [§ 3.2](#admin-react)
 - [ ] **5 — KI über `system.ai` / `@iobroker/ai-core`** — Credential system \| manuell; bestehende Provider (Ollama/Groq/Anthropic) an den Stack, nicht wegwerfen. AutoDoc bleibt Batch-Doku.
 - [ ] **6 — Skript-KI** — zuerst `common.desc` / Editor-Kommentare; `common.source` nur Lücken. Blockly nur Label. Variante B weiter an Backup.

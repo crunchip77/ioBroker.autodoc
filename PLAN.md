@@ -74,7 +74,8 @@ Produkt-Roadmap lebt in **TODO/PLAN**, nicht als GitHub-Issue-Kopie.
 | npm **0.9.48** + Provenance; **latest**-Liste | ✅ |
 | **stable**-Liste | ⬜ zurückgestellt — [TODO § 2](TODO.md#prozess) |
 | Context-Pack (`autodoc-context.json`) | ✅ Datei pro Lauf |
-| `sendTo` Lesen (`getContextPack` / Meta / Raum) | ✅; Absender-Rechte noch offen |
+| `sendTo` Lesen (`getContextPack` / Meta / Raum) | ✅ |
+| `sendTo` `generateNow` Absender | ✅ User nur wenn Controller ihn setzt (`object.write`) |
 | React, `system.ai`, DM, `common.custom` | ⬜ [TODO § 3](TODO.md#naechste-features) |
 | Backup / KI-B | ⬜ zurückgestellt |
 

@@ -21,6 +21,7 @@ const AiEnhancer = require('./lib/aiEnhancer');
 const { buildForumCard } = require('./lib/forumCard');
 const { buildContextPack } = require('./lib/contextPack');
 const { parseContextPackJson, findRoomBrief, buildExportMeta } = require('./lib/sendToReadApi');
+const { normalizeMessageUser, groupsAllowObjectWrite } = require('./lib/sendToSenderAcl');
 const { localizeCompareSummary } = require('./lib/docChangeFormat');
 
 /** Large exports live under adapter /files only; `documentation.*` body states use placeholders (see below). */
@@ -1292,6 +1293,31 @@ class Autodoc extends utils.Adapter {
 			await this.setStateAsync('action.cancelScriptSourceAi', { val: false, ack: true });
 		}
 	}
+
+	/**
+	 * generateNow: ohne obj.user wie bisher erlauben; mit User nur bei object.write.
+	 *
+	 * @param {object} obj sendTo-Nachricht
+	 * @returns {Promise<boolean>} true = Lauf starten
+	 */
+	async senderMayGenerateNow(obj) {
+		const userId = normalizeMessageUser(obj);
+		if (!userId) {
+			return true;
+		}
+		try {
+			const view = await this.getObjectViewAsync('system', 'group', {
+				startkey: 'system.group.',
+				endkey: 'system.group.\u9999',
+			});
+			const groups = (view && Array.isArray(view.rows) ? view.rows : []).map(row => row && row.value);
+			return groupsAllowObjectWrite(userId, groups);
+		} catch (err) {
+			this.log.warn(`generateNow ACL: ${err.message}`);
+			return false;
+		}
+	}
+
 	/**
 	 * Handle sendTo messages — jsonConfig, scripts, MCP: generateNow, getStatus, getForumCard,
 	 * getContextPack, getExportMeta, getRoomBrief (kein eigenes MCP).
@@ -1304,6 +1330,15 @@ class Autodoc extends utils.Adapter {
 		}
 
 		if (obj.command === 'generateNow') {
+			const allowed = await this.senderMayGenerateNow(obj);
+			if (!allowed) {
+				const userId = normalizeMessageUser(obj);
+				this.log.warn(`generateNow denied for ${userId} (needs group object.write)`);
+				if (obj.callback) {
+					this.sendTo(obj.from, obj.command, { result: 'error', error: 'forbidden' }, obj.callback);
+				}
+				return;
+			}
 			this.log.info('Generate-now requested via sendTo');
 			if (obj.callback) {
 				this.sendTo(obj.from, obj.command, { result: 'ok' }, obj.callback);
