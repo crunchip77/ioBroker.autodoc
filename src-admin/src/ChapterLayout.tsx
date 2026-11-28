@@ -25,13 +25,6 @@ const HIDDEN_ATTR: Record<Profile, string> = {
 	onboarding: 'onboardingHiddenChaptersJson',
 };
 
-function asProfile(raw: unknown): Profile {
-	if (raw === 'user' || raw === 'onboarding' || raw === 'admin') {
-		return raw;
-	}
-	return 'admin';
-}
-
 /**
  * jsonConfig-Custom: Kapitel per Liste sortieren und ein-/ausblenden.
  * Speichert weiter die JSON-Strings in native (ein Schema, kein zweites Feld).
@@ -44,15 +37,17 @@ export default class ChapterLayout extends ConfigGeneric<ConfigGenericProps, Con
 	}
 
 	profile(): Profile {
-		const schema = this.props.schema as { profile?: unknown };
-		return asProfile(schema && schema.profile);
+		const attr = this.props.attr || '';
+		if (attr.startsWith('user')) {
+			return 'user';
+		}
+		if (attr.startsWith('onboarding')) {
+			return 'onboarding';
+		}
+		return 'admin';
 	}
 
 	hiddenAttr(): string {
-		const schema = this.props.schema as { hiddenAttr?: unknown };
-		if (typeof schema.hiddenAttr === 'string' && schema.hiddenAttr) {
-			return schema.hiddenAttr;
-		}
 		return HIDDEN_ATTR[this.profile()];
 	}
 

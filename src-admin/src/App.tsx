@@ -86,16 +86,12 @@ export default class App extends GenericApp<GenericAppProps, AppState> {
 								data={this.state.data}
 								originalData={this.state.originalData}
 								onError={() => {}}
-								schema={
-									{
-										url: '',
-										i18n: true,
-										name: 'AutodocSet/Components/ChapterLayout',
-										type: 'custom',
-										profile: 'admin',
-										hiddenAttr: 'adminHiddenChaptersJson',
-									} as ConfigGenericProps['schema']
-								}
+								schema={{
+									url: '',
+									i18n: true,
+									name: 'AutodocSet/Components/ChapterLayout',
+									type: 'custom',
+								}}
 								onChange={data => this.setState({ data: data as Record<string, string> })}
 							/>
 						</div>
