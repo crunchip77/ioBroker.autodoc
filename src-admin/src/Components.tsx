@@ -1,10 +1,42 @@
+import AdvancedSettings from './AdvancedSettings';
+import AiSettings from './AiSettings';
+import BasicSettings from './BasicSettings';
 import ChapterLayout from './ChapterLayout';
 import CustomDocSections from './CustomDocSections';
+import ForumCard from './ForumCard';
 import GenerateStatus from './GenerateStatus';
+import HtmlAppearance from './HtmlAppearance';
 import HtmlStyling from './HtmlStyling';
 import ManualDocs from './ManualDocs';
 import NotesTable from './NotesTable';
+import NotifySettings from './NotifySettings';
 
 // Named exports: Admin 8 sucht AutodocSet/Components/<Name> in den ESM-Exports, nicht nur im default-Objekt.
-export { ChapterLayout, CustomDocSections, GenerateStatus, HtmlStyling, ManualDocs, NotesTable };
-export default { ChapterLayout, CustomDocSections, GenerateStatus, HtmlStyling, ManualDocs, NotesTable };
+export {
+	AdvancedSettings,
+	AiSettings,
+	BasicSettings,
+	ChapterLayout,
+	CustomDocSections,
+	ForumCard,
+	GenerateStatus,
+	HtmlAppearance,
+	HtmlStyling,
+	ManualDocs,
+	NotesTable,
+	NotifySettings,
+};
+export default {
+	AdvancedSettings,
+	AiSettings,
+	BasicSettings,
+	ChapterLayout,
+	CustomDocSections,
+	ForumCard,
+	GenerateStatus,
+	HtmlAppearance,
+	HtmlStyling,
+	ManualDocs,
+	NotesTable,
+	NotifySettings,
+};

@@ -121,6 +121,8 @@ jsonConfig bleibt bis Cutover die laufende UI. [PLAN](PLAN.md#admin-ui-react-zie
 - [x] Adapter-/Raum-Notizen und Ausblend-Listen in jsonConfig (`type: custom`) — gleiche native-Arrays
 - [x] HTML-Schrift/CSS als React-Widget (Vorschau + Presets; `htmlFontStack` / `htmlExtraCss`)
 - [x] Tab „Meine Dokumentation“: Projekt/Gäste/Mermaid/Kurzzeilen als `ManualDocs` (gleiche native-Felder)
+- [x] Tab „Erweitert“: Filter/URL/Score/PDF als `AdvancedSettings`
+- [x] Restliche Instanz-Tabs als Custom-Widgets (Basic, Forum-Karte, HTML-Aussehen, Notify, KI; API-Key bleibt jsonConfig-password)
 - [ ] i18n: Keys aus `admin/i18n` wiederverwenden
 - [ ] Nicht im selben Schritt: MCP-Server, Asset-Upload
 

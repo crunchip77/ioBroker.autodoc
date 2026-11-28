@@ -115,6 +115,26 @@ export default class ManualDocs extends ConfigGeneric<ConfigGenericProps, Config
 						{this.field('guestHelpNote', 'man_guest_help', 'man_guest_help_help', disabled, { rows: 4 })}
 						{this.field('homeRoutinesNote', 'man_routines', 'man_routines_help', disabled, { rows: 4 })}
 						{this.field('ownerPlaybookNote', 'man_playbook', 'man_playbook_help', disabled, { rows: 4 })}
+						<FormControlLabel
+							control={
+								<Switch
+									checked={asBool(
+										ConfigGeneric.getValue(this.props.data, 'onboardingGuestShowScriptNames'),
+									)}
+									disabled={disabled}
+									onChange={event => {
+										void this.onChange('onboardingGuestShowScriptNames', event.target.checked);
+									}}
+								/>
+							}
+							label={this.t('man_guest_scripts')}
+						/>
+						<Typography
+							variant="caption"
+							color="text.secondary"
+						>
+							{this.t('man_guest_scripts_help')}
+						</Typography>
 					</>,
 				)}
 				{this.card(

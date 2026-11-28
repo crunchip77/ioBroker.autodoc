@@ -6,145 +6,45 @@
 			"type": "panel",
 			"label": "Basic settings",
 			"items": {
-				"_basicOrientation": {
-					"type": "staticText",
-					"text": "Admin tab orientation basic",
+				"_basicSettings": {
+					"type": "custom",
+					"i18n": true,
+					"url": "custom/customComponents.js?v=7",
+					"name": "AutodocSet/Components/BasicSettings",
+					"guiApi": 2,
+					"doNotSave": true,
+					"label": "Basic settings",
 					"newLine": true,
 					"xs": 12,
 					"sm": 12,
 					"md": 12,
 					"lg": 12,
 					"xl": 12
-				},
-				"_basicSectionProfile": {
-					"type": "header",
-					"text": "Basic section profile",
-					"size": 4,
-					"newLine": true
 				},
 				"profile": {
 					"type": "select",
 					"label": "Documentation profile",
-					"help": "Markdown export and default documentation focus follow this choice.\n\nEvery run still generates all three HTML profiles (admin, user, onboarding). User/Onboarding AI runs when an AI provider is configured — not controlled by this dropdown.",
+					"hidden": true,
 					"options": [
-						{
-							"label": "Admin",
-							"value": "admin"
-						},
-						{
-							"label": "User/Family",
-							"value": "user"
-						},
-						{
-							"label": "Onboarding",
-							"value": "onboarding"
-						}
-					],
-					"default": "admin",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 6,
-					"lg": 6,
-					"xl": 6
+						{ "label": "Admin", "value": "admin" },
+						{ "label": "User/Family", "value": "user" },
+						{ "label": "Onboarding", "value": "onboarding" }
+					]
 				},
 				"language": {
 					"type": "select",
 					"label": "Documentation language",
-					"help": "Headings, labels, and fixed wording in Admin, User/Family, and Onboarding HTML exports and in Markdown follow this language (English / German / French). Adapter names, state ids, and room strings from ioBroker stay unchanged.",
+					"hidden": true,
 					"options": [
-						{
-							"label": "English",
-							"value": "en"
-						},
-						{
-							"label": "German",
-							"value": "de"
-						},
-						{
-							"label": "French",
-							"value": "fr"
-						}
-					],
-					"default": "en",
-					"xs": 12,
-					"sm": 12,
-					"md": 6,
-					"lg": 6,
-					"xl": 6
+						{ "label": "English", "value": "en" },
+						{ "label": "German", "value": "de" },
+						{ "label": "French", "value": "fr" }
+					]
 				},
-				"_docsLinkReadmeDocLangBasic": {
-					"type": "staticLink",
-					"label": "Docs link README documentation overview basic",
-					"href": "https://github.com/crunchip77/ioBroker.autodoc/blob/main/docs/user-guide/README.de.md#wiki-admin-doc-lang",
-					"target": "_blank",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"_basicSectionTriggers": {
-					"type": "header",
-					"text": "Basic section triggers",
-					"size": 4,
-					"newLine": true
-				},
-				"autoGenerateOnStart": {
-					"type": "checkbox",
-					"label": "Generate documentation on adapter start",
-					"default": true,
-					"help": "If enabled, documentation is queued each time the adapter starts (runs in the background; the instance can show green before it finishes). If disabled, a run still happens once after an update when the built-in HTML renderer version no longer matches info.templateVersion. Check the log for \"Documentation generated via startup\" and state info.lastTrigger.",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"autoGenerateOnEvents": {
-					"type": "checkbox",
-					"label": "Generate documentation on adapter changes",
-					"help": "If enabled, documentation regenerates when adapters are installed, removed, or enabled or disabled. 30 s debounce groups bursts of changes into one run after a short quiet period.",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"autoGenerateInterval": {
-					"type": "number",
-					"label": "Scheduled interval (hours)",
-					"help": "Optional timer: regenerate every X hours, independent of start and adapter-change options above. 0 = no scheduled runs (events and start still work). Example: 24 = about once per day.",
-					"min": 0,
-					"max": 168,
-					"default": 0,
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 6,
-					"lg": 6,
-					"xl": 6
-				},
-				"_basicSectionDiscovery": {
-					"type": "header",
-					"text": "Basic section discovery",
-					"size": 4,
-					"newLine": true
-				},
-				"readLiveStates": {
-					"type": "checkbox",
-					"label": "Read live state values (opt-in)",
-					"help": "If enabled, current values for selected state roles are read and shown in User/Onboarding room cards and the Admin device table (badges next to device names). Includes e.g. temperature, blinds (level.blind), dimmers, lights (switch.light), outlets (switch/plug), humidity, power metrics, locks, door/window/contact, motion, alarm. Room members may be channels or devices — matching child states are found automatically. Very custom or empty roles are skipped.",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
+				"autoGenerateOnStart": { "type": "checkbox", "label": "Generate documentation on adapter start", "hidden": true },
+				"autoGenerateOnEvents": { "type": "checkbox", "label": "Generate documentation on adapter changes", "hidden": true },
+				"autoGenerateInterval": { "type": "number", "label": "Scheduled interval (hours)", "hidden": true },
+				"readLiveStates": { "type": "checkbox", "label": "Read live state values (opt-in)", "hidden": true },
 				"_basicSectionManual": {
 					"type": "header",
 					"text": "Basic section manual",
@@ -154,7 +54,7 @@
 				"_generateStatus": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.js?v=4",
+					"url": "custom/customComponents.js?v=7",
 					"name": "AutodocSet/Components/GenerateStatus",
 					"guiApi": 2,
 					"doNotSave": true,
@@ -166,12 +66,14 @@
 					"lg": 12,
 					"xl": 12
 				},
-				"_forumCardSendTo": {
-					"type": "textSendTo",
-					"command": "getForumCard",
+				"_forumCard": {
+					"type": "custom",
+					"i18n": true,
+					"url": "custom/customComponents.js?v=7",
+					"name": "AutodocSet/Components/ForumCard",
+					"guiApi": 2,
+					"doNotSave": true,
 					"label": "Forum system card (plaintext)",
-					"container": "div",
-					"copyToClipboard": true,
 					"newLine": true,
 					"xs": 12,
 					"sm": 12,
@@ -188,7 +90,7 @@
 				"_manualDocs": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.js?v=4",
+					"url": "custom/customComponents.js?v=7",
 					"name": "AutodocSet/Components/ManualDocs",
 					"guiApi": 2,
 					"doNotSave": true,
@@ -226,7 +128,7 @@
 				"adapterNotes": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.js?v=4",
+					"url": "custom/customComponents.js?v=7",
 					"name": "AutodocSet/Components/NotesTable",
 					"guiApi": 2,
 					"label": "Adapter notes",
@@ -246,7 +148,7 @@
 				"roomNotes": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.js?v=4",
+					"url": "custom/customComponents.js?v=7",
 					"name": "AutodocSet/Components/NotesTable",
 					"guiApi": 2,
 					"label": "Room notes",
@@ -276,7 +178,7 @@
 				"onboardingHideRooms": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.js?v=4",
+					"url": "custom/customComponents.js?v=7",
 					"name": "AutodocSet/Components/NotesTable",
 					"guiApi": 2,
 					"label": "Hidden rooms (Onboarding)",
@@ -290,7 +192,7 @@
 				"onboardingHideAdapters": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.js?v=4",
+					"url": "custom/customComponents.js?v=7",
 					"name": "AutodocSet/Components/NotesTable",
 					"guiApi": 2,
 					"label": "Hidden adapters (Onboarding)",
@@ -304,13 +206,7 @@
 				"onboardingGuestShowScriptNames": {
 					"type": "checkbox",
 					"label": "Onboarding guest view — list internal JavaScript file names",
-					"help": "onboarding guest script names help",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
+					"hidden": true
 				},
 				"_userHideHeader": {
 					"type": "header",
@@ -331,7 +227,7 @@
 				"userHideRooms": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.js?v=4",
+					"url": "custom/customComponents.js?v=7",
 					"name": "AutodocSet/Components/NotesTable",
 					"guiApi": 2,
 					"label": "Hidden rooms (User/Family)",
@@ -345,7 +241,7 @@
 				"userHideAdapters": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.js?v=4",
+					"url": "custom/customComponents.js?v=7",
 					"name": "AutodocSet/Components/NotesTable",
 					"guiApi": 2,
 					"label": "Hidden adapters (User/Family)",
@@ -362,9 +258,14 @@
 			"type": "panel",
 			"label": "Advanced",
 			"items": {
-				"_exportScriptsHint": {
-					"type": "staticText",
-					"text": "Admin export scripts hint",
+				"_advancedSettings": {
+					"type": "custom",
+					"i18n": true,
+					"url": "custom/customComponents.js?v=7",
+					"name": "AutodocSet/Components/AdvancedSettings",
+					"guiApi": 2,
+					"doNotSave": true,
+					"label": "Advanced",
 					"newLine": true,
 					"xs": 12,
 					"sm": 12,
@@ -372,371 +273,62 @@
 					"lg": 12,
 					"xl": 12
 				},
-				"_advancedSectionContent": {
-					"type": "header",
-					"text": "Advanced section content",
-					"size": 4,
-					"newLine": true
-				},
-				"onlyEnabledInstances": {
-					"type": "checkbox",
-					"label": "Only document enabled instances",
-					"help": "When enabled, disabled adapter instances are omitted from instance lists in every export (HTML and Markdown).",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"hideInstanceDetailsInMarkdown": {
-					"type": "checkbox",
-					"label": "Hide instance details in markdown",
-					"help": "When enabled, Markdown skips per-instance detail blocks and keeps overview-style sections. HTML exports still list instances as usual.",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"hideAdminDeltaSinceLastRun": {
-					"type": "checkbox",
-					"label": "Hide “changes since last run” in Admin exports",
-					"help": "When enabled, the yellow delta box at the top of the Admin HTML System overview and the matching subsection in Admin Markdown are omitted. Changelog history is unchanged; User and Onboarding exports are unchanged.",
-					"default": false,
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"_docsLinkReadmeDocLangAdvanced": {
-					"type": "staticLink",
-					"label": "Docs link README documentation overview advanced",
-					"href": "https://github.com/crunchip77/ioBroker.autodoc/blob/main/docs/user-guide/README.de.md#wiki-admin-doc-lang",
-					"target": "_blank",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"maxDocumentedInstances": {
-					"type": "number",
-					"label": "Maximum documented instances",
-					"help": "After the optional enabled-only filter, only the first N instances in discovery order are kept (0 = unlimited). Applies to HTML and Markdown.",
-					"min": 0,
-					"default": 0,
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 6,
-					"lg": 6,
-					"xl": 6
-				},
-				"maxStoredFiles": {
-					"type": "number",
-					"label": "Maximum stored documentation files",
-					"help": "How many timestamped file sets to keep (per type: .md, .html, .json). Oldest are deleted automatically. 0 = use default (3).",
-					"min": 0,
-					"default": 3,
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 6,
-					"lg": 6,
-					"xl": 6
-				},
-				"_advancedSectionStates": {
-					"type": "header",
-					"text": "Advanced section states",
-					"size": 4,
-					"newLine": true
-				},
-				"_advancedDocumentationStorageHint": {
-					"type": "staticText",
-					"text": "Advanced documentation storage hint",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"_advancedBaseUrlCallout": {
-					"type": "staticText",
-					"text": "Advanced base URL callout",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"baseUrl": {
-					"type": "text",
-					"label": "ioBroker base URL (optional)",
-					"help": "Used for the info.htmlUrl state and bookmark/QR targets. Include host and port, e.g. http://192.168.1.100:8081 or https://iobroker.home:443 — no trailing slash. Protocol is optional. Leave empty for auto-detection (may fail in Docker).",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 8,
-					"lg": 8,
-					"xl": 8
-				},
-				"_docsLinkReadmePublicBaseUrl": {
-					"type": "staticLink",
-					"label": "Docs link README public base URL",
-					"href": "https://github.com/crunchip77/ioBroker.autodoc/blob/main/docs/user-guide/README.de.md#wiki-step3-qr-base-url",
-					"target": "_blank",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"_docsLinkWikiGermanConfig": {
-					"type": "staticLink",
-					"label": "Docs link wiki German config",
-					"href": "https://github.com/crunchip77/ioBroker.autodoc/blob/main/docs/user-guide/README.de.md#wiki-overview-registerkarten",
-					"target": "_blank",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"_advancedSetupScoreIntro": {
-					"type": "staticText",
-					"text": "Advanced setup score intro",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"_advancedSectionMaintenanceScore": {
-					"type": "header",
-					"text": "Advanced section maintenance score",
-					"size": 4,
-					"newLine": true
-				},
-				"maintenanceScoreCheckDescription": {
-					"type": "checkbox",
-					"label": "Maintenance score include description check",
-					"help": "Maintenance score description check help",
-					"default": true,
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"maintenanceScoreCheckBaseUrl": {
-					"type": "checkbox",
-					"label": "Maintenance score include base URL check",
-					"help": "Maintenance score base URL check help",
-					"default": true,
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"maintenanceScoreCheckUnassigned": {
-					"type": "checkbox",
-					"label": "Maintenance score include unassigned check",
-					"help": "Maintenance score unassigned check help",
-					"default": true,
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"maintenanceScoreMinDescriptionChars": {
-					"type": "number",
-					"label": "Maintenance score min description length",
-					"help": "Maintenance score min description length help",
-					"min": 5,
-					"max": 2000,
-					"default": 40,
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 6,
-					"lg": 6,
-					"xl": 6
-				},
-				"maintenanceScoreUnassignedWarnAt": {
-					"type": "number",
-					"label": "Maintenance score unassigned warn at",
-					"help": "Maintenance score unassigned warn at help",
-					"min": 1,
-					"max": 500,
-					"default": 10,
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 6,
-					"lg": 6,
-					"xl": 6
-				},
-				"_advancedSectionFilesystem": {
-					"type": "header",
-					"text": "Advanced section filesystem",
-					"size": 4,
-					"newLine": true
-				},
-				"exportPath": {
-					"type": "text",
-					"label": "Filesystem export path (optional)",
-					"help": "Export path hint",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"_advancedSectionPdf": {
-					"type": "header",
-					"text": "Advanced section pdf export",
-					"size": 4,
-					"newLine": true
-				},
-				"pdfExportAfterGeneration": {
-					"type": "checkbox",
-					"label": "Pdf export after generation label",
-					"help": "Pdf export after generation help",
-					"default": false,
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"_docsLinkReadmePdfExport": {
-					"type": "staticLink",
-					"label": "Docs link README PDF export",
-					"href": "https://github.com/crunchip77/ioBroker.autodoc/blob/main/docs/user-guide/README.de.md#wiki-admin-pdf-export",
-					"target": "_blank",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				}
+				"onlyEnabledInstances": { "type": "checkbox", "label": "Only document enabled instances", "hidden": true },
+				"hideInstanceDetailsInMarkdown": { "type": "checkbox", "label": "Hide instance details in markdown", "hidden": true },
+				"hideAdminDeltaSinceLastRun": { "type": "checkbox", "label": "Hide “changes since last run” in Admin exports", "hidden": true },
+				"maxDocumentedInstances": { "type": "number", "label": "Maximum documented instances", "hidden": true },
+				"maxStoredFiles": { "type": "number", "label": "Maximum stored documentation files", "hidden": true },
+				"baseUrl": { "type": "text", "label": "ioBroker base URL (optional)", "hidden": true },
+				"maintenanceScoreCheckDescription": { "type": "checkbox", "label": "Maintenance score include description check", "hidden": true },
+				"maintenanceScoreCheckBaseUrl": { "type": "checkbox", "label": "Maintenance score include base URL check", "hidden": true },
+				"maintenanceScoreCheckUnassigned": { "type": "checkbox", "label": "Maintenance score include unassigned check", "hidden": true },
+				"maintenanceScoreMinDescriptionChars": { "type": "number", "label": "Maintenance score min description length", "hidden": true },
+				"maintenanceScoreUnassignedWarnAt": { "type": "number", "label": "Maintenance score unassigned warn at", "hidden": true },
+				"exportPath": { "type": "text", "label": "Filesystem export path (optional)", "hidden": true },
+				"pdfExportAfterGeneration": { "type": "checkbox", "label": "Pdf export after generation label", "hidden": true }
 			}
 		},
 		"tabDocLayout": {
 			"type": "panel",
 			"label": "HTML export & extra sections",
 			"items": {
-				"_docLayoutIntro": {
-					"type": "staticText",
-					"text": "Doc layout intro",
+				"_htmlAppearance": {
+					"type": "custom",
+					"i18n": true,
+					"url": "custom/customComponents.js?v=7",
+					"name": "AutodocSet/Components/HtmlAppearance",
+					"guiApi": 2,
+					"doNotSave": true,
+					"label": "HTML color scheme",
 					"newLine": true,
 					"xs": 12,
 					"sm": 12,
 					"md": 12,
 					"lg": 12,
 					"xl": 12
-				},
-				"_docLayoutPdfHint": {
-					"type": "staticText",
-					"text": "Doc layout pdf hint",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"_docSectionAppearance": {
-					"type": "header",
-					"text": "Doc section appearance",
-					"size": 4,
-					"newLine": true
 				},
 				"htmlColorScheme": {
 					"type": "select",
 					"label": "HTML color scheme",
-					"help": "HTML color scheme help",
+					"hidden": true,
 					"options": [
-						{
-							"label": "Auto (viewer toggle + saved preference)",
-							"value": "auto"
-						},
-						{
-							"label": "Light only",
-							"value": "light"
-						},
-						{
-							"label": "Dark only",
-							"value": "dark"
-						}
-					],
-					"default": "auto",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 6,
-					"lg": 6,
-					"xl": 6
+						{ "label": "auto", "value": "auto" },
+						{ "label": "light", "value": "light" },
+						{ "label": "dark", "value": "dark" }
+					]
 				},
 				"htmlThemePreset": {
 					"type": "select",
 					"label": "HTML theme preset",
-					"help": "HTML theme preset help",
+					"hidden": true,
 					"options": [
-						{
-							"label": "HTML theme preset default",
-							"value": "default"
-						},
-						{
-							"label": "HTML theme preset high contrast",
-							"value": "highContrast"
-						},
-						{
-							"label": "HTML theme preset warm",
-							"value": "warm"
-						},
-						{
-							"label": "HTML theme preset slate",
-							"value": "slate"
-						}
-					],
-					"default": "default",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 6,
-					"lg": 6,
-					"xl": 6
+						{ "label": "default", "value": "default" },
+						{ "label": "highContrast", "value": "highContrast" },
+						{ "label": "warm", "value": "warm" },
+						{ "label": "slate", "value": "slate" }
+					]
 				},
-				"htmlHeaderLogoUrl": {
-					"type": "text",
-					"label": "Sidebar logo URL",
-					"help": "Sidebar logo URL help",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
+				"htmlHeaderLogoUrl": { "type": "text", "label": "Sidebar logo URL", "hidden": true },
 				"_docSectionChapters": {
 					"type": "header",
 					"text": "Doc section chapters",
@@ -776,7 +368,7 @@
 				"adminChapterOrderJson": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.js?v=4",
+					"url": "custom/customComponents.js?v=7",
 					"name": "AutodocSet/Components/ChapterLayout",
 					"guiApi": 2,
 					"label": "Admin chapter layout",
@@ -796,7 +388,7 @@
 				"userChapterOrderJson": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.js?v=4",
+					"url": "custom/customComponents.js?v=7",
 					"name": "AutodocSet/Components/ChapterLayout",
 					"guiApi": 2,
 					"label": "User chapter layout",
@@ -816,7 +408,7 @@
 				"onboardingChapterOrderJson": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.js?v=4",
+					"url": "custom/customComponents.js?v=7",
 					"name": "AutodocSet/Components/ChapterLayout",
 					"guiApi": 2,
 					"label": "Onboarding chapter layout",
@@ -848,7 +440,7 @@
 				"customDocSectionsJson": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.js?v=4",
+					"url": "custom/customComponents.js?v=7",
 					"name": "AutodocSet/Components/CustomDocSections",
 					"guiApi": 2,
 					"label": "Custom Markdown sections",
@@ -868,7 +460,7 @@
 				"_htmlStyling": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.js?v=4",
+					"url": "custom/customComponents.js?v=7",
 					"name": "AutodocSet/Components/HtmlStyling",
 					"guiApi": 2,
 					"doNotSave": true,
@@ -908,9 +500,14 @@
 			"type": "panel",
 			"label": "Notifications",
 			"items": {
-				"_notifyOrientation": {
-					"type": "staticText",
-					"text": "Admin tab orientation notify",
+				"_notifySettings": {
+					"type": "custom",
+					"i18n": true,
+					"url": "custom/customComponents.js?v=7",
+					"name": "AutodocSet/Components/NotifySettings",
+					"guiApi": 2,
+					"doNotSave": true,
+					"label": "Notifications",
 					"newLine": true,
 					"xs": 12,
 					"sm": 12,
@@ -918,143 +515,44 @@
 					"lg": 12,
 					"xl": 12
 				},
-				"_notifySection": {
-					"type": "header",
-					"text": "Notify section",
-					"size": 4,
-					"newLine": true
-				},
-				"notifyEnabled": {
-					"type": "checkbox",
-					"label": "Send notification after documentation generation",
-					"help": "If enabled, the messaging instance below sends a message after each successful documentation run (manual Generate or the same automatic triggers as generation).",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"notifyInstance": {
-					"type": "text",
-					"label": "Messaging adapter instance",
-					"help": "Adapter instance that delivers the notification, e.g. telegram.0 or pushover.0. Must be installed and enabled in ioBroker; use the exact instance id from Objects / Instances.",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 6,
-					"lg": 6,
-					"xl": 6
-				},
-				"notifyTarget": {
-					"type": "text",
-					"label": "Recipient (optional)",
-					"help": "Telegram username, Pushover device, or email address - leave empty for adapter default. Examples: Telegram @nickname, email ops@example.com, Pushover device phone.",
-					"xs": 12,
-					"sm": 12,
-					"md": 6,
-					"lg": 6,
-					"xl": 6
-				},
-				"notifyMessage": {
-					"type": "text",
-					"label": "Custom message template (optional)",
-					"help": "Use {project}, {summary}, {version}, {trigger} as placeholders. Leave empty for default message. Example: {project} — documentation updated ({trigger}). {summary}",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				}
+				"notifyEnabled": { "type": "checkbox", "label": "Send notification after documentation generation", "hidden": true },
+				"notifyInstance": { "type": "text", "label": "Messaging adapter instance", "hidden": true },
+				"notifyTarget": { "type": "text", "label": "Recipient (optional)", "hidden": true },
+				"notifyMessage": { "type": "text", "label": "Custom message template (optional)", "hidden": true }
 			}
 		},
 		"tabAi": {
 			"type": "panel",
 			"label": "AI documentation",
 			"items": {
-				"_aiOrientation": {
-					"type": "staticText",
-					"text": "Admin tab orientation AI",
+				"_aiSettings": {
+					"type": "custom",
+					"i18n": true,
+					"url": "custom/customComponents.js?v=7",
+					"name": "AutodocSet/Components/AiSettings",
+					"guiApi": 2,
+					"doNotSave": true,
+					"label": "AI documentation",
 					"newLine": true,
 					"xs": 12,
 					"sm": 12,
 					"md": 12,
 					"lg": 12,
 					"xl": 12
-				},
-				"_aiPrivacyWarning": {
-					"type": "staticText",
-					"text": "AI privacy warning",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"_aiHardwareHint": {
-					"type": "staticText",
-					"text": "AI hardware hint",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"_aiSectionProvider": {
-					"type": "header",
-					"text": "AI section provider",
-					"size": 4,
-					"newLine": true
 				},
 				"aiProvider": {
 					"type": "select",
 					"label": "AI provider",
-					"help": "Ollama recommended: runs locally, no data leaves your network. Cloud providers send adapter/room/script names to external servers.",
+					"hidden": true,
 					"options": [
-						{
-							"label": "Disabled",
-							"value": "none"
-						},
-						{
-							"label": "Ollama — local, private, free (recommended)",
-							"value": "ollama"
-						},
-						{
-							"label": "Mistral AI — EU/GDPR, free tier",
-							"value": "mistral"
-						},
-						{
-							"label": "Groq — US, free tier (data may be used for training)",
-							"value": "groq"
-						},
-						{
-							"label": "Anthropic Claude — paid, no training on data",
-							"value": "anthropic"
-						}
-					],
-					"default": "none",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 8,
-					"lg": 8,
-					"xl": 8
+						{ "label": "Disabled", "value": "none" },
+						{ "label": "Ollama", "value": "ollama" },
+						{ "label": "Mistral", "value": "mistral" },
+						{ "label": "Groq", "value": "groq" },
+						{ "label": "Anthropic", "value": "anthropic" }
+					]
 				},
-				"aiModel": {
-					"type": "text",
-					"label": "AI model (optional)",
-					"help": "Leave empty for default. Ollama: llama3.2 / gemma3. Mistral: mistral-small-latest. Groq: llama-3.3-70b-versatile. Anthropic: claude-haiku-4-5-20251001",
-					"hidden": "data.aiProvider === 'none'",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 6,
-					"lg": 6,
-					"xl": 6
-				},
+				"aiModel": { "type": "text", "label": "AI model (optional)", "hidden": true },
 				"aiApiKey": {
 					"type": "password",
 					"label": "API key",
@@ -1067,158 +565,13 @@
 					"lg": 8,
 					"xl": 8
 				},
-				"aiBaseUrl": {
-					"type": "text",
-					"label": "Ollama base URL",
-					"help": "Only for Ollama. Default: http://localhost:11434",
-					"hidden": "data.aiProvider !== 'ollama'",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 6,
-					"lg": 6,
-					"xl": 6
-				},
-				"aiRequestTimeoutSeconds": {
-					"type": "text",
-					"label": "AI request timeout seconds (optional)",
-					"help": "Maximum wait for one LLM HTTP request. Default 300. Each generation uses several calls (user, onboarding, sometimes a German polish pass). Increase for slow local models on CPU (e.g. 480 or 600 for llama3.1:8b on NAS). Range 30–900.",
-					"hidden": "data.aiProvider === 'none'",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 6,
-					"lg": 6,
-					"xl": 6
-				},
-				"_aiHintsHeader": {
-					"type": "header",
-					"text": "AI context hints",
-					"size": 4,
-					"newLine": true,
-					"hidden": "data.aiProvider === 'none'"
-				},
-				"_aiHintsHint": {
-					"type": "staticText",
-					"text": "AI context hints hint",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12,
-					"hidden": "data.aiProvider === 'none'"
-				},
-				"aiOwnerHints": {
-					"type": "text",
-					"label": "AI context hints (owner notes)",
-					"help": "AI context hints help",
-					"minRows": 6,
-					"maxRows": 18,
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12,
-					"hidden": "data.aiProvider === 'none'"
-				},
-				"_aiSectionTuning": {
-					"type": "header",
-					"text": "AI section tuning",
-					"size": 4,
-					"newLine": true,
-					"hidden": "data.aiProvider === 'none'"
-				},
-				"aiTemperatureUser": {
-					"type": "text",
-					"label": "AI temperature — user profile (optional)",
-					"help": "Sampling temperature for resident-facing AI text. Leave empty for the provider default. Typical range 0–2 (Ollama, Groq, Mistral); Anthropic accepts 0–1 (values above 1 are clamped). Lower ≈ steadier wording; higher ≈ more variation — tune after testing.",
-					"hidden": "data.aiProvider === 'none'",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 6,
-					"lg": 6,
-					"xl": 6
-				},
-				"aiTemperatureOnboarding": {
-					"type": "text",
-					"label": "AI temperature — onboarding (optional)",
-					"help": "Sampling temperature for guest/onboarding AI text. Same rules as user profile. The German Sie polish pass uses a fixed low temperature and ignores this field.",
-					"hidden": "data.aiProvider === 'none'",
-					"xs": 12,
-					"sm": 12,
-					"md": 6,
-					"lg": 6,
-					"xl": 6
-				},
-				"_aiSectionScripts": {
-					"type": "header",
-					"text": "AI section scripts",
-					"size": 4,
-					"newLine": true,
-					"hidden": "data.aiProvider === 'none'"
-				},
-				"aiAnalyzeScriptSources": {
-					"type": "checkbox",
-					"label": "AI explain JavaScript scripts (opt-in)",
-					"help": "Sends sanitized script source to the same AI provider to add short plain-language explanations in User/Onboarding docs. Lines matching common secret patterns are redacted first; still review before enabling on production systems.",
-					"default": false,
-					"hidden": "data.aiProvider === 'none'",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"aiMaxScriptCharsForAi": {
-					"type": "number",
-					"label": "Max characters of script source per KI call",
-					"help": "How many characters of each script (after redaction) are sent to the model; longer sources are truncated. Default 12000. Lower to speed up or fit small context; raise only if your model and timeout allow. Range 2000–100000. State info.aiScriptSourceProgress shows e.g. 5/12 while processing.",
-					"min": 2000,
-					"max": 100000,
-					"default": 12000,
-					"hidden": "data.aiProvider === 'none' || !data.aiAnalyzeScriptSources",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 6,
-					"lg": 6,
-					"xl": 6
-				},
-				"_cancelScriptHint": {
-					"type": "staticText",
-					"text": "Cancel script KI hint",
-					"hidden": "data.aiProvider === 'none' || !data.aiAnalyzeScriptSources",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"_cancelScriptButton": {
-					"type": "setState",
-					"id": "autodoc.0.action.cancelScriptSourceAi",
-					"val": true,
-					"label": "Cancel script KI (running generation)",
-					"variant": "outlined",
-					"hidden": "data.aiProvider === 'none' || !data.aiAnalyzeScriptSources",
-					"confirm": {
-						"title": "Cancel script KI",
-						"text": "Stop the optional per-script KI pass? The request that is already running may still finish; further scripts will not be started. (The main user/onboarding KI calls run before this phase.)",
-						"ok": "Cancel script KI",
-						"cancel": "Back"
-					},
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 6,
-					"lg": 4,
-					"xl": 4
-				}
+				"aiBaseUrl": { "type": "text", "label": "Ollama base URL", "hidden": true },
+				"aiRequestTimeoutSeconds": { "type": "text", "label": "AI request timeout seconds (optional)", "hidden": true },
+				"aiOwnerHints": { "type": "text", "label": "AI context hints (owner notes)", "hidden": true },
+				"aiTemperatureUser": { "type": "text", "label": "AI temperature — user profile (optional)", "hidden": true },
+				"aiTemperatureOnboarding": { "type": "text", "label": "AI temperature — onboarding (optional)", "hidden": true },
+				"aiAnalyzeScriptSources": { "type": "checkbox", "label": "AI explain JavaScript scripts (opt-in)", "hidden": true },
+				"aiMaxScriptCharsForAi": { "type": "number", "label": "Max characters of script source per KI call", "hidden": true }
 			}
 		}
 	}
