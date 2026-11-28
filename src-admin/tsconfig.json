@@ -19,6 +19,6 @@
 		"ignoreDeprecations": "6.0",
 		"types": ["@iobroker/types"]
 	},
-	"include": ["src", "../lib/chapterCatalog.json", "../lib/chapterLayoutState.js"],
+	"include": ["src", "../lib/chapterCatalog.json", "../lib/chapterLayoutState.js", "../lib/customDocSectionsState.js"],
 	"references": [{ "path": "./tsconfig.node.json" }]
 }

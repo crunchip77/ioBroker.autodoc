@@ -1025,16 +1025,6 @@
 					"size": 4,
 					"newLine": true
 				},
-				"_adminChaptersHint": {
-					"type": "staticText",
-					"text": "Admin hidden chapters hint",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
 				"adminChapterOrderJson": {
 					"type": "custom",
 					"i18n": true,
@@ -1056,16 +1046,6 @@
 					"text": "User/Family HTML — hide chapters",
 					"size": 4,
 					"newLine": true
-				},
-				"_userChaptersHint": {
-					"type": "staticText",
-					"text": "User hidden chapters hint",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
 				},
 				"userChapterOrderJson": {
 					"type": "custom",
@@ -1089,16 +1069,6 @@
 					"size": 4,
 					"newLine": true
 				},
-				"_onboardingChaptersHint": {
-					"type": "staticText",
-					"text": "Onboarding hidden chapters hint",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
 				"onboardingChapterOrderJson": {
 					"type": "custom",
 					"i18n": true,
@@ -1121,16 +1091,6 @@
 					"size": 4,
 					"newLine": true
 				},
-				"_customSectionsHint": {
-					"type": "staticText",
-					"text": "Custom sections JSON hint",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
 				"_docsLinkWikiGermanCustomSections": {
 					"type": "staticLink",
 					"label": "Docs link wiki German custom sections",
@@ -1144,12 +1104,12 @@
 					"xl": 12
 				},
 				"customDocSectionsJson": {
-					"type": "text",
-					"label": "Custom sections (JSON)",
-					"help": "Custom sections JSON help",
-					"placeholder": "[ { \"title\": \"DEMO title\", \"body\": \"Markdown only — replace DEMO text.\", \"profiles\": [ \"onboarding\" ] } ]",
-					"minRows": 8,
-					"maxRows": 24,
+					"type": "custom",
+					"i18n": true,
+					"url": "custom/customComponents.js",
+					"name": "AutodocSet/Components/CustomDocSections",
+					"guiApi": 2,
+					"label": "Custom Markdown sections",
 					"newLine": true,
 					"xs": 12,
 					"sm": 12,

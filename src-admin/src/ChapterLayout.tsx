@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { Checkbox, IconButton, List, ListItem, ListItemText, Stack, Typography } from '@mui/material';
 import ArrowDownward from '@mui/icons-material/ArrowDownward';
 import ArrowUpward from '@mui/icons-material/ArrowUpward';
@@ -7,6 +7,7 @@ import { ConfigGeneric, type ConfigGenericProps, type ConfigGenericState } from 
 
 import catalog from '../../lib/chapterCatalog.json';
 import layout from '../../lib/chapterLayoutState.js';
+import { widgetT } from './widgetI18n';
 
 const { mergeVisibleOrder, moveItem, moveItemTo, parseIdArray } = layout;
 
@@ -39,11 +40,7 @@ export default class ChapterLayout extends ConfigGeneric<ConfigGenericProps, Con
 	private dragFrom = -1;
 
 	t(key: string): string {
-		const ctx = this.props.oContext as { t?: (k: string) => string };
-		if (ctx && typeof ctx.t === 'function') {
-			return ctx.t(key);
-		}
-		return key;
+		return widgetT(this.props.oContext, key);
 	}
 
 	profile(): Profile {
@@ -61,7 +58,7 @@ export default class ChapterLayout extends ConfigGeneric<ConfigGenericProps, Con
 
 	order(): string[] {
 		const defaults = PROFILE_IDS[this.profile()];
-		const raw = ConfigGeneric.getValue(this.props.data, this.props.attr!);
+		const raw = ConfigGeneric.getValue(this.props.data, this.props.attr);
 		return mergeVisibleOrder(defaults, parseIdArray(raw));
 	}
 
@@ -71,7 +68,7 @@ export default class ChapterLayout extends ConfigGeneric<ConfigGenericProps, Con
 	}
 
 	write(order: string[], hidden: Set<string>): void {
-		void this.onChange(this.props.attr!, JSON.stringify(order));
+		void this.onChange(this.props.attr, JSON.stringify(order));
 		void this.onChange(this.hiddenAttr(), JSON.stringify([...hidden]));
 	}
 
@@ -81,11 +78,20 @@ export default class ChapterLayout extends ConfigGeneric<ConfigGenericProps, Con
 		const last = order.length - 1;
 
 		return (
-			<Stack spacing={1} sx={{ width: '100%' }}>
-				<Typography variant="body2" color="text.secondary">
+			<Stack
+				spacing={1}
+				sx={{ width: '100%' }}
+			>
+				<Typography
+					variant="body2"
+					color="text.secondary"
+				>
 					{this.t('chapter_layout_hint')}
 				</Typography>
-				<List dense disablePadding>
+				<List
+					dense
+					disablePadding
+				>
 					{order.map((id, index) => {
 						const visible = !hidden.has(id);
 						return (
@@ -112,7 +118,10 @@ export default class ChapterLayout extends ConfigGeneric<ConfigGenericProps, Con
 									cursor: disabled ? 'default' : 'grab',
 								}}
 								secondaryAction={
-									<Stack direction="row" sx={{ alignItems: 'center' }}>
+									<Stack
+										direction="row"
+										sx={{ alignItems: 'center' }}
+									>
 										<IconButton
 											size="small"
 											disabled={disabled || index === 0}
@@ -132,7 +141,10 @@ export default class ChapterLayout extends ConfigGeneric<ConfigGenericProps, Con
 									</Stack>
 								}
 							>
-								<DragIndicator fontSize="small" sx={{ mr: 1, color: 'text.disabled' }} />
+								<DragIndicator
+									fontSize="small"
+									sx={{ mr: 1, color: 'text.disabled' }}
+								/>
 								<Checkbox
 									edge="start"
 									disabled={disabled}

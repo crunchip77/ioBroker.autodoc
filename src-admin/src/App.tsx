@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { ThemeProvider, StyledEngineProvider } from '@mui/material/styles';
 import { Box } from '@mui/material';
 import {
@@ -62,20 +62,22 @@ export default class App extends GenericApp<GenericAppProps, AppState> {
 					<Box sx={styles.app as object}>
 						<div style={styles.item as React.CSSProperties}>
 							<ChapterLayout
-								oContext={{
-									adapterName: 'autodoc',
-									socket: this.socket,
-									instance: 0,
-									themeType: this.state.theme.palette.mode,
-									isFloatComma: true,
-									dateFormat: '',
-									forceUpdate: (): void => {},
-									systemConfig: {} as ioBroker.SystemConfigCommon,
-									theme: this.state.theme,
-									_themeName: this.state.themeName,
-									onCommandRunning: (_commandRunning: boolean): void => {},
-									t: (key: string) => I18n.t(key),
-								} as unknown as ConfigGenericProps['oContext']}
+								oContext={
+									{
+										adapterName: 'autodoc',
+										socket: this.socket,
+										instance: 0,
+										themeType: this.state.theme.palette.mode,
+										isFloatComma: true,
+										dateFormat: '',
+										forceUpdate: (): void => {},
+										systemConfig: {} as ioBroker.SystemConfigCommon,
+										theme: this.state.theme,
+										_themeName: this.state.themeName,
+										onCommandRunning: (_commandRunning: boolean): void => {},
+										t: (key: string) => I18n.t(key),
+									} as unknown as ConfigGenericProps['oContext']
+								}
 								alive
 								changed={JSON.stringify(this.state.originalData) !== JSON.stringify(this.state.data)}
 								themeName={this.state.theme.palette.mode}

@@ -30,5 +30,14 @@
 	"chapter_id_stats": "Stats",
 	"chapter_id_capabilities": "Capabilities",
 	"chapter_id_automations": "Automations",
-	"chapter_id_hint": "Hint"
+	"chapter_id_hint": "Hint",
+	"custom_sections_hint": "Title and Markdown. Leave all profiles checked to show the section in Admin, User, and Onboarding HTML. Empty title or body is skipped when generating.",
+	"custom_section_n": "Section {n}",
+	"custom_section_title": "Title",
+	"custom_section_body": "Markdown",
+	"custom_section_remove": "Remove section",
+	"custom_section_add": "Add section",
+	"custom_profile_admin": "Admin",
+	"custom_profile_user": "User/Family",
+	"custom_profile_onboarding": "Onboarding"
 }

@@ -30,5 +30,14 @@
 	"chapter_id_stats": "Zahlen",
 	"chapter_id_capabilities": "Können",
 	"chapter_id_automations": "Automatisierungen",
-	"chapter_id_hint": "Hinweis"
+	"chapter_id_hint": "Hinweis",
+	"custom_sections_hint": "Titel und Markdown-Text. Ohne Häkchen-Änderung gilt das Kapitel in allen drei HTML-Profilen. Leere Titel oder Texte werden beim Erzeugen übersprungen.",
+	"custom_section_n": "Kapitel {n}",
+	"custom_section_title": "Titel",
+	"custom_section_body": "Markdown",
+	"custom_section_remove": "Kapitel entfernen",
+	"custom_section_add": "Kapitel hinzufügen",
+	"custom_profile_admin": "Admin",
+	"custom_profile_user": "Nutzer/Familie",
+	"custom_profile_onboarding": "Onboarding"
 }

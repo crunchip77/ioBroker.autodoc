@@ -10,12 +10,26 @@ const {
 
 describe('sendToReadApi', () => {
 	it('parseContextPackJson unterscheidet leer, kaputt und Objekt', () => {
-		expect(parseContextPackJson('').error).to.equal('not_generated');
-		expect(parseContextPackJson('[').error).to.equal('invalid');
-		expect(parseContextPackJson('[]').error).to.equal('invalid');
+		const empty = parseContextPackJson('');
+		expect(empty.ok).to.equal(false);
+		if (!empty.ok) {
+			expect(empty.error).to.equal('not_generated');
+		}
+		const broken = parseContextPackJson('[');
+		expect(broken.ok).to.equal(false);
+		if (!broken.ok) {
+			expect(broken.error).to.equal('invalid');
+		}
+		const arr = parseContextPackJson('[]');
+		expect(arr.ok).to.equal(false);
+		if (!arr.ok) {
+			expect(arr.error).to.equal('invalid');
+		}
 		const ok = parseContextPackJson('{"packVersion":1}');
 		expect(ok.ok).to.equal(true);
-		expect(ok.pack.packVersion).to.equal(1);
+		if (ok.ok) {
+			expect(ok.pack.packVersion).to.equal(1);
+		}
 	});
 
 	it('normalizeRoomQuery liest String und { room }', () => {

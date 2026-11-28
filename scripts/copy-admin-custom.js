@@ -34,6 +34,10 @@ copyFile('customComponents.js', 'customComponents.js');
 copyFile('customComponents.js.map', 'customComponents.js.map');
 copyFile('mf-manifest.json', 'mf-manifest.json');
 copyDir('static', 'static');
+const assetsDest = path.join(dest, 'assets');
+if (fs.existsSync(assetsDest)) {
+	fs.rmSync(assetsDest, { recursive: true, force: true });
+}
 copyDir('assets', 'assets');
 
 const i18nSrc = path.join(root, 'src-admin', 'src', 'i18n');
