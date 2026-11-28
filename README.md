@@ -69,6 +69,16 @@ Configure the instance in **ioBroker Admin** (basics, manual notes, advanced, no
 | `documentation.exportHashes` | SHA-256 of latest MD / JSON / Admin HTML; PDF hashes merged after a PDF step |
 | `documentation.markdown` / `.html` / `.json` | **Short placeholders only** — full text is under `/files/` |
 
+**`sendTo` (scripts / MCP / Admin assistant)** — instance `autodoc.0`, callback receives an object unless noted:
+
+| Command | Result |
+| --- | --- |
+| `getContextPack` | `{ result: 'ok', pack }` from `autodoc-context.json`, or `{ result: 'error', error: 'not_generated' \| 'invalid' }` |
+| `getExportMeta` | timestamps, HTML URLs, SHA-256 `hashes`, `hasContextPack` |
+| `getRoomBrief` | optional payload `Wohnzimmer` or `{ room: 'Wohnzimmer' }` → `{ result, query, items }` |
+| `getForumCard` | **string** (forum plaintext; jsonConfig) |
+| `generateNow` / `getStatus` / `cancelScriptSourceAi` | as before |
+
 ### Media, Redis, and state storage (short)
 
 - Canonical exports live under **`/files/autodoc.<instance>/`** and are **overwritten** each run.
@@ -218,6 +228,7 @@ h2 { border-bottom-color: var(--link); }
 
 - **Mermaid:** removed auto host topology (`autoMermaidHostGraph`). Manual diagram is **opt-in** (`enableManualMermaid`); existing instances that already have diagram text keep it until they turn the option off. `io-package.json` no longer defaults the flag to `false` (that would wipe diagrams on Git/npm upgrade).
 - **Context-Pack:** each generate writes compact `autodoc-context.json` under `/files/` (inventory, delta, rooms, forum card, maintenance gaps). Full model stays `autodoc-latest.json`.
+- **`sendTo`:** `getContextPack`, `getExportMeta`, `getRoomBrief` (plus existing `generateNow` / `getStatus` / `getForumCard`). No ACL yet — that is the next step.
 
 ### 0.9.48 (2026-09-22)
 

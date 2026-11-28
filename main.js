@@ -20,6 +20,7 @@ const Notifier = require('./lib/notifier');
 const AiEnhancer = require('./lib/aiEnhancer');
 const { buildForumCard } = require('./lib/forumCard');
 const { buildContextPack } = require('./lib/contextPack');
+const { parseContextPackJson, findRoomBrief, buildExportMeta } = require('./lib/sendToReadApi');
 const { localizeCompareSummary } = require('./lib/docChangeFormat');
 
 /** Large exports live under adapter /files only; `documentation.*` body states use placeholders (see below). */
@@ -1292,7 +1293,8 @@ class Autodoc extends utils.Adapter {
 		}
 	}
 	/**
-	 * Handle sendTo messages — used by the "Generate now" button and external scripts.
+	 * Handle sendTo messages — jsonConfig, scripts, MCP: generateNow, getStatus, getForumCard,
+	 * getContextPack, getExportMeta, getRoomBrief (kein eigenes MCP).
 	 *
 	 * @param {object} obj Message object from ioBroker.
 	 */
@@ -1356,6 +1358,81 @@ class Autodoc extends utils.Adapter {
 			} catch {
 				if (obj.callback) {
 					this.sendTo(obj.from, obj.command, 'Error reading forum card', obj.callback);
+				}
+			}
+			return;
+		}
+
+		if (obj.command === 'getContextPack') {
+			try {
+				let raw = '';
+				try {
+					raw = await this.readAdapterFileUtf8(`${this.namespace}.files`, 'autodoc-context.json');
+				} catch (e) {
+					this.log.debug(`getContextPack read: ${e.message}`);
+				}
+				const parsed = parseContextPackJson(raw);
+				const payload = parsed.ok
+					? { result: 'ok', pack: parsed.pack }
+					: { result: 'error', error: parsed.error };
+				if (obj.callback) {
+					this.sendTo(obj.from, obj.command, payload, obj.callback);
+				}
+			} catch (err) {
+				this.log.error(`getContextPack: ${err.message}`);
+				if (obj.callback) {
+					this.sendTo(obj.from, obj.command, { result: 'error', error: 'invalid' }, obj.callback);
+				}
+			}
+			return;
+		}
+
+		if (obj.command === 'getExportMeta') {
+			try {
+				const read = async id => {
+					const st = await this.getStateAsync(id);
+					return st && st.val != null ? String(st.val) : '';
+				};
+				const payload = buildExportMeta({
+					lastGeneration: await read('info.lastGeneration'),
+					lastTrigger: await read('info.lastTrigger'),
+					templateVersion: await read('info.templateVersion'),
+					htmlUrlAdmin: await read('info.htmlUrlAdmin'),
+					htmlUrlUser: await read('info.htmlUrlUser'),
+					htmlUrlOnboarding: await read('info.htmlUrlOnboarding'),
+					exportHashesJson: await read('documentation.exportHashes'),
+				});
+				if (obj.callback) {
+					this.sendTo(obj.from, obj.command, payload, obj.callback);
+				}
+			} catch (err) {
+				this.log.error(`getExportMeta: ${err.message}`);
+				if (obj.callback) {
+					this.sendTo(obj.from, obj.command, { result: 'error', error: 'invalid' }, obj.callback);
+				}
+			}
+			return;
+		}
+
+		if (obj.command === 'getRoomBrief') {
+			try {
+				let raw = '';
+				try {
+					raw = await this.readAdapterFileUtf8(`${this.namespace}.files`, 'autodoc-context.json');
+				} catch (e) {
+					this.log.debug(`getRoomBrief read: ${e.message}`);
+				}
+				const parsed = parseContextPackJson(raw);
+				const payload = parsed.ok
+					? { result: 'ok', ...findRoomBrief(parsed.pack, obj.message) }
+					: { result: 'error', error: parsed.error };
+				if (obj.callback) {
+					this.sendTo(obj.from, obj.command, payload, obj.callback);
+				}
+			} catch (err) {
+				this.log.error(`getRoomBrief: ${err.message}`);
+				if (obj.callback) {
+					this.sendTo(obj.from, obj.command, { result: 'error', error: 'invalid' }, obj.callback);
 				}
 			}
 		}
