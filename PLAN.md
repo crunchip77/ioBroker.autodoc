@@ -77,7 +77,8 @@ Produkt-Roadmap lebt in **TODO/PLAN**, nicht als GitHub-Issue-Kopie.
 | `sendTo` Lesen (`getContextPack` / Meta / Raum) | ✅ |
 | `sendTo` `generateNow` Absender | ✅ User nur wenn Controller ihn setzt (`object.write`) |
 | React-Instanz (Cutover) | ⬜ jsonConfig bleibt die Hülle; alle Instanz-Tabs sind React-Custom (API-Key weiter jsonConfig-password) |
-| `system.ai`, DM, `common.custom` | ⬜ [TODO § 3](TODO.md#naechste-features) |
+| `system.ai` | ✅ Credential `system` \| `manual`; Keys weiter jsonConfig-password im Manual-Modus |
+| DM, `common.custom` | ⬜ [TODO § 3](TODO.md#naechste-features) |
 | Backup / KI-B | ⬜ zurückgestellt |
 
 ---

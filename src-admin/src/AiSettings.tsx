@@ -45,6 +45,11 @@ export default class AiSettings extends ConfigGeneric<ConfigGenericProps, AiStat
 		return typeof raw === 'string' && raw ? raw : 'none';
 	}
 
+	credentialType(): 'manual' | 'system' {
+		const raw = ConfigGeneric.getValue(this.props.data, 'aiCredentialType');
+		return raw === 'system' ? 'system' : 'manual';
+	}
+
 	instanceId(): string {
 		const ctx = this.props.oContext;
 		return `${ctx.adapterName}.${ctx.instance}`;
@@ -61,8 +66,10 @@ export default class AiSettings extends ConfigGeneric<ConfigGenericProps, AiStat
 
 	renderItem(_error: string, disabled: boolean): React.JSX.Element {
 		const provider = this.provider();
-		const on = provider !== 'none';
-		const ollama = provider === 'ollama';
+		const cred = this.credentialType();
+		const system = cred === 'system';
+		const on = system || provider !== 'none';
+		const ollama = !system && provider === 'ollama';
 		const scripts = asFlag(ConfigGeneric.getValue(this.props.data, 'aiAnalyzeScriptSources'), false);
 
 		return (
@@ -91,22 +98,48 @@ export default class AiSettings extends ConfigGeneric<ConfigGenericProps, AiStat
 						size="small"
 						sx={{ maxWidth: 480 }}
 					>
-						<InputLabel>{this.t('ai_provider')}</InputLabel>
+						<InputLabel>{this.t('ai_cred')}</InputLabel>
 						<Select
-							label={this.t('ai_provider')}
+							label={this.t('ai_cred')}
 							disabled={disabled}
-							value={provider}
+							value={cred}
 							onChange={event => {
-								void this.onChange('aiProvider', event.target.value);
+								void this.onChange('aiCredentialType', event.target.value);
 							}}
 						>
-							<MenuItem value="none">{this.t('ai_prov_none')}</MenuItem>
-							<MenuItem value="ollama">{this.t('ai_prov_ollama')}</MenuItem>
-							<MenuItem value="mistral">{this.t('ai_prov_mistral')}</MenuItem>
-							<MenuItem value="groq">{this.t('ai_prov_groq')}</MenuItem>
-							<MenuItem value="anthropic">{this.t('ai_prov_anthropic')}</MenuItem>
+							<MenuItem value="manual">{this.t('ai_cred_manual')}</MenuItem>
+							<MenuItem value="system">{this.t('ai_cred_system')}</MenuItem>
 						</Select>
 					</FormControl>
+					{system ? (
+						<Typography
+							variant="body2"
+							color="text.secondary"
+						>
+							{this.t('ai_cred_system_help')}
+						</Typography>
+					) : (
+						<FormControl
+							size="small"
+							sx={{ maxWidth: 480 }}
+						>
+							<InputLabel>{this.t('ai_provider')}</InputLabel>
+							<Select
+								label={this.t('ai_provider')}
+								disabled={disabled}
+								value={provider}
+								onChange={event => {
+									void this.onChange('aiProvider', event.target.value);
+								}}
+							>
+								<MenuItem value="none">{this.t('ai_prov_none')}</MenuItem>
+								<MenuItem value="ollama">{this.t('ai_prov_ollama')}</MenuItem>
+								<MenuItem value="mistral">{this.t('ai_prov_mistral')}</MenuItem>
+								<MenuItem value="groq">{this.t('ai_prov_groq')}</MenuItem>
+								<MenuItem value="anthropic">{this.t('ai_prov_anthropic')}</MenuItem>
+							</Select>
+						</FormControl>
+					)}
 					{on ? (
 						<Stack
 							direction="row"
@@ -149,7 +182,7 @@ export default class AiSettings extends ConfigGeneric<ConfigGenericProps, AiStat
 							/>
 						</Stack>
 					) : null}
-					{on && !ollama ? (
+					{on && !system && !ollama ? (
 						<Typography
 							variant="caption"
 							color="text.secondary"

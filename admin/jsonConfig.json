@@ -9,8 +9,8 @@
 				"_basicSettings": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.8.js",
-					"name": "AutodocSet8/Components/BasicSettings",
+					"url": "custom/customComponents.9.js",
+					"name": "AutodocSet9/Components/BasicSettings",
 					"guiApi": 2,
 					"doNotSave": true,
 					"label": "Basic settings",
@@ -54,8 +54,8 @@
 				"_generateStatus": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.8.js",
-					"name": "AutodocSet8/Components/GenerateStatus",
+					"url": "custom/customComponents.9.js",
+					"name": "AutodocSet9/Components/GenerateStatus",
 					"guiApi": 2,
 					"doNotSave": true,
 					"label": "Generate documentation now",
@@ -69,8 +69,8 @@
 				"_forumCard": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.8.js",
-					"name": "AutodocSet8/Components/ForumCard",
+					"url": "custom/customComponents.9.js",
+					"name": "AutodocSet9/Components/ForumCard",
 					"guiApi": 2,
 					"doNotSave": true,
 					"label": "Forum system card (plaintext)",
@@ -90,8 +90,8 @@
 				"_manualDocs": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.8.js",
-					"name": "AutodocSet8/Components/ManualDocs",
+					"url": "custom/customComponents.9.js",
+					"name": "AutodocSet9/Components/ManualDocs",
 					"guiApi": 2,
 					"doNotSave": true,
 					"label": "My documentation",
@@ -128,8 +128,8 @@
 				"adapterNotes": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.8.js",
-					"name": "AutodocSet8/Components/NotesTable",
+					"url": "custom/customComponents.9.js",
+					"name": "AutodocSet9/Components/NotesTable",
 					"guiApi": 2,
 					"label": "Adapter notes",
 					"newLine": true,
@@ -148,8 +148,8 @@
 				"roomNotes": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.8.js",
-					"name": "AutodocSet8/Components/NotesTable",
+					"url": "custom/customComponents.9.js",
+					"name": "AutodocSet9/Components/NotesTable",
 					"guiApi": 2,
 					"label": "Room notes",
 					"newLine": true,
@@ -178,8 +178,8 @@
 				"onboardingHideRooms": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.8.js",
-					"name": "AutodocSet8/Components/NotesTable",
+					"url": "custom/customComponents.9.js",
+					"name": "AutodocSet9/Components/NotesTable",
 					"guiApi": 2,
 					"label": "Hidden rooms (Onboarding)",
 					"newLine": true,
@@ -192,8 +192,8 @@
 				"onboardingHideAdapters": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.8.js",
-					"name": "AutodocSet8/Components/NotesTable",
+					"url": "custom/customComponents.9.js",
+					"name": "AutodocSet9/Components/NotesTable",
 					"guiApi": 2,
 					"label": "Hidden adapters (Onboarding)",
 					"newLine": true,
@@ -227,8 +227,8 @@
 				"userHideRooms": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.8.js",
-					"name": "AutodocSet8/Components/NotesTable",
+					"url": "custom/customComponents.9.js",
+					"name": "AutodocSet9/Components/NotesTable",
 					"guiApi": 2,
 					"label": "Hidden rooms (User/Family)",
 					"newLine": true,
@@ -241,8 +241,8 @@
 				"userHideAdapters": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.8.js",
-					"name": "AutodocSet8/Components/NotesTable",
+					"url": "custom/customComponents.9.js",
+					"name": "AutodocSet9/Components/NotesTable",
 					"guiApi": 2,
 					"label": "Hidden adapters (User/Family)",
 					"newLine": true,
@@ -261,8 +261,8 @@
 				"_advancedSettings": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.8.js",
-					"name": "AutodocSet8/Components/AdvancedSettings",
+					"url": "custom/customComponents.9.js",
+					"name": "AutodocSet9/Components/AdvancedSettings",
 					"guiApi": 2,
 					"doNotSave": true,
 					"label": "Advanced",
@@ -295,8 +295,8 @@
 				"_htmlAppearance": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.8.js",
-					"name": "AutodocSet8/Components/HtmlAppearance",
+					"url": "custom/customComponents.9.js",
+					"name": "AutodocSet9/Components/HtmlAppearance",
 					"guiApi": 2,
 					"doNotSave": true,
 					"label": "HTML color scheme",
@@ -368,8 +368,8 @@
 				"adminChapterOrderJson": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.8.js",
-					"name": "AutodocSet8/Components/ChapterLayout",
+					"url": "custom/customComponents.9.js",
+					"name": "AutodocSet9/Components/ChapterLayout",
 					"guiApi": 2,
 					"label": "Admin chapter layout",
 					"newLine": true,
@@ -388,8 +388,8 @@
 				"userChapterOrderJson": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.8.js",
-					"name": "AutodocSet8/Components/ChapterLayout",
+					"url": "custom/customComponents.9.js",
+					"name": "AutodocSet9/Components/ChapterLayout",
 					"guiApi": 2,
 					"label": "User chapter layout",
 					"newLine": true,
@@ -408,8 +408,8 @@
 				"onboardingChapterOrderJson": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.8.js",
-					"name": "AutodocSet8/Components/ChapterLayout",
+					"url": "custom/customComponents.9.js",
+					"name": "AutodocSet9/Components/ChapterLayout",
 					"guiApi": 2,
 					"label": "Onboarding chapter layout",
 					"newLine": true,
@@ -440,8 +440,8 @@
 				"customDocSectionsJson": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.8.js",
-					"name": "AutodocSet8/Components/CustomDocSections",
+					"url": "custom/customComponents.9.js",
+					"name": "AutodocSet9/Components/CustomDocSections",
 					"guiApi": 2,
 					"label": "Custom Markdown sections",
 					"newLine": true,
@@ -460,8 +460,8 @@
 				"_htmlStyling": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.8.js",
-					"name": "AutodocSet8/Components/HtmlStyling",
+					"url": "custom/customComponents.9.js",
+					"name": "AutodocSet9/Components/HtmlStyling",
 					"guiApi": 2,
 					"doNotSave": true,
 					"label": "Font stack (CSS)",
@@ -503,8 +503,8 @@
 				"_notifySettings": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.8.js",
-					"name": "AutodocSet8/Components/NotifySettings",
+					"url": "custom/customComponents.9.js",
+					"name": "AutodocSet9/Components/NotifySettings",
 					"guiApi": 2,
 					"doNotSave": true,
 					"label": "Notifications",
@@ -528,8 +528,8 @@
 				"_aiSettings": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.8.js",
-					"name": "AutodocSet8/Components/AiSettings",
+					"url": "custom/customComponents.9.js",
+					"name": "AutodocSet9/Components/AiSettings",
 					"guiApi": 2,
 					"doNotSave": true,
 					"label": "AI documentation",
@@ -539,6 +539,15 @@
 					"md": 12,
 					"lg": 12,
 					"xl": 12
+				},
+				"aiCredentialType": {
+					"type": "select",
+					"label": "AI credential source",
+					"hidden": true,
+					"options": [
+						{ "label": "Manual", "value": "manual" },
+						{ "label": "System", "value": "system" }
+					]
 				},
 				"aiProvider": {
 					"type": "select",
@@ -557,7 +566,7 @@
 					"type": "password",
 					"label": "API key",
 					"help": "Mistral: console.mistral.ai | Groq: starts with gsk_... | Anthropic: starts with sk-ant-... | Ollama: leave empty",
-					"hidden": "data.aiProvider === 'none' || data.aiProvider === 'ollama'",
+					"hidden": "data.aiCredentialType === 'system' || data.aiProvider === 'none' || data.aiProvider === 'ollama'",
 					"newLine": true,
 					"xs": 12,
 					"sm": 12,

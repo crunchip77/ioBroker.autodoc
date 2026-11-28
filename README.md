@@ -233,6 +233,7 @@ h2 { border-bottom-color: var(--link); }
 - **`sendTo`:** `getContextPack`, `getExportMeta`, `getRoomBrief` (plus existing `generateNow` / `getStatus` / `getForumCard`). `generateNow` checks the sender when js-controller ≥ 7.2.5 sets `obj.user` (needs group object.write); older controllers / scripts unchanged. js-controller minimum stays ≥ 6.0.11.
 - **Admin React (first slice):** HTML tab chapter order/visibility is a list (drag or arrows), still stored as the same JSON strings. Needs **Admin 8**. jsonConfig remains the instance UI.
 - **Admin React:** instance tabs are Admin 8 custom widgets (`guiApi: 2`) with the same `native` fields. `generateNow` / forum card / script-KI cancel use `sendTo` on this instance. Cloud **API keys** stay jsonConfig `password` (encrypted). Named ESM exports so Admin 8 can load them. `getStatus` is `{ text, lastGeneration, nextGeneration, lastTrigger, running }`.
+- **system.ai:** instance AI can use Admin **System → AI** (`aiCredentialType: system`) via `@iobroker/ai-core`. **KI off** still skips models (no silent inherit). Manual Ollama/Groq/Mistral/Anthropic unchanged. js-controller minimum stays ≥ 6.0.11 (credential store needs 7.2+).
 
 ### 0.9.48 (2026-09-22)
 
