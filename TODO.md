@@ -102,7 +102,7 @@ Ein Paket nach dem anderen. Begründung: [PLAN — Plattform](PLAN.md#plattform-
 - [x] **3 — `sendTo`-Absender** — wo Controller **≥ 7.2.5** den User setzt: `generateNow` nur mit Gruppenrecht **object.write**; ohne `obj.user` unverändert. Minimum js-controller bleibt ≥ 6.0.11.
 - [ ] **4 — React-Instanz** — [§ 3.2](#admin-react)
 - [x] **5 — KI über `system.ai` / `@iobroker/ai-core`** — Credential `system` \| `manual`; bestehende Provider bleiben. AutoDoc bleibt Batch-Doku. (`@iobroker/ai-gui` / Cutover extra)
-- [ ] **6 — Skript-KI** — zuerst `common.desc` / Editor-Kommentare; `common.source` nur Lücken. Blockly nur Label. Variante B weiter an Backup.
+- [x] **6 — Skript-KI** — Kommentar/`common.desc` zuerst; `common.source` nur Lücken. Blockly/Rules nur Name. Variante B weiter an Backup.
 - [ ] **7 — Geräte** — Device Manager (`dm:`) / type-detector **Best Effort**.
 - [ ] **8 — `common.custom.autodoc`** — optional ein Satz am Objekt; `manualContext` in `native` bleibt Fallback.
 

@@ -221,7 +221,7 @@
 	"ai_temp_onb_help": "Comme utilisateur.",
 	"ai_section_scripts": "IA scripts",
 	"ai_scripts_on": "Expliquer les sources JavaScript (opt-in)",
-	"ai_scripts_help": "Source assainie. Vérifiez quand même.",
+	"ai_scripts_help": "D’abord commentaires et description ; le code seulement si c’est trop court. Blockly : le nom. Vérifiez quand même.",
 	"ai_scripts_chars": "Max. de caractères par script",
 	"ai_scripts_chars_help": "Défaut 12000.",
 	"ai_cancel": "Annuler l’IA scripts",

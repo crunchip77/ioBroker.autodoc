@@ -221,7 +221,7 @@
 	"ai_temp_onb_help": "Same as user. The German Sie polish ignores this.",
 	"ai_section_scripts": "Script AI",
 	"ai_scripts_on": "Explain JavaScript sources (opt-in)",
-	"ai_scripts_help": "Sends sanitized source. Secret patterns are redacted — still review.",
+	"ai_scripts_help": "Comments and description first; full source only if that is thin. Blockly: name only. Secret patterns are redacted — still review.",
 	"ai_scripts_chars": "Max characters per script",
 	"ai_scripts_chars_help": "Default 12000. 2000–100000.",
 	"ai_cancel": "Cancel script AI",

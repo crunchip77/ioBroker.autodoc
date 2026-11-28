@@ -221,7 +221,7 @@
 	"ai_temp_onb_help": "Wie Nutzer. Die Sie-Politur ignoriert das Feld.",
 	"ai_section_scripts": "Skript-KI",
 	"ai_scripts_on": "JavaScript-Quellen erklären (opt-in)",
-	"ai_scripts_help": "Sendet bereinigten Quelltext. Secret-Muster werden geschwärzt — trotzdem prüfen.",
+	"ai_scripts_help": "Zuerst Kommentare und Beschreibung, Quelltext nur wenn das zu dünn ist. Blockly nur der Name. Secret-Muster werden geschwärzt — trotzdem prüfen.",
 	"ai_scripts_chars": "Max. Zeichen pro Skript",
 	"ai_scripts_chars_help": "Default 12000. 2000–100000.",
 	"ai_cancel": "Skript-KI abbrechen",

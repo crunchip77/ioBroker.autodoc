@@ -104,7 +104,7 @@ Checkboxen: [TODO § 3.2](TODO.md#admin-react).
 | **Context-Pack** | Kleines Artefakt unter `/files/` als Default für Modelle/`sendTo`. `doc.json` bleibt voll. |
 | **`sendTo`** | Lesekommandos für Pack/Meta/Raumkurz; `generateNow` mit User-Recht wo der Controller den User setzt. |
 | **KI-Provider** | Ziel **`system.ai`** + optional manuelle Keys über **`@iobroker/ai-core`**. Opt-in, Secret-Heuristik, kein KI-Flut im Admin-Profil. |
-| **Skript-KI** | Zuerst Beschreibung/Kommentare; `common.source` nur Lücken. Variante B = Backup. |
+| **Skript-KI** | Kommentar/`common.desc` zuerst; `common.source` nur Lücken. Blockly/Rules nur Name. Variante B = Backup. |
 | **Geräte / Absicht** | DM/`type-detector` Best Effort; optionales **`common.custom.autodoc`**. |
 | **Nicht** | Eigener MCP-Server; Cursor-Abo als `aiApiKey`; Controller-Minimum nur für User-Feld. |
 
@@ -137,7 +137,7 @@ Bei Controller-/Admin-Sprüngen diese Tabelle **ersetzen**, nicht stapeln.
 | **Tiefe** | Pro Skript Kurztext wenn Feature an; optional eine globale Zusammenfassung; Admin ohne KI-Marketing. |
 | **Datenschutz** | Opt-in, Heuristik gegen Secrets (wie `filterNative`), kein Vollversprechen. |
 | **Provider** | Bis Plattform-Anschluss: `native`-Felder; danach `system.ai` \| manuell. |
-| **Quelle (nächster Schritt)** | Zuerst `common.desc` / Kommentare; `common.source` nur Lücken. |
+| **Quelle** | Kommentar/`common.desc` zuerst; voller `common.source` nur bei dünnem Intent. Blockly/Rules nur Name. |
 
 ---
 
