@@ -154,7 +154,7 @@
 				"_generateStatus": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.js",
+					"url": "custom/customComponents.js?v=3",
 					"name": "AutodocSet/Components/GenerateStatus",
 					"guiApi": 2,
 					"doNotSave": true,
@@ -409,7 +409,7 @@
 				"adapterNotes": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.js",
+					"url": "custom/customComponents.js?v=3",
 					"name": "AutodocSet/Components/NotesTable",
 					"guiApi": 2,
 					"label": "Adapter notes",
@@ -429,7 +429,7 @@
 				"roomNotes": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.js",
+					"url": "custom/customComponents.js?v=3",
 					"name": "AutodocSet/Components/NotesTable",
 					"guiApi": 2,
 					"label": "Room notes",
@@ -459,7 +459,7 @@
 				"onboardingHideRooms": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.js",
+					"url": "custom/customComponents.js?v=3",
 					"name": "AutodocSet/Components/NotesTable",
 					"guiApi": 2,
 					"label": "Hidden rooms (Onboarding)",
@@ -473,7 +473,7 @@
 				"onboardingHideAdapters": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.js",
+					"url": "custom/customComponents.js?v=3",
 					"name": "AutodocSet/Components/NotesTable",
 					"guiApi": 2,
 					"label": "Hidden adapters (Onboarding)",
@@ -514,7 +514,7 @@
 				"userHideRooms": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.js",
+					"url": "custom/customComponents.js?v=3",
 					"name": "AutodocSet/Components/NotesTable",
 					"guiApi": 2,
 					"label": "Hidden rooms (User/Family)",
@@ -528,7 +528,7 @@
 				"userHideAdapters": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.js",
+					"url": "custom/customComponents.js?v=3",
 					"name": "AutodocSet/Components/NotesTable",
 					"guiApi": 2,
 					"label": "Hidden adapters (User/Family)",
@@ -959,7 +959,7 @@
 				"adminChapterOrderJson": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.js",
+					"url": "custom/customComponents.js?v=3",
 					"name": "AutodocSet/Components/ChapterLayout",
 					"guiApi": 2,
 					"label": "Admin chapter layout",
@@ -979,7 +979,7 @@
 				"userChapterOrderJson": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.js",
+					"url": "custom/customComponents.js?v=3",
 					"name": "AutodocSet/Components/ChapterLayout",
 					"guiApi": 2,
 					"label": "User chapter layout",
@@ -999,7 +999,7 @@
 				"onboardingChapterOrderJson": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.js",
+					"url": "custom/customComponents.js?v=3",
 					"name": "AutodocSet/Components/ChapterLayout",
 					"guiApi": 2,
 					"label": "Onboarding chapter layout",
@@ -1031,7 +1031,7 @@
 				"customDocSectionsJson": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.js",
+					"url": "custom/customComponents.js?v=3",
 					"name": "AutodocSet/Components/CustomDocSections",
 					"guiApi": 2,
 					"label": "Custom Markdown sections",
@@ -1051,7 +1051,7 @@
 				"_htmlStyling": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.js",
+					"url": "custom/customComponents.js?v=3",
 					"name": "AutodocSet/Components/HtmlStyling",
 					"guiApi": 2,
 					"doNotSave": true,
