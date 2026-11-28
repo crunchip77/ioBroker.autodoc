@@ -42,7 +42,7 @@ Files land under `/files/autodoc.<instance>/` (latest HTML plus rotated `.md` / 
 
 - **Node.js** ≥ 22 (`package.json` → `engines`)
 - **ioBroker.js-controller** ≥ 6.0.11 (`io-package.json` → `common.dependencies`)
-- **ioBroker Admin** ≥ 7.8.23 (`common.globalDependencies`) — needed for the **json** configuration UI
+- **ioBroker Admin** ≥ 8.0.0 (`common.globalDependencies`) — jsonConfig plus React chapter layout (`guiApi` 2)
 
 No other adapters are required. Optional: a **web** adapter to open generated files outside the Admin file browser. **PDF** needs optional **`puppeteer`** in the adapter directory — see [Optional PDF export](#optional-pdf-export-puppeteer).
 
@@ -230,6 +230,7 @@ h2 { border-bottom-color: var(--link); }
 - **Mermaid:** removed auto host topology (`autoMermaidHostGraph`). Manual diagram is **opt-in** (`enableManualMermaid`); existing instances that already have diagram text keep it until they turn the option off. `io-package.json` no longer defaults the flag to `false` (that would wipe diagrams on Git/npm upgrade).
 - **Context-Pack:** each generate writes compact `autodoc-context.json` under `/files/` (inventory, delta, rooms, forum card, maintenance gaps). Full model stays `autodoc-latest.json`.
 - **`sendTo`:** `getContextPack`, `getExportMeta`, `getRoomBrief` (plus existing `generateNow` / `getStatus` / `getForumCard`). `generateNow` checks the sender when js-controller ≥ 7.2.5 sets `obj.user` (needs group object.write); older controllers / scripts unchanged. js-controller minimum stays ≥ 6.0.11.
+- **Admin React (first slice):** HTML tab chapter order/visibility is a list (drag or arrows), still stored as the same JSON strings. Needs **Admin 8**. jsonConfig remains the instance UI.
 
 ### 0.9.48 (2026-09-22)
 

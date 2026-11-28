@@ -11,6 +11,8 @@
 		"install/**",
 		"controller.js",
 		"install.js",
-		"uninstall.js"
+		"uninstall.js",
+		"src-admin/**",
+		"admin/custom/**"
 	]
 }

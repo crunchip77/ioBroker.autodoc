@@ -67,6 +67,7 @@
     "main.js",
     "lib/",
     "www/",
+    "admin/custom/",
     "admin{,/!(src)/**}/!(tsconfig|tsconfig.*|.eslintrc).{json,json5}",
     "admin{,/!(src)/**}/*.{html,css,png,svg,jpg,js}"
   ],
@@ -77,6 +78,7 @@
     "test": "npm run test:js && npm run test:package",
     "check": "tsc --noEmit -p tsconfig.check.json",
     "lint": "eslint -c eslint.config.mjs .",
+    "build:admin": "npm --prefix src-admin ci && npm --prefix src-admin run build && node scripts/copy-admin-custom.js",
     "adapter-check": "npx --yes @iobroker/repochecker@5.11.1 \"https://github.com/crunchip77/ioBroker.autodoc\" main --local",
     "i18n:sync-mermaid-help": "node scripts/sync-mermaid-help-i18n-key.js",
     "translate": "translate-adapter",

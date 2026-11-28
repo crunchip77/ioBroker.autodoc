@@ -113,8 +113,9 @@ Ein Paket nach dem anderen. Begründung: [PLAN — Plattform](PLAN.md#plattform-
 jsonConfig bleibt bis Cutover die laufende UI. [PLAN](PLAN.md#admin-ui-react-zielbild).
 
 - [ ] Instanz-Ansicht in React (Tabs analog heute)
+- [x] Kapitel-Listen in jsonConfig (`type: custom`, Admin 8 `guiApi: 2`) — Reihenfolge/Sichtbarkeit ohne JSON-Textfelder; `native` bleibt JSON-String
 - [ ] Cutover: `adminUI.config`; ein `native`-Schema
-- [ ] Nutzen: Kapitel-DnD, Listen statt JSON-Strings, `@iobroker/ai-gui` / `system.ai`, Generate-Status
+- [ ] Nutzen: `@iobroker/ai-gui` / `system.ai`, Generate-Status
 - [ ] i18n: Keys aus `admin/i18n` wiederverwenden
 - [ ] Nicht im selben Schritt: MCP-Server, Asset-Upload
 

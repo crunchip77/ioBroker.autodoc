@@ -9,6 +9,9 @@
 
 *.code-workspace
 node_modules
+src-admin/node_modules
+src-admin/build
+.__mf__temp
 nbproject
 
 # npm package files

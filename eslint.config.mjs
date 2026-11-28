@@ -24,6 +24,9 @@ export default [
 			'controller.js',
 			'install.js',
 			'uninstall.js',
+			'src-admin/',
+			'admin/custom/',
+			'.__mf__temp/',
 		],
 	},
 	{
