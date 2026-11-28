@@ -76,7 +76,7 @@ Produkt-Roadmap lebt in **TODO/PLAN**, nicht als GitHub-Issue-Kopie.
 | Context-Pack (`autodoc-context.json`) | ✅ Datei pro Lauf |
 | `sendTo` Lesen (`getContextPack` / Meta / Raum) | ✅ |
 | `sendTo` `generateNow` Absender | ✅ User nur wenn Controller ihn setzt (`object.write`) |
-| React-Instanz (Cutover) | ⬜ jsonConfig bleibt; Kapitel- und Custom-Section-UI sind React-Custom |
+| React-Instanz (Cutover) | ⬜ jsonConfig bleibt; Kapitel, Custom-Sections, Generate-Status sind React-Custom |
 | `system.ai`, DM, `common.custom` | ⬜ [TODO § 3](TODO.md#naechste-features) |
 | Backup / KI-B | ⬜ zurückgestellt |
 

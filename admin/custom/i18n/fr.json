@@ -39,5 +39,18 @@
 	"custom_section_add": "Ajouter une section",
 	"custom_profile_admin": "Admin",
 	"custom_profile_user": "Utilisateur/famille",
-	"custom_profile_onboarding": "Onboarding"
+	"custom_profile_onboarding": "Onboarding",
+	"gen_hint": "Produit le HTML admin, utilisateur et onboarding. Une IA locale peut prendre plusieurs minutes. Le bouton vise cette instance, pas autodoc.0 en dur.",
+	"gen_status_idle": "Prêt",
+	"gen_status_running": "Génération en cours …",
+	"gen_status_never": "Pas encore généré",
+	"gen_status_last": "Dernier",
+	"gen_status_next": "Prochain",
+	"gen_btn": "Générer la documentation maintenant",
+	"gen_confirm_title": "Générer la documentation",
+	"gen_confirm_text": "Lancer maintenant ? Avec Ollama cela peut prendre plusieurs minutes. Un second clic pendant l’exécution est ignoré.",
+	"gen_confirm_ok": "Générer",
+	"gen_confirm_cancel": "Annuler",
+	"gen_error": "Impossible de lire le statut.",
+	"gen_forbidden": "Non autorisé (object.write)."
 }

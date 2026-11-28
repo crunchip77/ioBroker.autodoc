@@ -151,41 +151,14 @@
 					"size": 4,
 					"newLine": true
 				},
-				"_generateHint": {
-					"type": "staticText",
-					"text": "Generate now hint",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"_generateButton": {
-					"type": "setState",
-					"id": "autodoc.0.action.generate",
-					"val": true,
+				"_generateStatus": {
+					"type": "custom",
+					"i18n": true,
+					"url": "custom/customComponents.js",
+					"name": "AutodocSet/Components/GenerateStatus",
+					"guiApi": 2,
+					"doNotSave": true,
 					"label": "Generate documentation now",
-					"variant": "contained",
-					"confirm": {
-						"title": "Generate documentation",
-						"text": "Start documentation generation now? This may take a few seconds.",
-						"ok": "Generate",
-						"cancel": "Cancel"
-					},
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 6,
-					"lg": 4,
-					"xl": 3
-				},
-				"_lastGenStatus": {
-					"type": "textSendTo",
-					"command": "getStatus",
-					"label": "Last generated",
-					"container": "div",
-					"copyToClipboard": false,
 					"newLine": true,
 					"xs": 12,
 					"sm": 12,

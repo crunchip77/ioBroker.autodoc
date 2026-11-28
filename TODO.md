@@ -116,7 +116,8 @@ jsonConfig bleibt bis Cutover die laufende UI. [PLAN](PLAN.md#admin-ui-react-zie
 - [x] Kapitel-Listen in jsonConfig (`type: custom`, Admin 8 `guiApi: 2`) — Reihenfolge/Sichtbarkeit ohne JSON-Textfelder; `native` bleibt JSON-String
 - [x] Custom-Markdown-Abschnitte als Formular (gleiche `native`-JSON-String)
 - [ ] Cutover: `adminUI.config`; ein `native`-Schema
-- [ ] Nutzen: `@iobroker/ai-gui` / `system.ai`, Generate-Status
+- [ ] Nutzen: `@iobroker/ai-gui` / `system.ai`
+- [x] Generate-Status in jsonConfig (`type: custom`) — Instanz per `sendTo`, nicht fest `autodoc.0`
 - [ ] i18n: Keys aus `admin/i18n` wiederverwenden
 - [ ] Nicht im selben Schritt: MCP-Server, Asset-Upload
 

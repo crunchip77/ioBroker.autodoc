@@ -78,7 +78,8 @@ Configure the instance in **ioBroker Admin** (basics, manual notes, advanced, no
 | `getRoomBrief` | optional payload `Wohnzimmer` or `{ room: 'Wohnzimmer' }` → `{ result, query, items }` |
 | `getForumCard` | **string** (forum plaintext; jsonConfig) |
 | `generateNow` | `{ result: 'ok' }` or `{ result: 'error', error: 'forbidden' }` if `obj.user` is set and that user lacks group **object.write**. No `user` (older controller / script / adapter) → same as before |
-| `getStatus` / `cancelScriptSourceAi` | as before |
+| `getStatus` | `{ text, lastGeneration, nextGeneration, lastTrigger, running }` (`text` is the old one-line string) |
+| `cancelScriptSourceAi` | as before |
 
 ### Media, Redis, and state storage (short)
 
@@ -231,6 +232,7 @@ h2 { border-bottom-color: var(--link); }
 - **Context-Pack:** each generate writes compact `autodoc-context.json` under `/files/` (inventory, delta, rooms, forum card, maintenance gaps). Full model stays `autodoc-latest.json`.
 - **`sendTo`:** `getContextPack`, `getExportMeta`, `getRoomBrief` (plus existing `generateNow` / `getStatus` / `getForumCard`). `generateNow` checks the sender when js-controller ≥ 7.2.5 sets `obj.user` (needs group object.write); older controllers / scripts unchanged. js-controller minimum stays ≥ 6.0.11.
 - **Admin React (first slice):** HTML tab chapter order/visibility is a list (drag or arrows), still stored as the same JSON strings. Needs **Admin 8**. jsonConfig remains the instance UI.
+- **Admin React:** custom Markdown sections as a form; generate/status widget uses `sendTo` on this instance (not hardcoded `autodoc.0`). `getStatus` is `{ text, lastGeneration, nextGeneration, lastTrigger, running }`.
 
 ### 0.9.48 (2026-09-22)
 

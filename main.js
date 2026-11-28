@@ -22,6 +22,7 @@ const { buildForumCard } = require('./lib/forumCard');
 const { buildContextPack } = require('./lib/contextPack');
 const { parseContextPackJson, findRoomBrief, buildExportMeta } = require('./lib/sendToReadApi');
 const { normalizeMessageUser, groupsAllowObjectWrite } = require('./lib/sendToSenderAcl');
+const { buildGenerationStatus } = require('./lib/generationStatus');
 const { localizeCompareSummary } = require('./lib/docChangeFormat');
 
 /** Large exports live under adapter /files only; `documentation.*` body states use placeholders (see below). */
@@ -1365,18 +1366,18 @@ class Autodoc extends utils.Adapter {
 				const lastGen = await this.getStateAsync('info.lastGeneration');
 				const nextGen = await this.getStateAsync('info.nextGeneration');
 				const lastTrigger = await this.getStateAsync('info.lastTrigger');
-				const lastVal = lastGen && lastGen.val ? String(lastGen.val) : '';
-				const nextVal = nextGen && nextGen.val ? String(nextGen.val) : '';
-				const triggerVal = lastTrigger && lastTrigger.val ? String(lastTrigger.val) : '';
-				const display = lastVal
-					? `${lastVal}${triggerVal ? ` (${triggerVal})` : ''}${nextVal ? ` · Next: ${nextVal}` : ''}`
-					: 'Not yet generated';
+				const payload = buildGenerationStatus({
+					lastGeneration: lastGen && lastGen.val,
+					nextGeneration: nextGen && nextGen.val,
+					lastTrigger: lastTrigger && lastTrigger.val,
+					running: this._documentationGenerationInProgress,
+				});
 				if (obj.callback) {
-					this.sendTo(obj.from, obj.command, display, obj.callback);
+					this.sendTo(obj.from, obj.command, payload, obj.callback);
 				}
 			} catch {
 				if (obj.callback) {
-					this.sendTo(obj.from, obj.command, 'Error reading status', obj.callback);
+					this.sendTo(obj.from, obj.command, { text: 'Error reading status', running: false }, obj.callback);
 				}
 			}
 			return;
