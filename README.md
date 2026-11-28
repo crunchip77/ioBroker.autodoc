@@ -235,6 +235,7 @@ h2 { border-bottom-color: var(--link); }
 - **Admin React:** instance tabs are Admin 8 custom widgets (`guiApi: 2`) with the same `native` fields. `generateNow` / forum card / script-KI cancel use `sendTo` on this instance. Cloud **API keys** stay jsonConfig `password` (encrypted). Named ESM exports so Admin 8 can load them. `getStatus` is `{ text, lastGeneration, nextGeneration, lastTrigger, running }`.
 - **system.ai:** instance AI can use Admin **System → AI** (`aiCredentialType: system`) via `@iobroker/ai-core`. **KI off** still skips models (no silent inherit). Manual Ollama/Groq/Mistral/Anthropic unchanged. js-controller minimum stays ≥ 6.0.11 (credential store needs 7.2+).
 - **Script KI:** opt-in summaries prefer **comments / `common.desc`**; full `common.source` only when that intent is thin. Blockly/Rules: name only.
+- **Devices:** room cards use Device Manager / type-detector kinds (`rgb`, `blind`, …) when present; otherwise ChannelDetector on the channel. Enum membership is unchanged.
 
 ### 0.9.48 (2026-09-22)
 

@@ -78,7 +78,8 @@ Produkt-Roadmap lebt in **TODO/PLAN**, nicht als GitHub-Issue-Kopie.
 | `sendTo` `generateNow` Absender | ✅ User nur wenn Controller ihn setzt (`object.write`) |
 | React-Instanz (Cutover) | ⬜ jsonConfig bleibt die Hülle; alle Instanz-Tabs sind React-Custom (API-Key weiter jsonConfig-password) |
 | `system.ai` | ✅ Credential `system` \| `manual`; Keys weiter jsonConfig-password im Manual-Modus |
-| DM, `common.custom` | ⬜ [TODO § 3](TODO.md#naechste-features) |
+| Device Manager / type-detector | ✅ Best Effort: Kanal-`role` + `@iobroker/type-detector`; `common.custom.autodoc` extra |
+| `common.custom.autodoc` | ⬜ [TODO § 3](TODO.md#naechste-features) |
 | Backup / KI-B | ⬜ zurückgestellt |
 
 ---
@@ -105,7 +106,7 @@ Checkboxen: [TODO § 3.2](TODO.md#admin-react).
 | **`sendTo`** | Lesekommandos für Pack/Meta/Raumkurz; `generateNow` mit User-Recht wo der Controller den User setzt. |
 | **KI-Provider** | Ziel **`system.ai`** + optional manuelle Keys über **`@iobroker/ai-core`**. Opt-in, Secret-Heuristik, kein KI-Flut im Admin-Profil. |
 | **Skript-KI** | Kommentar/`common.desc` zuerst; `common.source` nur Lücken. Blockly/Rules nur Name. Variante B = Backup. |
-| **Geräte / Absicht** | DM/`type-detector` Best Effort; optionales **`common.custom.autodoc`**. |
+| **Geräte / Absicht** | DM-Kanal-`role` + `@iobroker/type-detector` Best Effort; optionales **`common.custom.autodoc`**. |
 | **Nicht** | Eigener MCP-Server; Cursor-Abo als `aiApiKey`; Controller-Minimum nur für User-Feld. |
 
 Reihenfolge: [TODO § 3.1](TODO.md#plattform-2026-11).

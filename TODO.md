@@ -103,7 +103,7 @@ Ein Paket nach dem anderen. Begründung: [PLAN — Plattform](PLAN.md#plattform-
 - [ ] **4 — React-Instanz** — [§ 3.2](#admin-react)
 - [x] **5 — KI über `system.ai` / `@iobroker/ai-core`** — Credential `system` \| `manual`; bestehende Provider bleiben. AutoDoc bleibt Batch-Doku. (`@iobroker/ai-gui` / Cutover extra)
 - [x] **6 — Skript-KI** — Kommentar/`common.desc` zuerst; `common.source` nur Lücken. Blockly/Rules nur Name. Variante B weiter an Backup.
-- [ ] **7 — Geräte** — Device Manager (`dm:`) / type-detector **Best Effort**.
+- [x] **7 — Geräte** — Device Manager (`common.role` am Kanal) / `@iobroker/type-detector` **Best Effort**; Enums bleiben die Mitgliedschaft.
 - [ ] **8 — `common.custom.autodoc`** — optional ein Satz am Objekt; `manualContext` in `native` bleibt Fallback.
 
 <a id="admin-react"></a>
