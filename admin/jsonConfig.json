@@ -154,7 +154,7 @@
 				"_generateStatus": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.js?v=3",
+					"url": "custom/customComponents.js?v=4",
 					"name": "AutodocSet/Components/GenerateStatus",
 					"guiApi": 2,
 					"doNotSave": true,
@@ -185,9 +185,14 @@
 			"type": "panel",
 			"label": "My documentation",
 			"items": {
-				"_documentationOrientation": {
-					"type": "staticText",
-					"text": "Admin tab orientation documentation",
+				"_manualDocs": {
+					"type": "custom",
+					"i18n": true,
+					"url": "custom/customComponents.js?v=4",
+					"name": "AutodocSet/Components/ManualDocs",
+					"guiApi": 2,
+					"doNotSave": true,
+					"label": "My documentation",
 					"newLine": true,
 					"xs": 12,
 					"sm": 12,
@@ -195,211 +200,23 @@
 					"lg": 12,
 					"xl": 12
 				},
-				"_manualHint": {
-					"type": "staticText",
-					"text": "Manual documentation hint",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"_manualSectionProject": {
-					"type": "header",
-					"text": "Manual section project",
-					"size": 4,
-					"newLine": true
-				},
-				"projectName": {
-					"type": "text",
-					"label": "Project name",
-					"help": "Name of the ioBroker project or installation. Shown in exports and notifications. Example: Demo home or Musterhaus Schulweg (use fictional labels in public screenshots).",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 6,
-					"lg": 6,
-					"xl": 6
-				},
-				"projectDescription": {
-					"type": "text",
-					"label": "Project description",
-					"help": "What the installation covers in one or two sentences (e.g. family home: heating, lighting, security). Shown in exports as the short system summary.\n\nCounts toward the optional documentation setup score when that check is on (Advanced tab — minimum length).",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"manualContact": {
-					"type": "text",
-					"label": "Contact person",
-					"help": "Who manages this system? e.g. 'Max Mustermann, Telegram @max' - shown so guests and family know who to ask",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 6,
-					"lg": 6,
-					"xl": 6
-				},
-				"additionalNotes": {
-					"type": "text",
-					"label": "General notes",
-					"help": "Anything that doesn't fit elsewhere: e.g. 'Backup runs every Sunday, server is in the basement' — same field for maintenance windows, NAS paths, or hardware quirks.",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"_guestFamilyPlainHeader": {
-					"type": "header",
-					"text": "Guest & family (plain language)",
-					"size": 4,
-					"newLine": true
-				},
-				"guestHelpNote": {
-					"type": "text",
-					"label": "Help & emergencies (guests/family)",
-					"help": "Who to call, what to try if something fails, where the fuse box is — your words only; nothing is invented automatically.",
-					"minRows": 4,
-					"maxRows": 16,
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"homeRoutinesNote": {
-					"type": "text",
-					"label": "Routines & automations (your words)",
-					"help": "Describe in everyday language what often runs by itself (lights, heating, blinds). Shown near the script list; complements technical script names.",
-					"minRows": 4,
-					"maxRows": 18,
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"ownerPlaybookNote": {
-					"type": "text",
-					"label": "How we run this home (your playbook)",
-					"help": "Step-by-step or bullet notes only you maintain: typical order of doing things, what must be done, what guests or family must not change (your words; nothing is invented automatically). Shown as its own section in family and guest docs.",
-					"minRows": 4,
-					"maxRows": 22,
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
+				"projectName": { "type": "text", "label": "Project name", "hidden": true },
+				"projectDescription": { "type": "text", "label": "Project description", "hidden": true },
+				"manualContact": { "type": "text", "label": "Contact person", "hidden": true },
+				"additionalNotes": { "type": "text", "label": "General notes", "hidden": true },
+				"guestHelpNote": { "type": "text", "label": "Help & emergencies (guests/family)", "hidden": true },
+				"homeRoutinesNote": { "type": "text", "label": "Routines & automations (your words)", "hidden": true },
+				"ownerPlaybookNote": { "type": "text", "label": "How we run this home (your playbook)", "hidden": true },
 				"enableManualMermaid": {
 					"type": "checkbox",
 					"label": "Include Mermaid diagram in documentation",
-					"help": "Off by default. Enable only if you want to maintain a small diagram yourself. This is not an automatic wiring graph.",
-					"default": false,
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
+					"hidden": true
 				},
-				"manualMermaidDiagram": {
-					"type": "text",
-					"label": "Mermaid diagram (optional)",
-					"help": "Your own Mermaid source (flowchart, sequence, …). HTML embeds SVG when `@mermaid-js/mermaid-cli` is installed; otherwise the browser may load Mermaid from jsDelivr. Markdown keeps a mermaid fence. Hide with chapter id `mermaid`. Tip: `flowchart LR` uses page width.",
-					"placeholder": "flowchart LR\n    DEMOROOM --> DEMOGW",
-					"minRows": 4,
-					"maxRows": 28,
-					"newLine": true,
-					"hidden": "data.enableManualMermaid !== true",
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"_docsLinkReadmeMermaidCookbook": {
-					"type": "staticLink",
-					"label": "Docs link README Mermaid cookbook",
-					"href": "https://github.com/crunchip77/ioBroker.autodoc/blob/main/README.md#mermaid-cookbook-examples",
-					"target": "_blank",
-					"newLine": true,
-					"hidden": "data.enableManualMermaid !== true",
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"_troubleshootQuickHeader": {
-					"type": "header",
-					"text": "Troubleshooting — quick lines (optional)",
-					"size": 4,
-					"newLine": true
-				},
-				"_troubleshootQuickHint": {
-					"type": "staticText",
-					"text": "Troubleshooting quick lines hint",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"troubleshootWifiHint": {
-					"type": "text",
-					"label": "Quick: Wi-Fi / network",
-					"help": "One line, e.g. guest Wi-Fi name or where a repeater is — optional.",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 6,
-					"lg": 6,
-					"xl": 6
-				},
-				"troubleshootPowerHint": {
-					"type": "text",
-					"label": "Quick: power / fuses",
-					"help": "One line, e.g. where the electrical panel is — optional.",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 6,
-					"lg": 6,
-					"xl": 6
-				},
-				"troubleshootWaterHint": {
-					"type": "text",
-					"label": "Quick: water shutoff",
-					"help": "One line, e.g. where to turn off main water — optional.",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 6,
-					"lg": 6,
-					"xl": 6
-				},
-				"troubleshootExtraHint": {
-					"type": "text",
-					"label": "Quick: other",
-					"help": "One more short line (alarm code location, key box, etc.) — optional.",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 6,
-					"lg": 6,
-					"xl": 6
-				},
+				"manualMermaidDiagram": { "type": "text", "label": "Mermaid diagram (optional)", "hidden": true },
+				"troubleshootWifiHint": { "type": "text", "label": "Quick: Wi-Fi / network", "hidden": true },
+				"troubleshootPowerHint": { "type": "text", "label": "Quick: power / fuses", "hidden": true },
+				"troubleshootWaterHint": { "type": "text", "label": "Quick: water shutoff", "hidden": true },
+				"troubleshootExtraHint": { "type": "text", "label": "Quick: other", "hidden": true },
 				"_adapterNotesHeader": {
 					"type": "header",
 					"text": "Per-adapter notes",
@@ -409,7 +226,7 @@
 				"adapterNotes": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.js?v=3",
+					"url": "custom/customComponents.js?v=4",
 					"name": "AutodocSet/Components/NotesTable",
 					"guiApi": 2,
 					"label": "Adapter notes",
@@ -429,7 +246,7 @@
 				"roomNotes": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.js?v=3",
+					"url": "custom/customComponents.js?v=4",
 					"name": "AutodocSet/Components/NotesTable",
 					"guiApi": 2,
 					"label": "Room notes",
@@ -459,7 +276,7 @@
 				"onboardingHideRooms": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.js?v=3",
+					"url": "custom/customComponents.js?v=4",
 					"name": "AutodocSet/Components/NotesTable",
 					"guiApi": 2,
 					"label": "Hidden rooms (Onboarding)",
@@ -473,7 +290,7 @@
 				"onboardingHideAdapters": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.js?v=3",
+					"url": "custom/customComponents.js?v=4",
 					"name": "AutodocSet/Components/NotesTable",
 					"guiApi": 2,
 					"label": "Hidden adapters (Onboarding)",
@@ -514,7 +331,7 @@
 				"userHideRooms": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.js?v=3",
+					"url": "custom/customComponents.js?v=4",
 					"name": "AutodocSet/Components/NotesTable",
 					"guiApi": 2,
 					"label": "Hidden rooms (User/Family)",
@@ -528,7 +345,7 @@
 				"userHideAdapters": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.js?v=3",
+					"url": "custom/customComponents.js?v=4",
 					"name": "AutodocSet/Components/NotesTable",
 					"guiApi": 2,
 					"label": "Hidden adapters (User/Family)",
@@ -959,7 +776,7 @@
 				"adminChapterOrderJson": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.js?v=3",
+					"url": "custom/customComponents.js?v=4",
 					"name": "AutodocSet/Components/ChapterLayout",
 					"guiApi": 2,
 					"label": "Admin chapter layout",
@@ -979,7 +796,7 @@
 				"userChapterOrderJson": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.js?v=3",
+					"url": "custom/customComponents.js?v=4",
 					"name": "AutodocSet/Components/ChapterLayout",
 					"guiApi": 2,
 					"label": "User chapter layout",
@@ -999,7 +816,7 @@
 				"onboardingChapterOrderJson": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.js?v=3",
+					"url": "custom/customComponents.js?v=4",
 					"name": "AutodocSet/Components/ChapterLayout",
 					"guiApi": 2,
 					"label": "Onboarding chapter layout",
@@ -1031,7 +848,7 @@
 				"customDocSectionsJson": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.js?v=3",
+					"url": "custom/customComponents.js?v=4",
 					"name": "AutodocSet/Components/CustomDocSections",
 					"guiApi": 2,
 					"label": "Custom Markdown sections",
@@ -1051,7 +868,7 @@
 				"_htmlStyling": {
 					"type": "custom",
 					"i18n": true,
-					"url": "custom/customComponents.js?v=3",
+					"url": "custom/customComponents.js?v=4",
 					"name": "AutodocSet/Components/HtmlStyling",
 					"guiApi": 2,
 					"doNotSave": true,

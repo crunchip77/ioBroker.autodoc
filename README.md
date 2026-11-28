@@ -232,7 +232,7 @@ h2 { border-bottom-color: var(--link); }
 - **Context-Pack:** each generate writes compact `autodoc-context.json` under `/files/` (inventory, delta, rooms, forum card, maintenance gaps). Full model stays `autodoc-latest.json`.
 - **`sendTo`:** `getContextPack`, `getExportMeta`, `getRoomBrief` (plus existing `generateNow` / `getStatus` / `getForumCard`). `generateNow` checks the sender when js-controller ≥ 7.2.5 sets `obj.user` (needs group object.write); older controllers / scripts unchanged. js-controller minimum stays ≥ 6.0.11.
 - **Admin React (first slice):** HTML tab chapter order/visibility is a list (drag or arrows), still stored as the same JSON strings. Needs **Admin 8**. jsonConfig remains the instance UI.
-- **Admin React:** custom Markdown sections as a form; generate/status widget uses `sendTo` on this instance (not hardcoded `autodoc.0`). `getStatus` is `{ text, lastGeneration, nextGeneration, lastTrigger, running }`. Custom widgets are **named** ESM exports (`GenerateStatus` / `CustomDocSections` / `ChapterLayout` / `NotesTable` / `HtmlStyling`) so Admin 8 can load them. Adapter/room notes, hide lists, and optional HTML font/CSS keep the same `native` fields.
+- **Admin React:** custom Markdown sections as a form; generate/status widget uses `sendTo` on this instance (not hardcoded `autodoc.0`). `getStatus` is `{ text, lastGeneration, nextGeneration, lastTrigger, running }`. Custom widgets are **named** ESM exports (`GenerateStatus` / `CustomDocSections` / `ChapterLayout` / `NotesTable` / `HtmlStyling` / `ManualDocs`) so Admin 8 can load them. **My documentation** (project, guests, Mermaid, quick lines), notes, hide lists, and HTML font/CSS keep the same `native` fields.
 
 ### 0.9.48 (2026-09-22)
 
