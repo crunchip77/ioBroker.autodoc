@@ -2,4 +2,6 @@ import ChapterLayout from './ChapterLayout';
 import CustomDocSections from './CustomDocSections';
 import GenerateStatus from './GenerateStatus';
 
+// Named exports: Admin 8 sucht AutodocSet/Components/<Name> in den ESM-Exports, nicht nur im default-Objekt.
+export { ChapterLayout, CustomDocSections, GenerateStatus };
 export default { ChapterLayout, CustomDocSections, GenerateStatus };
