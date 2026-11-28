@@ -407,29 +407,18 @@
 					"newLine": true
 				},
 				"adapterNotes": {
-					"type": "table",
+					"type": "custom",
+					"i18n": true,
+					"url": "custom/customComponents.js",
+					"name": "AutodocSet/Components/NotesTable",
+					"guiApi": 2,
 					"label": "Adapter notes",
-					"help": "Add a human-readable note for specific adapters (shown in all profiles). Table row example: adapter hue — note Living room scenes — wall switch overrides.",
 					"newLine": true,
 					"xs": 12,
 					"sm": 12,
 					"md": 12,
 					"lg": 12,
-					"xl": 12,
-					"items": [
-						{
-							"attr": "adapter",
-							"type": "text",
-							"title": "Adapter (e.g. telegram)",
-							"width": "30%"
-						},
-						{
-							"attr": "note",
-							"type": "text",
-							"title": "Note",
-							"width": "70%"
-						}
-					]
+					"xl": 12
 				},
 				"_roomNotesHeader": {
 					"type": "header",
@@ -438,29 +427,18 @@
 					"newLine": true
 				},
 				"roomNotes": {
-					"type": "table",
+					"type": "custom",
+					"i18n": true,
+					"url": "custom/customComponents.js",
+					"name": "AutodocSet/Components/NotesTable",
+					"guiApi": 2,
 					"label": "Room notes",
-					"help": "Add a human-readable note for specific rooms (shown in User and Onboarding profiles). Example: room Kitchen — note Gas shutoff — left of sink.",
 					"newLine": true,
 					"xs": 12,
 					"sm": 12,
 					"md": 12,
 					"lg": 12,
-					"xl": 12,
-					"items": [
-						{
-							"attr": "room",
-							"type": "text",
-							"title": "Room name",
-							"width": "30%"
-						},
-						{
-							"attr": "note",
-							"type": "text",
-							"title": "Note",
-							"width": "70%"
-						}
-					]
+					"xl": 12
 				},
 				"_onboardingHideHeader": {
 					"type": "header",
@@ -479,42 +457,32 @@
 					"xl": 12
 				},
 				"onboardingHideRooms": {
-					"type": "table",
+					"type": "custom",
+					"i18n": true,
+					"url": "custom/customComponents.js",
+					"name": "AutodocSet/Components/NotesTable",
+					"guiApi": 2,
 					"label": "Hidden rooms (Onboarding)",
-					"help": "Onboarding hidden rooms help",
 					"newLine": true,
 					"xs": 12,
-					"sm": 6,
-					"md": 6,
-					"lg": 6,
-					"xl": 6,
-					"items": [
-						{
-							"attr": "room",
-							"type": "text",
-							"title": "Room name (exact)",
-							"width": "100%"
-						}
-					]
+					"sm": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
 				},
 				"onboardingHideAdapters": {
-					"type": "table",
+					"type": "custom",
+					"i18n": true,
+					"url": "custom/customComponents.js",
+					"name": "AutodocSet/Components/NotesTable",
+					"guiApi": 2,
 					"label": "Hidden adapters (Onboarding)",
-					"help": "Onboarding hidden adapters help",
-					"newLine": false,
+					"newLine": true,
 					"xs": 12,
-					"sm": 6,
-					"md": 6,
-					"lg": 6,
-					"xl": 6,
-					"items": [
-						{
-							"attr": "adapter",
-							"type": "text",
-							"title": "Adapter name (e.g. backitup)",
-							"width": "100%"
-						}
-					]
+					"sm": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
 				},
 				"onboardingGuestShowScriptNames": {
 					"type": "checkbox",
@@ -544,42 +512,32 @@
 					"xl": 12
 				},
 				"userHideRooms": {
-					"type": "table",
+					"type": "custom",
+					"i18n": true,
+					"url": "custom/customComponents.js",
+					"name": "AutodocSet/Components/NotesTable",
+					"guiApi": 2,
 					"label": "Hidden rooms (User/Family)",
-					"help": "User hidden rooms help",
 					"newLine": true,
 					"xs": 12,
-					"sm": 6,
-					"md": 6,
-					"lg": 6,
-					"xl": 6,
-					"items": [
-						{
-							"attr": "room",
-							"type": "text",
-							"title": "Room name (exact)",
-							"width": "100%"
-						}
-					]
+					"sm": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
 				},
 				"userHideAdapters": {
-					"type": "table",
+					"type": "custom",
+					"i18n": true,
+					"url": "custom/customComponents.js",
+					"name": "AutodocSet/Components/NotesTable",
+					"guiApi": 2,
 					"label": "Hidden adapters (User/Family)",
-					"help": "User hidden adapters help",
-					"newLine": false,
+					"newLine": true,
 					"xs": 12,
-					"sm": 6,
-					"md": 6,
-					"lg": 6,
-					"xl": 6,
-					"items": [
-						{
-							"attr": "adapter",
-							"type": "text",
-							"title": "Adapter name (e.g. backitup)",
-							"width": "100%"
-						}
-					]
+					"sm": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
 				}
 			}
 		},
@@ -1090,19 +1048,14 @@
 					"size": 4,
 					"newLine": true
 				},
-				"_advancedStylingOpenHint": {
-					"type": "staticText",
-					"text": "Advanced styling open hint",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"_advancedStylingHint": {
-					"type": "staticText",
-					"text": "Advanced HTML styling hint",
+				"_htmlStyling": {
+					"type": "custom",
+					"i18n": true,
+					"url": "custom/customComponents.js",
+					"name": "AutodocSet/Components/HtmlStyling",
+					"guiApi": 2,
+					"doNotSave": true,
+					"label": "Font stack (CSS)",
 					"newLine": true,
 					"xs": 12,
 					"sm": 12,
@@ -1113,26 +1066,12 @@
 				"htmlFontStack": {
 					"type": "text",
 					"label": "Font stack (CSS)",
-					"help": "Font stack help",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
+					"hidden": true
 				},
 				"htmlExtraCss": {
 					"type": "text",
 					"label": "Extra CSS",
-					"help": "Extra CSS help",
-					"minRows": 3,
-					"maxRows": 16,
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
+					"hidden": true
 				},
 				"_docsLinkReadmeHtmlCss": {
 					"type": "staticLink",

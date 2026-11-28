@@ -1,7 +1,8 @@
 import type React from 'react';
-import { Button, Dialog, DialogActions, DialogContent, DialogTitle, Stack, Typography } from '@mui/material';
+import { Button, Chip, Dialog, DialogActions, DialogContent, DialogTitle, Stack, Typography } from '@mui/material';
 import { ConfigGeneric, type ConfigGenericProps, type ConfigGenericState } from '@iobroker/json-config';
 
+import { widgetPanelSx } from './widgetChrome';
 import { widgetT } from './widgetI18n';
 
 type GenState = ConfigGenericState & {
@@ -151,8 +152,8 @@ export default class GenerateStatus extends ConfigGeneric<ConfigGenericProps, Ge
 		const never = !this.state.lastGeneration;
 		return (
 			<Stack
-				spacing={1}
-				sx={{ width: '100%' }}
+				spacing={1.5}
+				sx={widgetPanelSx}
 			>
 				<Typography
 					variant="body2"
@@ -160,13 +161,18 @@ export default class GenerateStatus extends ConfigGeneric<ConfigGenericProps, Ge
 				>
 					{this.t('gen_hint')}
 				</Typography>
-				<Typography variant="body1">
-					{this.state.running
-						? this.t('gen_status_running')
-						: never
-							? this.t('gen_status_never')
-							: this.t('gen_status_idle')}
-				</Typography>
+				<Chip
+					size="small"
+					color={this.state.running ? 'warning' : never ? 'default' : 'success'}
+					label={
+						this.state.running
+							? this.t('gen_status_running')
+							: never
+								? this.t('gen_status_never')
+								: this.t('gen_status_idle')
+					}
+					sx={{ alignSelf: 'flex-start' }}
+				/>
 				{this.state.lastGeneration ? (
 					<Typography variant="body2">
 						{this.t('gen_status_last')}: {this.state.lastGeneration}

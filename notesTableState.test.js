@@ -1,0 +1,29 @@
+'use strict';
+
+const { expect } = require('chai');
+const { modeFromAttr, parseRows, emptyRow, sanitizeRows, MAX_NOTE_ROWS } = require('./lib/notesTableState');
+
+describe('notesTableState', () => {
+	it('modeFromAttr erkennt Notizen vs. Ausblenden nur am Feldnamen', () => {
+		expect(modeFromAttr('adapterNotes')).to.deep.include({ keyField: 'adapter', hasNote: true });
+		expect(modeFromAttr('roomNotes')).to.deep.include({ keyField: 'room', hasNote: true });
+		expect(modeFromAttr('onboardingHideRooms')).to.deep.include({ keyField: 'room', hasNote: false });
+		expect(modeFromAttr('userHideAdapters')).to.deep.include({ keyField: 'adapter', hasNote: false });
+	});
+
+	it('parseRows liest native-Arrays und JSON-Strings', () => {
+		const mode = modeFromAttr('adapterNotes');
+		expect(parseRows('', mode)).to.deep.equal([]);
+		expect(parseRows([{ adapter: 'hue', note: 'Szene' }], mode)).to.deep.equal([{ adapter: 'hue', note: 'Szene' }]);
+		expect(parseRows('[{"adapter":"hue","note":"x"}]', mode)).to.deep.equal([{ adapter: 'hue', note: 'x' }]);
+		expect(parseRows([{ adapter: '', note: '' }], mode)).to.deep.equal([{ adapter: '', note: '' }]);
+	});
+
+	it('emptyRow und sanitizeRows halten die native-Form', () => {
+		const hide = modeFromAttr('userHideRooms');
+		expect(emptyRow(hide)).to.deep.equal({ room: '' });
+		expect(sanitizeRows([{ room: 'Küche' }], hide)).to.deep.equal([{ room: 'Küche' }]);
+		expect(parseRows([{ room: 'Küche' }, 1], hide)).to.deep.equal([{ room: 'Küche' }]);
+		expect(MAX_NOTE_ROWS).to.equal(40);
+	});
+});

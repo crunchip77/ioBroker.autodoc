@@ -7,6 +7,7 @@ import { ConfigGeneric, type ConfigGenericProps, type ConfigGenericState } from 
 
 import catalog from '../../lib/chapterCatalog.json';
 import layout from '../../lib/chapterLayoutState.js';
+import { widgetPanelSx } from './widgetChrome';
 import { widgetT } from './widgetI18n';
 
 const { mergeVisibleOrder, moveItem, moveItemTo, parseIdArray } = layout;
@@ -75,7 +76,7 @@ export default class ChapterLayout extends ConfigGeneric<ConfigGenericProps, Con
 		return (
 			<Stack
 				spacing={1}
-				sx={{ width: '100%' }}
+				sx={widgetPanelSx}
 			>
 				<Typography
 					variant="body2"

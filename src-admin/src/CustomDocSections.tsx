@@ -7,6 +7,7 @@ import Delete from '@mui/icons-material/Delete';
 import { ConfigGeneric, type ConfigGenericProps, type ConfigGenericState } from '@iobroker/json-config';
 
 import sections from '../../lib/customDocSectionsState.js';
+import { widgetAddSx, widgetPanelSx, widgetRowSx } from './widgetChrome';
 import { widgetT } from './widgetI18n';
 
 const { parseRows, stringifyRows, emptyRow, MAX_CUSTOM_SECTIONS } = sections;
@@ -49,7 +50,7 @@ export default class CustomDocSections extends ConfigGeneric<ConfigGenericProps,
 		return (
 			<Stack
 				spacing={1.5}
-				sx={{ width: '100%' }}
+				sx={widgetPanelSx}
 			>
 				<Typography
 					variant="body2"
@@ -61,7 +62,7 @@ export default class CustomDocSections extends ConfigGeneric<ConfigGenericProps,
 					<Stack
 						key={index}
 						spacing={1}
-						sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 1, p: 1.5 }}
+						sx={widgetRowSx}
 					>
 						<Stack
 							direction="row"
@@ -166,6 +167,7 @@ export default class CustomDocSections extends ConfigGeneric<ConfigGenericProps,
 					startIcon={<Add />}
 					disabled={!canAdd}
 					onClick={() => this.write([...rows, emptyRow()])}
+					sx={widgetAddSx}
 				>
 					{this.t('custom_section_add')}
 				</Button>
