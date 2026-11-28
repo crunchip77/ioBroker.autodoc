@@ -30,8 +30,14 @@ function copyDir(fromRel, toRel) {
 }
 
 fs.mkdirSync(dest, { recursive: true });
-copyFile('customComponents.js', 'customComponents.js');
-copyFile('customComponents.js.map', 'customComponents.js.map');
+copyFile('customComponents.8.js', 'customComponents.8.js');
+copyFile('customComponents.8.js.map', 'customComponents.8.js.map');
+for (const stale of ['customComponents.js', 'customComponents.js.map']) {
+	const p = path.join(dest, stale);
+	if (fs.existsSync(p)) {
+		fs.rmSync(p);
+	}
+}
 copyFile('mf-manifest.json', 'mf-manifest.json');
 copyDir('static', 'static');
 const assetsDest = path.join(dest, 'assets');
