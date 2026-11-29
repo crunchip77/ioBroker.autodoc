@@ -79,7 +79,7 @@ Produkt-Roadmap lebt in **TODO/PLAN**, nicht als GitHub-Issue-Kopie.
 | React-Instanz (Cutover) | ⬜ jsonConfig bleibt die Hülle; alle Instanz-Tabs sind React-Custom (API-Key weiter jsonConfig-password) |
 | `system.ai` | ✅ Credential `system` \| `manual`; Keys weiter jsonConfig-password im Manual-Modus |
 | Device Manager / type-detector | ✅ Best Effort: Kanal-`role` + `@iobroker/type-detector`; `common.custom.autodoc` extra |
-| `common.custom.autodoc` | ⬜ [TODO § 3](TODO.md#naechste-features) |
+| `common.custom.autodoc` | ✅ Satz am Objekt; native-Notizen Fallback |
 | Backup / KI-B | ⬜ zurückgestellt |
 
 ---
@@ -177,7 +177,7 @@ Forum ([Test Adapter autodoc](https://forum.iobroker.net/topic/84267/test-adapte
 **Noch offen / nur stückweise:**
 
 - Automatisierungs-Semantik über Skripte hinaus (Szenen, Node-RED, …) — **Best Effort** + Transparenz. Admin-Kapitel **Automatisierung im Überblick** ✅ 0.9.48.
-- Kuratierte „Warum“-Ebene und `common.custom.autodoc` (Paket 8).
+- Kuratierte „Warum“-Ebene: `common.custom.autodoc` am Objekt (Paket 8) ✅; native-Notizen bleiben.
 - User-Zeile `alive`/`connected`; Zeitplan-Landkarte vertiefen.
 - Weitere Diagnose-Signale nur bei harten Daten.
 
