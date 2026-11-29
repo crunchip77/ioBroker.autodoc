@@ -39,7 +39,7 @@ Stand **2026-11-28**, Version **`0.9.48`**. Alltag **`dev`** → nach geprüftem
 | **Bot-PR Auto-Merge Dependabot** | ✅ gemerged | [PR #75](https://github.com/crunchip77/ioBroker.autodoc/pull/75) |
 | **Dependabot** mermaid-cli 11.17.1 | ✅ gemerged | [PR #83](https://github.com/crunchip77/ioBroker.autodoc/pull/83) |
 | **Plattform** (Context-Pack → `sendTo` → React → `system.ai` → …) | ⬜ nacheinander | [§ 3](#naechste-features), [PLAN](PLAN.md#plattform-ki-mcp-2026-11) |
-| **React-Instanz** | 🟡 Tabs live; Rest Cutover / i18n-Merge | [§ 3.2](#admin-react) |
+| **React-Instanz** | 🟡 Tabs live; Rest Cutover | [§ 3.2](#admin-react) |
 | **js-controller 8 / Min. 7.2.5** | 🟡 Min. gesetzt; `help` da; Rest 8.x | [§ 3.3](#js-controller-8) |
 | **CI `@iobroker/testing`** | ✅ **6.3.4** auf `dev` und `main` | [§ 3.4](#iobroker-testing-ci) |
 | **Backup / KI-Skript B** | ⬜ bewusst später | [§ 4](#zurueckgestellt) |
@@ -65,11 +65,10 @@ Offen:
 
 - [ ] **[#65](https://github.com/crunchip77/ioBroker.autodoc/issues/65)** Checker — nicht die ganze Liste als TODO übernehmen:
   - **E0036** `@iobroker/testing` **^6.3.4** auf `main` — `@iobroker-bot recheck`.
-  - **W5604 / W5605 / W5606** Mermaid-i18n: Auto-Host-Keys entfernt, Hilfe-Text in allen `admin/i18n`-Sprachen — `recheck` nach Push auf `main`.
+  - **W5604 / W5605** Mermaid-i18n auf `main`; Widget-Keys auf `dev` aus `en` aufgefüllt (`copy-admin-custom.js`). **W5606** bei englischem Lückenfüller erwartet ([CONTRIBUTING](CONTRIBUTING.md#admin-ui-translations-i18n)).
   - **W5042** `puppeteer`: **bewusst** `optionalDependencies` — **nicht** nach `dependencies` schieben ([CONTRIBUTING](CONTRIBUTING.md#optional-puppeteer-mermaid-cli)).
   - **W8004** Bot-PR **#75** — ✅ gemerged (`pull_request` statt `pull_request_target`).
   - **S4047** = Hinweis **stable** — gleiche Entscheidung wie [#74](#prozess).
-  - Vor späterem **Produkt-Merge `dev`→`main`:** Widget-Keys in `admin/i18n` sind nur **en/de/fr** vollständig (`src-admin`); sonst W5604.
 - [x] **[#66](https://github.com/crunchip77/ioBroker.autodoc/issues/66)** `pull_request_target` — erledigt mit PR **#75**.
 
 Nach Fixes: im Issue **`@iobroker-bot recheck`** oder **`recreate`**. Issues **nicht** „leer schließen“, um die Liste sauber zu machen.

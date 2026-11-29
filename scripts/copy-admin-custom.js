@@ -65,7 +65,44 @@ if (fs.existsSync(assetsDest)) {
 }
 copyDir('assets', 'assets');
 
+function indentOf(text) {
+	const m = text.match(/\n([ \t]+)"/);
+	return m ? m[1] : '\t';
+}
+
+/**
+ * Fehlende Keys aus dem Englischen übernehmen, vorhandene Übersetzungen nicht anfassen.
+ * Warum: der Checker (W5604) vergleicht jede Sprache mit en.json — Lücken zählen als Fehler.
+ * Andere Sprachen dürfen laut CONTRIBUTING vorerst englischen Text zeigen (W5606 ist dann erwartet).
+ *
+ * @param {Record<string, string>} target
+ * @param {Record<string, string>} english
+ */
+function fillMissingFromEn(target, english) {
+	let added = 0;
+	for (const key of Object.keys(english)) {
+		if (!(key in target)) {
+			target[key] = english[key];
+			added += 1;
+		}
+	}
+	return added;
+}
+
+function writeJson(filePath, obj, raw) {
+	fs.writeFileSync(filePath, `${JSON.stringify(obj, null, indentOf(raw))}\n`);
+}
+
 const i18nSrc = path.join(root, 'src-admin', 'src', 'i18n');
+const srcEn = JSON.parse(fs.readFileSync(path.join(i18nSrc, 'en.json'), 'utf8'));
+for (const file of fs.readdirSync(i18nSrc).filter(f => f.endsWith('.json') && f !== 'en.json')) {
+	const p = path.join(i18nSrc, file);
+	const raw = fs.readFileSync(p, 'utf8');
+	const loc = JSON.parse(raw);
+	fillMissingFromEn(loc, srcEn);
+	writeJson(p, loc, raw);
+}
+
 const i18nDest = path.join(dest, 'i18n');
 fs.cpSync(i18nSrc, i18nDest, { recursive: true });
 
@@ -73,11 +110,9 @@ fs.cpSync(i18nSrc, i18nDest, { recursive: true });
  * Widget-Keys auch nach admin/i18n, damit jsonConfig/oContext.t dieselben Texte hat.
  * Vorhandene jsonConfig-Keys (englische Sätze) bleiben; gleiche Key-Namen werden vom Widget überschrieben.
  */
-function indentOf(text) {
-	const m = text.match(/\n([ \t]+)"/);
-	return m ? m[1] : '\t';
-}
 const adminI18n = path.join(root, 'admin', 'i18n');
+const adminEnRaw = fs.readFileSync(path.join(adminI18n, 'en.json'), 'utf8');
+const adminEn = JSON.parse(adminEnRaw);
 for (const file of fs.readdirSync(i18nSrc)) {
 	if (!file.endsWith('.json')) {
 		continue;
@@ -90,7 +125,10 @@ for (const file of fs.readdirSync(i18nSrc)) {
 	const raw = fs.readFileSync(dstPath, 'utf8');
 	const dst = JSON.parse(raw);
 	Object.assign(dst, src);
-	fs.writeFileSync(dstPath, `${JSON.stringify(dst, null, indentOf(raw))}\n`);
+	if (file !== 'en.json') {
+		fillMissingFromEn(dst, adminEn);
+	}
+	writeJson(dstPath, dst, raw);
 }
 
 console.log('copied admin/custom');
