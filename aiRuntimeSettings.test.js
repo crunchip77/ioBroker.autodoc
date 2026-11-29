@@ -2,26 +2,26 @@
 
 const { expect } = require('chai');
 const {
+	hasLegacyInstanceProvider,
 	isAutodocAiEnabled,
-	isManualAiEnabled,
 	isSystemCredentialType,
-	manualProviderId,
 } = require('./lib/aiRuntimeSettings');
 
 describe('aiRuntimeSettings', () => {
-	it('KI bleibt aus, wenn nichts gewählt ist — auch ohne explizites none', () => {
+	it('KI bleibt aus, solange nicht System-KI gewählt ist', () => {
 		expect(isAutodocAiEnabled({})).to.equal(false);
-		expect(isAutodocAiEnabled({ aiProvider: 'none', aiCredentialType: 'manual' })).to.equal(false);
-		expect(isManualAiEnabled({ aiProvider: 'none' })).to.equal(false);
-	});
-
-	it('eigener Provider schaltet KI an, system.ai nicht still', () => {
-		expect(isAutodocAiEnabled({ aiProvider: 'ollama' })).to.equal(true);
+		expect(isAutodocAiEnabled({ aiCredentialType: 'none' })).to.equal(false);
+		expect(isAutodocAiEnabled({ aiCredentialType: 'manual', aiProvider: 'ollama' })).to.equal(false);
 		expect(isSystemCredentialType({ aiProvider: 'ollama' })).to.equal(false);
-		expect(manualProviderId({ aiProvider: 'groq' })).to.equal('groq');
 	});
 
-	it('system-Modus schaltet KI an, auch wenn aiProvider none bleibt', () => {
+	it('alter Instanz-Provider schaltet KI nicht an', () => {
+		expect(hasLegacyInstanceProvider({ aiProvider: 'ollama' })).to.equal(true);
+		expect(isAutodocAiEnabled({ aiProvider: 'ollama' })).to.equal(false);
+		expect(isAutodocAiEnabled({ aiProvider: 'groq', aiCredentialType: 'manual' })).to.equal(false);
+	});
+
+	it('nur system-Modus schaltet KI an', () => {
 		expect(isAutodocAiEnabled({ aiCredentialType: 'system', aiProvider: 'none' })).to.equal(true);
 		expect(isSystemCredentialType({ aiCredentialType: 'system' })).to.equal(true);
 	});

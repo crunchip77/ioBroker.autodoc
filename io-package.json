@@ -224,7 +224,7 @@
     "exportPath": "",
     "pdfExportAfterGeneration": false,
     "aiApiKey": "",
-    "aiCredentialType": "manual",
+    "aiCredentialType": "none",
     "aiOwnerHints": "",
     "htmlColorScheme": "auto",
     "htmlThemePreset": "default",

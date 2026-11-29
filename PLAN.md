@@ -77,7 +77,7 @@ Produkt-Roadmap lebt in **TODO/PLAN**, nicht als GitHub-Issue-Kopie.
 | `sendTo` Lesen (`getContextPack` / Meta / Raum) | ✅ |
 | `sendTo` `generateNow` Absender | ✅ User nur wenn Controller ihn setzt (`object.write`) |
 | React-Instanz (Cutover) | 🟡 eine React-Tab-Leiste (`InstanceConfig`); jsonConfig nur Hülle/`aiApiKey`; `adminUI.config` weiter json |
-| `system.ai` | ✅ Credential `system` \| `manual`; Keys weiter jsonConfig-password im Manual-Modus. **Später:** Manual-Anbieter in der Instanz streichen, nur Aus \| System-KI (TODO § 3.2) |
+| `system.ai` | ✅ nur **Aus \| System-KI**; Keys/Anbieter in Admin → System → KI. Kein stilles Erben. |
 | Device Manager / type-detector | ✅ Best Effort: Kanal-`role` + `@iobroker/type-detector`; `common.custom.autodoc` extra |
 | `common.custom.autodoc` | ✅ Objekt-Reiter jsonCustom; native-Notizen Fallback |
 | Backup / KI-B | ⬜ zurückgestellt |

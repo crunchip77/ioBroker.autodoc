@@ -29,7 +29,8 @@ type SocketSend = {
 };
 
 /**
- * jsonConfig-Custom: Tab KI. API-Key bleibt jsonConfig-password (Verschlüsselung).
+ * jsonConfig-Custom: Tab KI.
+ * Warum nur Aus|System-KI: Keys und Anbieter liegen in Admin → System → KI, nicht in autodoc.0.
  */
 export default class AiSettings extends ConfigGeneric<ConfigGenericProps, AiState> {
 	constructor(props: ConfigGenericProps) {
@@ -41,14 +42,10 @@ export default class AiSettings extends ConfigGeneric<ConfigGenericProps, AiStat
 		return widgetT(this.props.oContext, key);
 	}
 
-	provider(): string {
-		const raw = ConfigGeneric.getValue(this.props.data, 'aiProvider');
-		return typeof raw === 'string' && raw ? raw : 'none';
-	}
-
-	credentialType(): 'manual' | 'system' {
+	/** Altes `manual` zählt als Aus — kein stilles system.ai. */
+	credentialType(): 'none' | 'system' {
 		const raw = ConfigGeneric.getValue(this.props.data, 'aiCredentialType');
-		return raw === 'system' ? 'system' : 'manual';
+		return raw === 'system' ? 'system' : 'none';
 	}
 
 	instanceId(): string {
@@ -66,11 +63,8 @@ export default class AiSettings extends ConfigGeneric<ConfigGenericProps, AiStat
 	}
 
 	renderItem(_error: string, disabled: boolean): React.JSX.Element {
-		const provider = this.provider();
 		const cred = this.credentialType();
-		const system = cred === 'system';
-		const on = system || provider !== 'none';
-		const ollama = !system && provider === 'ollama';
+		const on = cred === 'system';
 		const scripts = asFlag(ConfigGeneric.getValue(this.props.data, 'aiAnalyzeScriptSources'), false);
 
 		return (
@@ -108,39 +102,18 @@ export default class AiSettings extends ConfigGeneric<ConfigGenericProps, AiStat
 								void this.onChange('aiCredentialType', event.target.value);
 							}}
 						>
-							<MenuItem value="manual">{this.t('ai_cred_manual')}</MenuItem>
+							<MenuItem value="none">{this.t('ai_prov_none')}</MenuItem>
 							<MenuItem value="system">{this.t('ai_cred_system')}</MenuItem>
 						</Select>
 					</FormControl>
-					{system ? (
+					{on ? (
 						<Typography
 							variant="body2"
 							color="text.secondary"
 						>
 							{this.t('ai_cred_system_help')}
 						</Typography>
-					) : (
-						<FormControl
-							size="small"
-							sx={{ maxWidth: 480 }}
-						>
-							<InputLabel>{this.t('ai_provider')}</InputLabel>
-							<Select
-								label={this.t('ai_provider')}
-								disabled={disabled}
-								value={provider}
-								onChange={event => {
-									void this.onChange('aiProvider', event.target.value);
-								}}
-							>
-								<MenuItem value="none">{this.t('ai_prov_none')}</MenuItem>
-								<MenuItem value="ollama">{this.t('ai_prov_ollama')}</MenuItem>
-								<MenuItem value="mistral">{this.t('ai_prov_mistral')}</MenuItem>
-								<MenuItem value="groq">{this.t('ai_prov_groq')}</MenuItem>
-								<MenuItem value="anthropic">{this.t('ai_prov_anthropic')}</MenuItem>
-							</Select>
-						</FormControl>
-					)}
+					) : null}
 					{on ? (
 						<Stack
 							direction="row"
@@ -157,19 +130,6 @@ export default class AiSettings extends ConfigGeneric<ConfigGenericProps, AiStat
 								}}
 								sx={{ flex: '1 1 220px' }}
 							/>
-							{ollama ? (
-								<NativeTextField
-									size="small"
-									label={this.t('ai_base')}
-									helperText={this.t('ai_base_help')}
-									disabled={disabled}
-									value={asText(ConfigGeneric.getValue(this.props.data, 'aiBaseUrl'))}
-									onValueChange={value => {
-										void this.onChange('aiBaseUrl', value);
-									}}
-									sx={{ flex: '1 1 220px' }}
-								/>
-							) : null}
 							<NativeTextField
 								size="small"
 								label={this.t('ai_timeout')}
@@ -182,21 +142,6 @@ export default class AiSettings extends ConfigGeneric<ConfigGenericProps, AiStat
 								sx={{ flex: '1 1 180px' }}
 							/>
 						</Stack>
-					) : null}
-					{on && !system && !ollama ? (
-						<NativeTextField
-							size="small"
-							type="password"
-							autoComplete="off"
-							label={this.t('ai_key')}
-							helperText={this.t('ai_key_hint')}
-							disabled={disabled}
-							value={asText(ConfigGeneric.getValue(this.props.data, 'aiApiKey'))}
-							onValueChange={value => {
-								void this.onChange('aiApiKey', value);
-							}}
-							sx={{ maxWidth: 480 }}
-						/>
 					) : null}
 				</Stack>
 				{on ? (

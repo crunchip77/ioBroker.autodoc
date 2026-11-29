@@ -104,7 +104,7 @@ Ein Paket nach dem anderen. Begründung: [PLAN — Plattform](PLAN.md#plattform-
 - [x] **2 — `sendTo`-API** — `getContextPack`, `getExportMeta`, `getRoomBrief` (neben `generateNow` / `cancelScriptSourceAi` / `getStatus` / `getForumCard`).
 - [x] **3 — `sendTo`-Absender** — `generateNow` nur mit Gruppenrecht **object.write** (`obj.user`). Minimum js-controller **≥ 7.2.5**.
 - [x] **4 — React-Instanz (erste Scheibe)** — `InstanceConfig`-Tabs; jsonConfig-Hülle. Rest [§ 3.2](#admin-react).
-- [x] **5 — KI über `system.ai` / `@iobroker/ai-core`** — Credential `system` \| `manual`; bestehende Provider bleiben. AutoDoc bleibt Batch-Doku. (`@iobroker/ai-gui` / Cutover extra)
+- [x] **5 — KI über `system.ai` / `@iobroker/ai-core`** — nur Aus \| System-KI. AutoDoc bleibt Batch-Doku. (`@iobroker/ai-gui` / Cutover extra)
 - [x] **6 — Skript-KI** — Kommentar/`common.desc` zuerst; `common.source` nur Lücken. Blockly/Rules nur Name. Variante B weiter an Backup.
 - [x] **7 — Geräte** — Device Manager (`common.role` am Kanal) / `@iobroker/type-detector` **Best Effort**; Enums bleiben die Mitgliedschaft.
 - [x] **8 — `common.custom.autodoc`** — Admin-Objekt-Reiter (jsonCustom `autodoc.N`); `roomNotes`/`adapterNotes` bleiben Fallback. Notfall-Kurzzeilen als Liste mit **+**. Userdata/Aliase: Notiz in der Beschreibungsspalte.
@@ -115,19 +115,19 @@ Ein Paket nach dem anderen. Begründung: [PLAN — Plattform](PLAN.md#plattform-
 
 jsonConfig bleibt bis Cutover die laufende UI. [PLAN](PLAN.md#admin-ui-react-zielbild).
 
-- [x] Instanz-Ansicht in React (Tabs analog heute) — `InstanceConfig`, jsonConfig nur noch Hülle + hidden natives + `aiApiKey` password
+- [x] Instanz-Ansicht in React (Tabs analog heute) — `InstanceConfig`, jsonConfig nur noch Hülle + hidden natives
 - [x] Kapitel-Listen in jsonConfig (`type: custom`, Admin 8 `guiApi: 2`) — Reihenfolge/Sichtbarkeit ohne JSON-Textfelder; `native` bleibt JSON-String
 - [x] Custom-Markdown-Abschnitte als Formular (gleiche `native`-JSON-String)
 - [ ] Cutover: `adminUI.config` bleibt `json` (Admin kennt kein `react`); natives weiter dieselben Keys, Kapitel weiter JSON-Strings
-- [x] `@iobroker/ai-gui` **nicht** einbinden — Paket ist der **Editor-Chat** (Admin/javascript/vis-2), kein Credential-Formular. AutoDoc bleibt Batch-Doku (PLAN: kein zweites Chat). Zugang: `system.ai` + jsonConfig-password.
-- [ ] **Später (nach Rest):** Instanz-Anbieter-Block weg (`ai_cred_manual` / Ollama-Mistral-Groq-Claude in autodoc.0). Übrig: **Aus** | **System-KI**, optional Modell/Timeout. Nicht still `system.ai` erben.
+- [x] `@iobroker/ai-gui` **nicht** einbinden — Paket ist der **Editor-Chat** (Admin/javascript/vis-2), kein Credential-Formular. AutoDoc bleibt Batch-Doku (PLAN: kein zweites Chat). Zugang: `system.ai`.
 - [x] Generate-Status in jsonConfig (`type: custom`) — Instanz per `sendTo`, nicht fest `autodoc.0`
 - [x] Adapter-/Raum-Notizen und Ausblend-Listen in jsonConfig (`type: custom`) — gleiche native-Arrays
 - [x] HTML-Schrift/CSS als React-Widget (Vorschau + Presets; `htmlFontStack` / `htmlExtraCss`)
 - [x] Tab „Meine Dokumentation“: Projekt/Gäste/Mermaid/Kurzzeilen als `ManualDocs` (gleiche native-Felder)
 - [x] Tab „Erweitert“: Filter/URL/Score/PDF als `AdvancedSettings`
-- [x] Restliche Instanz-Tabs als Custom-Widgets (Basic, Forum-Karte, HTML-Aussehen, Notify, KI; API-Key bleibt jsonConfig-password)
+- [x] Restliche Instanz-Tabs als Custom-Widgets (Basic, Forum-Karte, HTML-Aussehen, Notify, KI)
 - [x] i18n: Widget-Keys nach `admin/i18n` mergen (`copy-admin-custom.js`)
+- [x] Instanz-KI nur **Aus \| System-KI** (optional Modell/Timeout). Kein stilles `system.ai`. Alte Instanz-Anbieter werden ignoriert.
 - [ ] Nicht im selben Schritt: MCP-Server, Asset-Upload
 
 Reihenfolge: **nach** Context-Pack/`sendTo`, **vor/mit** `system.ai`.

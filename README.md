@@ -31,7 +31,7 @@ Files land under `/files/autodoc.<instance>/` (latest HTML plus rotated `.md` / 
 - Markdown + JSON export with configurable rotation
 - Maintenance hints (documentation score for open checklist items; disabled instances listed as inventory, not penalized)
 - Admin UI: **EN / DE / FR** complete; other locales use English until translated ([CONTRIBUTING](CONTRIBUTING.md#admin-ui-translations-i18n)). Generated wording follows **Documentation language**
-- Optional AI (Ollama, Groq, Anthropic, …) — strict opt-in
+- Optional AI via Admin **System → AI** — strict opt-in (Off unless you choose System-KI)
 
 ## Installation
 
@@ -235,10 +235,11 @@ h2 { border-bottom-color: var(--link); }
 - **`sendTo`:** `help` (English command list for assistants), `getContextPack`, `getExportMeta`, `getRoomBrief`, `generateNow`, `getStatus`, `getForumCard`. `generateNow` needs group **object.write** when the controller sets `obj.user`. js-controller minimum **≥ 7.2.5**. `common.supportedMessages.help` is for js-controller 8 agents; 7.2.5 ignores the flag.
 - **Admin React (first slice):** HTML tab chapter order/visibility is a list (drag or arrows), still stored as the same JSON strings. Needs **Admin 8**. jsonConfig remains the instance UI.
 - **Admin React:** one instance page (`InstanceConfig` tabs) behind jsonConfig. Same `native` fields. Cloud **API keys** stay `encryptedNative` (password field in the KI tab). `generateNow` / forum card / script-KI cancel use `sendTo` on this instance.
-- **system.ai:** instance AI can use Admin **System → AI** (`aiCredentialType: system`) via `@iobroker/ai-core`. **KI off** still skips models (no silent inherit). Manual Ollama/Groq/Mistral/Anthropic unchanged.
+- **system.ai:** instance AI is **Off** or **System-KI** (`aiCredentialType: system`) via `@iobroker/ai-core`. No instance Ollama/Groq/Mistral/Anthropic fields. **KI off** still skips models (no silent inherit). Put Ollama in Admin → System → AI. Optional instance model/timeout only.
 - **Script KI:** opt-in summaries prefer **comments / `common.desc`**; full `common.source` only when that intent is thin. Blockly/Rules: name only.
 - **Devices:** room cards use Device Manager / type-detector kinds (`rgb`, `blind`, …) when present; otherwise ChannelDetector on the channel. Enum membership is unchanged.
 - **Object AutoDoc tab:** optional one-line owner note on a room, device, or adapter instance (Objects → AutoDoc). Instance **roomNotes** / **adapterNotes** stay as fallback when the object has no tab note. **Emergency short lines** in *My documentation* are a list (add rows), not four fixed fields.
+- **Instance KI:** only **Off** or **System-KI**. Instance provider/API-key fields are gone; leftover `aiProvider` is ignored (no silent `system.ai`).
 
 ### 0.9.48 (2026-09-22)
 
