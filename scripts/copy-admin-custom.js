@@ -68,4 +68,29 @@ copyDir('assets', 'assets');
 const i18nSrc = path.join(root, 'src-admin', 'src', 'i18n');
 const i18nDest = path.join(dest, 'i18n');
 fs.cpSync(i18nSrc, i18nDest, { recursive: true });
+
+/**
+ * Widget-Keys auch nach admin/i18n, damit jsonConfig/oContext.t dieselben Texte hat.
+ * Vorhandene jsonConfig-Keys (englische Sätze) bleiben; gleiche Key-Namen werden vom Widget überschrieben.
+ */
+function indentOf(text) {
+	const m = text.match(/\n([ \t]+)"/);
+	return m ? m[1] : '\t';
+}
+const adminI18n = path.join(root, 'admin', 'i18n');
+for (const file of fs.readdirSync(i18nSrc)) {
+	if (!file.endsWith('.json')) {
+		continue;
+	}
+	const dstPath = path.join(adminI18n, file);
+	if (!fs.existsSync(dstPath)) {
+		continue;
+	}
+	const src = JSON.parse(fs.readFileSync(path.join(i18nSrc, file), 'utf8'));
+	const raw = fs.readFileSync(dstPath, 'utf8');
+	const dst = JSON.parse(raw);
+	Object.assign(dst, src);
+	fs.writeFileSync(dstPath, `${JSON.stringify(dst, null, indentOf(raw))}\n`);
+}
+
 console.log('copied admin/custom');

@@ -304,5 +304,18 @@
 	"custom_section_add": "Add section",
 	"custom_profile_admin": "Admin",
 	"custom_profile_user": "User/Family",
-	"custom_profile_onboarding": "Onboarding"
+	"custom_profile_onboarding": "Onboarding",
+	"gen_hint": "Builds Admin, User, and Onboarding HTML. Local AI can take several minutes. The button targets this instance, not a hardcoded autodoc.0.",
+	"gen_status_idle": "Ready",
+	"gen_status_running": "Generation running …",
+	"gen_status_never": "Not generated yet",
+	"gen_status_last": "Last",
+	"gen_status_next": "Next run",
+	"gen_btn": "Generate documentation now",
+	"gen_confirm_title": "Generate documentation",
+	"gen_confirm_text": "Start now? With Ollama this can take several minutes. A second click while it runs is ignored.",
+	"gen_confirm_ok": "Generate",
+	"gen_confirm_cancel": "Cancel",
+	"gen_error": "Could not read status.",
+	"gen_forbidden": "Not allowed (needs object.write)."
 }

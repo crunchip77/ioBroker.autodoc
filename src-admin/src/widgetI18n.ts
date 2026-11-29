@@ -11,8 +11,9 @@ import uk from './i18n/uk.json';
 import zhCn from './i18n/zh-cn.json';
 
 /**
- * Admin-jsonConfig übersetzt nur Keys aus admin/i18n.
- * Warum eigenes Wörterbuch: sonst bleiben chapter_id_* als Roh-Keys stehen.
+ * Erst das Widget-Wörterbuch, dann Admin `oContext.t` (admin/i18n).
+ * copy-admin-custom.js schreibt dieselben Widget-Keys nach admin/i18n,
+ * damit jsonConfig und Custom-Widgets nicht auseinanderlaufen.
  */
 const DICTS: Record<string, Record<string, string>> = {
 	de,

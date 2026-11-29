@@ -39,7 +39,7 @@ Stand **2026-11-28**, Version **`0.9.48`**. Alltag **`dev`** → nach geprüftem
 | **Bot-PR Auto-Merge Dependabot** | ⬜ Review | [PR #75](https://github.com/crunchip77/ioBroker.autodoc/pull/75) |
 | **Dependabot** mermaid-cli 11.17.1 | ⬜ Review | [PR #83](https://github.com/crunchip77/ioBroker.autodoc/pull/83) |
 | **Plattform** (Context-Pack → `sendTo` → React → `system.ai` → …) | ⬜ nacheinander | [§ 3](#naechste-features), [PLAN](PLAN.md#plattform-ki-mcp-2026-11) |
-| **React-Instanz** | 🟡 `InstanceConfig`-Tabs; Rest Cutover/`ai-gui` | [§ 3.2](#admin-react) |
+| **React-Instanz** | 🟡 Tabs live; Rest Cutover / i18n-Merge | [§ 3.2](#admin-react) |
 | **js-controller 8 / Min. 7.x** | ⬜ merken, Minimum noch **≥ 6.0.11** | [§ 3.3](#js-controller-8) |
 | **CI `@iobroker/testing`** | ⬜ beim nächsten npm-Release prüfen | [§ 3.4](#iobroker-testing-ci) |
 | **Backup / KI-Skript B** | ⬜ bewusst später | [§ 4](#zurueckgestellt) |
@@ -118,7 +118,7 @@ jsonConfig bleibt bis Cutover die laufende UI. [PLAN](PLAN.md#admin-ui-react-zie
 - [x] Kapitel-Listen in jsonConfig (`type: custom`, Admin 8 `guiApi: 2`) — Reihenfolge/Sichtbarkeit ohne JSON-Textfelder; `native` bleibt JSON-String
 - [x] Custom-Markdown-Abschnitte als Formular (gleiche `native`-JSON-String)
 - [ ] Cutover: `adminUI.config` bleibt `json` (Admin kennt kein `react`); natives weiter dieselben Keys, Kapitel weiter JSON-Strings
-- [ ] Nutzen: `@iobroker/ai-gui` (Credential-UI); `system.ai` im Adapter ist schon da
+- [x] `@iobroker/ai-gui` **nicht** einbinden — Paket ist der **Editor-Chat** (Admin/javascript/vis-2), kein Credential-Formular. AutoDoc bleibt Batch-Doku (PLAN: kein zweites Chat). Zugang: `system.ai` + jsonConfig-password.
 - [ ] **Später (nach Rest):** Instanz-Anbieter-Block weg (`ai_cred_manual` / Ollama-Mistral-Groq-Claude in autodoc.0). Übrig: **Aus** | **System-KI**, optional Modell/Timeout. Nicht still `system.ai` erben.
 - [x] Generate-Status in jsonConfig (`type: custom`) — Instanz per `sendTo`, nicht fest `autodoc.0`
 - [x] Adapter-/Raum-Notizen und Ausblend-Listen in jsonConfig (`type: custom`) — gleiche native-Arrays
@@ -126,7 +126,7 @@ jsonConfig bleibt bis Cutover die laufende UI. [PLAN](PLAN.md#admin-ui-react-zie
 - [x] Tab „Meine Dokumentation“: Projekt/Gäste/Mermaid/Kurzzeilen als `ManualDocs` (gleiche native-Felder)
 - [x] Tab „Erweitert“: Filter/URL/Score/PDF als `AdvancedSettings`
 - [x] Restliche Instanz-Tabs als Custom-Widgets (Basic, Forum-Karte, HTML-Aussehen, Notify, KI; API-Key bleibt jsonConfig-password)
-- [ ] i18n: Keys aus `admin/i18n` wiederverwenden
+- [x] i18n: Widget-Keys nach `admin/i18n` mergen (`copy-admin-custom.js`)
 - [ ] Nicht im selben Schritt: MCP-Server, Asset-Upload
 
 Reihenfolge: **nach** Context-Pack/`sendTo`, **vor/mit** `system.ai`.

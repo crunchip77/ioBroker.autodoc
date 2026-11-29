@@ -117,7 +117,7 @@ Reihenfolge: [TODO § 3.1](TODO.md#plattform-2026-11).
 | ---------- | ----- | ----------- |
 | **js-controller** | Live oft **7.2.5**; **8.0.0-beta.0** im Changelog. Adapter-Minimum **≥ 6.0.11** | `sendTo`-User optional. 8.x: `supportedMessages.help`, Datei-ACL, `diskSelector` — [TODO § 3.3](TODO.md#js-controller-8). |
 | **Admin** | 8.x, KI-Assistent, MCP, **`system.ai`** | Assistent = Bedienung. AutoDoc: Context-Pack + `sendTo`. |
-| **`@iobroker/ai-core` / `ai-gui`** | geteilt Admin / javascript 10.4+ | `ai-gui` noch nicht in der Instanz-UI. |
+| **`@iobroker/ai-core` / `ai-gui`** | geteilt Admin / javascript 10.4+ | `ai-core` für Generate. **`ai-gui` = Chat** — nicht in AutoDoc (kein zweites Chat-UI). |
 | **javascript** | 10.4+: Editor-KI, `execute` mit User | AutoDoc erklärt denselben Quelltext nicht an einen zweiten Key. |
 | **iobroker.mcp** / Admin-`/mcp` | Streamable HTTP, ACL | Clients lesen `/files/` und `sendTo`. |
 | **ioBroker.repositories** | **`autodoc` in latest** | **stable** weiter [#74](https://github.com/crunchip77/ioBroker.autodoc/issues/74). |
