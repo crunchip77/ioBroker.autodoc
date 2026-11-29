@@ -35,13 +35,13 @@ Stand **2026-11-28**, Version **`0.9.48`**. Alltag **`dev`** → nach geprüftem
 | **latest**-Liste (`sources-dist.json`) | ✅ Eintrag **`autodoc`** vorhanden | kein W4001-Nachbau |
 | **stable**-Liste | ⬜ zurückgestellt (zu wenige Tester) | [#74](https://github.com/crunchip77/ioBroker.autodoc/issues/74) — **nicht** manuell schließen |
 | **Checker-Bot** | 🟡 prüfen, nicht blind abhaken | [#65](https://github.com/crunchip77/ioBroker.autodoc/issues/65) |
-| **`pull_request_target`** | ⬜ Workflow prüfen | [#66](https://github.com/crunchip77/ioBroker.autodoc/issues/66) |
-| **Bot-PR Auto-Merge Dependabot** | ⬜ Review | [PR #75](https://github.com/crunchip77/ioBroker.autodoc/pull/75) |
-| **Dependabot** mermaid-cli 11.17.1 | ⬜ Review | [PR #83](https://github.com/crunchip77/ioBroker.autodoc/pull/83) |
+| **`pull_request_target`** | ✅ Workflow `pull_request` | [#66](https://github.com/crunchip77/ioBroker.autodoc/issues/66) |
+| **Bot-PR Auto-Merge Dependabot** | ✅ gemerged | [PR #75](https://github.com/crunchip77/ioBroker.autodoc/pull/75) |
+| **Dependabot** mermaid-cli 11.17.1 | ✅ gemerged | [PR #83](https://github.com/crunchip77/ioBroker.autodoc/pull/83) |
 | **Plattform** (Context-Pack → `sendTo` → React → `system.ai` → …) | ⬜ nacheinander | [§ 3](#naechste-features), [PLAN](PLAN.md#plattform-ki-mcp-2026-11) |
 | **React-Instanz** | 🟡 Tabs live; Rest Cutover / i18n-Merge | [§ 3.2](#admin-react) |
 | **js-controller 8 / Min. 7.2.5** | 🟡 Min. gesetzt; `help` da; Rest 8.x | [§ 3.3](#js-controller-8) |
-| **CI `@iobroker/testing`** | ⬜ beim nächsten npm-Release prüfen | [§ 3.4](#iobroker-testing-ci) |
+| **CI `@iobroker/testing`** | ✅ **6.3.4** auf `dev` | [§ 3.4](#iobroker-testing-ci) |
 | **Backup / KI-Skript B** | ⬜ bewusst später | [§ 4](#zurueckgestellt) |
 | **Kapitel-DnD** | ✅ in `ChapterLayout` | [PLAN Custom Templates](PLAN.md#custom-templates-detail) |
 
@@ -64,18 +64,18 @@ Stand **2026-11-28**, Version **`0.9.48`**. Alltag **`dev`** → nach geprüftem
 Offen:
 
 - [ ] **[#65](https://github.com/crunchip77/ioBroker.autodoc/issues/65)** Checker — nicht die ganze Liste als TODO übernehmen:
-  - **E0036** `@iobroker/testing`: im Repo bereits **^6.3.2** — nach nächstem Check/Release mit `@iobroker-bot recheck` abgleichen.
+  - **E0036** `@iobroker/testing`: auf `dev` **^6.3.4** — nach Merge/`@iobroker-bot recheck` abgleichen.
   - **W5042** `puppeteer`: **bewusst** `optionalDependencies` — **nicht** nach `dependencies` schieben ([CONTRIBUTING](CONTRIBUTING.md#optional-puppeteer-mermaid-cli)).
-  - **W8004** offener Bot-PR **#75** (Auto-Merge) — Review, nicht ignorieren und nicht blind mergen.
+  - **W8004** Bot-PR **#75** — ✅ gemerged (`pull_request` statt `pull_request_target`).
   - **S4047** = Hinweis **stable** — gleiche Entscheidung wie [#74](#prozess).
-- [ ] **[#66](https://github.com/crunchip77/ioBroker.autodoc/issues/66)** GitHub schränkt `pull_request_target` ein. Repo hat `.github/workflows/automerge-dependabot.yml` mit diesem Trigger. Bot-Vorlage: Dependabot-Auto-Merge auf `pull_request` umstellen (PR **#75**). Issue **schließen**, wenn der Workflow passt.
+- [x] **[#66](https://github.com/crunchip77/ioBroker.autodoc/issues/66)** `pull_request_target` — erledigt mit PR **#75**.
 
 Nach Fixes: im Issue **`@iobroker-bot recheck`** oder **`recreate`**. Issues **nicht** „leer schließen“, um die Liste sauber zu machen.
 
 ### Dependabot / Bot-PRs
 
-- [ ] [PR #75](https://github.com/crunchip77/ioBroker.autodoc/pull/75) — `[iobroker-bot] Setup Auto-Merge` (Nachfolger von geschlossenem **#67**).
-- [ ] [PR #83](https://github.com/crunchip77/ioBroker.autodoc/pull/83) — `mermaid-cli` **11.16.0 → 11.17.1** (Patch-Linie 11, CI prüfen).
+- [x] [PR #75](https://github.com/crunchip77/ioBroker.autodoc/pull/75) — Auto-Merge / `pull_request` (Nachfolger von **#67**).
+- [x] [PR #83](https://github.com/crunchip77/ioBroker.autodoc/pull/83) — `mermaid-cli` **11.16.0 → 11.17.1**.
 - Majors **mermaid-cli 12** / **puppeteer 25:** schließen bzw. ignorieren, bis [CONTRIBUTING — Peer-Lock](CONTRIBUTING.md#optional-puppeteer-mermaid-cli) bewusst aufgehoben wird (bereits geschehen: PRs **#73**, **#80**).
 
 Feature-PRs: kurz, nur der Diff — [.cursor/rules/concise-pr-and-comments.mdc](.cursor/rules/concise-pr-and-comments.mdc). Arbeit auf **`dev`**.
@@ -149,7 +149,7 @@ Quelle: [CHANGELOG master](https://github.com/ioBroker/ioBroker.js-controller/bl
 
 Telegram-Hinweis 2026-11-29 (Community): bei **neuen Releases** CI bricht, wenn die Testhilfen zu alt sind. Klarstellung: Ziel ist **`@iobroker/testing@6.3.4`** und (wo genutzt) **`@iobroker/legacy-testing@4.0.7`** — nicht auf 6.3.3 „stehen bleiben“. Ältere Adapter-Linien (5.x) sollen mitziehen, nicht auf 5.x-testing bleiben.
 
-AutoDoc heute: **`@iobroker/testing": "^6.3.2"`**, kein `legacy-testing`. Beim **nächsten npm-Release** Version prüfen und ggf. anheben — nicht extra jetzt.
+AutoDoc auf `dev`: **`@iobroker/testing@^6.3.4`**. Kein `legacy-testing`. 6.3.4 ruft `setup first` nach, weil js-controller 8 (`dev` in den Integrationstests) kein `iobroker.json` mehr per Install-Skript anlegt.
 
 ---
 
