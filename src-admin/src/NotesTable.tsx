@@ -5,10 +5,11 @@ import Delete from '@mui/icons-material/Delete';
 import { ConfigGeneric, type ConfigGenericProps, type ConfigGenericState } from '@iobroker/json-config';
 
 import notes from '../../lib/notesTableState.js';
+import troubleshoot from '../../lib/troubleshootLines.js';
 import { widgetAddSx, widgetPanelSx, widgetRowSx } from './widgetChrome';
 import { widgetT } from './widgetI18n';
 
-const { modeFromAttr, parseRows, emptyRow, sanitizeRows, MAX_NOTE_ROWS } = notes;
+const { modeFromAttr, parseRows, emptyRow, sanitizeRows } = notes;
 
 type NotesState = ConfigGenericState & { draft: string };
 
@@ -20,6 +21,21 @@ export default class NotesTable extends ConfigGeneric<ConfigGenericProps, NotesS
 	constructor(props: ConfigGenericProps) {
 		super(props);
 		this.state = { ...this.state, draft: '' };
+	}
+
+	async componentDidMount(): Promise<void> {
+		await super.componentDidMount();
+		// Alte WLAN/Strom-Felder einmal in die Liste übernehmen, sonst löscht „+“ sie.
+		if (this.mode().keyField !== 'title') {
+			return;
+		}
+		if (this.rows().length > 0) {
+			return;
+		}
+		const seed = troubleshoot.resolveTroubleshootLines(this.props.data);
+		if (seed.length > 0) {
+			this.write(seed);
+		}
 	}
 
 	t(key: string): string {
@@ -45,7 +61,7 @@ export default class NotesTable extends ConfigGeneric<ConfigGenericProps, NotesS
 			return;
 		}
 		const rows = this.rows();
-		if (rows.length >= MAX_NOTE_ROWS) {
+		if (rows.length >= this.mode().maxRows) {
 			return;
 		}
 		const exists = rows.some(row => (row[mode.keyField] || '').trim().toLowerCase() === value.toLowerCase());
@@ -88,7 +104,7 @@ export default class NotesTable extends ConfigGeneric<ConfigGenericProps, NotesS
 					))}
 					<TextField
 						size="small"
-						disabled={disabled || rows.length >= MAX_NOTE_ROWS}
+						disabled={disabled || rows.length >= this.mode().maxRows}
 						placeholder={placeholder}
 						value={this.state.draft}
 						onChange={event => this.setState({ draft: event.target.value })}
@@ -108,8 +124,13 @@ export default class NotesTable extends ConfigGeneric<ConfigGenericProps, NotesS
 	renderNoteCards(disabled: boolean): React.JSX.Element {
 		const mode = this.mode();
 		const rows = this.rows();
-		const canAdd = !disabled && rows.length < MAX_NOTE_ROWS;
-		const keyLabel = mode.keyField === 'adapter' ? this.t('notes_key_adapter') : this.t('notes_key_room');
+		const canAdd = !disabled && rows.length < mode.maxRows;
+		const keyLabel =
+			mode.keyField === 'adapter'
+				? this.t('notes_key_adapter')
+				: mode.keyField === 'title'
+					? this.t('notes_key_title')
+					: this.t('notes_key_room');
 
 		return (
 			<Stack

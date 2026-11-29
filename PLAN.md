@@ -79,7 +79,7 @@ Produkt-Roadmap lebt in **TODO/PLAN**, nicht als GitHub-Issue-Kopie.
 | React-Instanz (Cutover) | ⬜ jsonConfig bleibt die Hülle; alle Instanz-Tabs sind React-Custom (API-Key weiter jsonConfig-password) |
 | `system.ai` | ✅ Credential `system` \| `manual`; Keys weiter jsonConfig-password im Manual-Modus |
 | Device Manager / type-detector | ✅ Best Effort: Kanal-`role` + `@iobroker/type-detector`; `common.custom.autodoc` extra |
-| `common.custom.autodoc` | ✅ Satz am Objekt; native-Notizen Fallback |
+| `common.custom.autodoc` | ✅ Objekt-Reiter jsonCustom; native-Notizen Fallback |
 | Backup / KI-B | ⬜ zurückgestellt |
 
 ---
@@ -106,7 +106,7 @@ Checkboxen: [TODO § 3.2](TODO.md#admin-react).
 | **`sendTo`** | Lesekommandos für Pack/Meta/Raumkurz; `generateNow` mit User-Recht wo der Controller den User setzt. |
 | **KI-Provider** | Ziel **`system.ai`** + optional manuelle Keys über **`@iobroker/ai-core`**. Opt-in, Secret-Heuristik, kein KI-Flut im Admin-Profil. |
 | **Skript-KI** | Kommentar/`common.desc` zuerst; `common.source` nur Lücken. Blockly/Rules nur Name. Variante B = Backup. |
-| **Geräte / Absicht** | DM-Kanal-`role` + `@iobroker/type-detector` Best Effort; optionales **`common.custom.autodoc`**. |
+| **Geräte / Absicht** | DM-Kanal-`role` + `@iobroker/type-detector` Best Effort; optionale Objekt-Notiz über den AutoDoc-Reiter. |
 | **Nicht** | Eigener MCP-Server; Cursor-Abo als `aiApiKey`; Controller-Minimum nur für User-Feld. |
 
 Reihenfolge: [TODO § 3.1](TODO.md#plattform-2026-11).
@@ -177,7 +177,7 @@ Forum ([Test Adapter autodoc](https://forum.iobroker.net/topic/84267/test-adapte
 **Noch offen / nur stückweise:**
 
 - Automatisierungs-Semantik über Skripte hinaus (Szenen, Node-RED, …) — **Best Effort** + Transparenz. Admin-Kapitel **Automatisierung im Überblick** ✅ 0.9.48.
-- Kuratierte „Warum“-Ebene: `common.custom.autodoc` am Objekt (Paket 8) ✅; native-Notizen bleiben.
+- Kuratierte „Warum“-Ebene: Objekt-Reiter AutoDoc (Paket 8) ✅; native-Notizen bleiben.
 - User-Zeile `alive`/`connected`; Zeitplan-Landkarte vertiefen.
 - Weitere Diagnose-Signale nur bei harten Daten.
 

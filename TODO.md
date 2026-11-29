@@ -104,7 +104,7 @@ Ein Paket nach dem anderen. Begründung: [PLAN — Plattform](PLAN.md#plattform-
 - [x] **5 — KI über `system.ai` / `@iobroker/ai-core`** — Credential `system` \| `manual`; bestehende Provider bleiben. AutoDoc bleibt Batch-Doku. (`@iobroker/ai-gui` / Cutover extra)
 - [x] **6 — Skript-KI** — Kommentar/`common.desc` zuerst; `common.source` nur Lücken. Blockly/Rules nur Name. Variante B weiter an Backup.
 - [x] **7 — Geräte** — Device Manager (`common.role` am Kanal) / `@iobroker/type-detector` **Best Effort**; Enums bleiben die Mitgliedschaft.
-- [x] **8 — `common.custom.autodoc`** — optional ein Satz am Objekt (`note`/`text` oder String); `roomNotes`/`adapterNotes` in `native` bleiben Fallback.
+- [x] **8 — `common.custom.autodoc`** — Admin-Objekt-Reiter (jsonCustom `autodoc.N`); `roomNotes`/`adapterNotes` bleiben Fallback. Notfall-Kurzzeilen als Liste mit **+**.
 
 <a id="admin-react"></a>
 

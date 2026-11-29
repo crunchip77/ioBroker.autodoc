@@ -150,8 +150,10 @@
     "messagebox": true,
     "connectionType": "local",
     "dataSource": "push",
+    "supportCustoms": true,
     "adminUI": {
-      "config": "json"
+      "config": "json",
+      "custom": "json"
     },
     "localLinks": {
       "_default": {
@@ -191,6 +193,7 @@
     "troubleshootPowerHint": "",
     "troubleshootWaterHint": "",
     "troubleshootExtraHint": "",
+    "troubleshootLines": [],
     "adapterNotes": [],
     "roomNotes": [],
     "onboardingHideRooms": [],

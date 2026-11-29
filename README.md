@@ -52,13 +52,7 @@ No other adapters are required. Optional: a **web** adapter to open generated fi
 
 Configure the instance in **ioBroker Admin** (basics, manual notes, advanced, notifications, AI). Generation: manual, on startup, on a timer, or after adapter changes (debounced).
 
-Optional **why**-line on an object (Objects tab → `common.custom`):
-
-```json
-"autodoc": "Guest WC: light is only switched by hand."
-```
-
-or `{ "note": "…" }` / `autodoc.0`. AutoDoc does not write this field. Room/adapter tables in the instance UI still work if the object has no custom.
+Optional **why**-line on a room, device, or adapter instance: **Objects** → object → **AutoDoc** tab (enable the instance, then one short sentence). AutoDoc stores that as `common.custom.autodoc.0` and does not invent the text. Instance **roomNotes** / **adapterNotes** still apply if the object has no tab note.
 
 ### Documentation instance overview
 
@@ -244,7 +238,7 @@ h2 { border-bottom-color: var(--link); }
 - **system.ai:** instance AI can use Admin **System → AI** (`aiCredentialType: system`) via `@iobroker/ai-core`. **KI off** still skips models (no silent inherit). Manual Ollama/Groq/Mistral/Anthropic unchanged. js-controller minimum stays ≥ 6.0.11 (credential store needs 7.2+).
 - **Script KI:** opt-in summaries prefer **comments / `common.desc`**; full `common.source` only when that intent is thin. Blockly/Rules: name only.
 - **Devices:** room cards use Device Manager / type-detector kinds (`rgb`, `blind`, …) when present; otherwise ChannelDetector on the channel. Enum membership is unchanged.
-- **`common.custom.autodoc`:** optional one-line owner note on a room, device, or instance object (`"Guest WC light is manual only."` or `{ "note": "…" }`). Instance **roomNotes** / **adapterNotes** stay as fallback when the object has no custom.
+- **Object AutoDoc tab:** optional one-line owner note on a room, device, or adapter instance (Objects → AutoDoc). Instance **roomNotes** / **adapterNotes** stay as fallback when the object has no tab note. **Emergency short lines** in *My documentation* are a list (add rows), not four fixed fields.
 
 ### 0.9.48 (2026-09-22)
 

@@ -119,6 +119,7 @@
 				"troubleshootPowerHint": { "type": "text", "label": "Quick: power / fuses", "hidden": true },
 				"troubleshootWaterHint": { "type": "text", "label": "Quick: water shutoff", "hidden": true },
 				"troubleshootExtraHint": { "type": "text", "label": "Quick: other", "hidden": true },
+				"troubleshootLines": { "type": "json", "label": "Emergency short lines", "hidden": true },
 				"_adapterNotesHeader": {
 					"type": "header",
 					"text": "Per-adapter notes",

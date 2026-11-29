@@ -24,7 +24,8 @@
 		"../lib/chapterCatalog.json",
 		"../lib/chapterLayoutState.js",
 		"../lib/customDocSectionsState.js",
-		"../lib/notesTableState.js"
+		"../lib/notesTableState.js",
+		"../lib/troubleshootLines.js"
 	],
 	"references": [{ "path": "./tsconfig.node.json" }]
 }

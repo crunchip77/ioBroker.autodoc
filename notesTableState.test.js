@@ -9,6 +9,11 @@ describe('notesTableState', () => {
 		expect(modeFromAttr('roomNotes')).to.deep.include({ keyField: 'room', hasNote: true });
 		expect(modeFromAttr('onboardingHideRooms')).to.deep.include({ keyField: 'room', hasNote: false });
 		expect(modeFromAttr('userHideAdapters')).to.deep.include({ keyField: 'adapter', hasNote: false });
+		expect(modeFromAttr('troubleshootLines')).to.deep.include({
+			keyField: 'title',
+			hasNote: true,
+			maxRows: 12,
+		});
 	});
 
 	it('parseRows liest native-Arrays und JSON-Strings', () => {
@@ -25,5 +30,10 @@ describe('notesTableState', () => {
 		expect(sanitizeRows([{ room: 'Küche' }], hide)).to.deep.equal([{ room: 'Küche' }]);
 		expect(parseRows([{ room: 'Küche' }, 1], hide)).to.deep.equal([{ room: 'Küche' }]);
 		expect(MAX_NOTE_ROWS).to.equal(40);
+		const quick = modeFromAttr('troubleshootLines');
+		expect(emptyRow(quick)).to.deep.equal({ title: '', note: '' });
+		expect(sanitizeRows([{ title: 'WLAN', note: 'Gast' }], quick)).to.deep.equal([
+			{ title: 'WLAN', note: 'Gast' },
+		]);
 	});
 });

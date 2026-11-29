@@ -102,6 +102,8 @@
 	"General notes": "General notes",
 	"General notes about this installation (e.g. special setups, known issues)": "General notes about this installation (e.g. special setups, known issues)",
 	"Anything that doesn't fit elsewhere: e.g. 'Backup runs every Sunday, server is in the basement' — same field for maintenance windows, NAS paths, or hardware quirks.": "Anything that doesn't fit elsewhere: e.g. 'Backup runs every Sunday, server is in the basement' — same field for maintenance windows, NAS paths, or hardware quirks.",
+	"Documentation note": "Documentation note",
+	"One short sentence in the generated HTML. AutoDoc does not invent this text.": "One short sentence in the generated HTML. AutoDoc does not invent this text.",
 	"Per-adapter notes": "Per-adapter notes",
 	"Adapter notes": "Adapter notes",
 	"Add a human-readable note for specific adapters (shown in all profiles). Table row example: adapter hue — note Living room scenes — wall switch overrides.": "Add a human-readable note for specific adapters (shown in all profiles). Table row example: adapter hue — note Living room scenes — wall switch overrides.",

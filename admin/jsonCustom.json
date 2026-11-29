@@ -1,0 +1,15 @@
+{
+	"i18n": true,
+	"type": "panel",
+	"items": {
+		"note": {
+			"type": "text",
+			"xs": 12,
+			"sm": 12,
+			"md": 12,
+			"newLine": true,
+			"label": "Documentation note",
+			"help": "One short sentence in the generated HTML. AutoDoc does not invent this text."
+		}
+	}
+}
