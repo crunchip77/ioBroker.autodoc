@@ -64,8 +64,12 @@ export default class ChapterLayout extends ConfigGeneric<ConfigGenericProps, Con
 	}
 
 	write(order: string[], hidden: Set<string>): void {
-		void this.onChange(this.props.attr, JSON.stringify(order));
-		void this.onChange(this.hiddenAttr(), JSON.stringify([...hidden]));
+		// Ein Clone, beide Felder: zwei onChange hintereinander lesen noch das alte props.data
+		// und der zweite überschreibt die neue Reihenfolge wieder.
+		const data = JSON.parse(JSON.stringify(this.props.data || {})) as Record<string, unknown>;
+		ConfigGeneric.setValue(data, this.props.attr, JSON.stringify(order));
+		ConfigGeneric.setValue(data, this.hiddenAttr(), JSON.stringify([...hidden]));
+		this.props.onChange(data);
 	}
 
 	renderItem(_error: string, disabled: boolean): React.JSX.Element {
@@ -99,11 +103,13 @@ export default class ChapterLayout extends ConfigGeneric<ConfigGenericProps, Con
 								}}
 								onDrop={event => {
 									event.preventDefault();
-									if (this.dragFrom < 0) {
+									const fromId = event.dataTransfer.getData('text/plain');
+									const from = fromId ? order.indexOf(fromId) : this.dragFrom;
+									this.dragFrom = -1;
+									if (from < 0 || from === index) {
 										return;
 									}
-									this.write(moveItemTo(order, this.dragFrom, index), hidden);
-									this.dragFrom = -1;
+									this.write(moveItemTo(order, from, index), hidden);
 								}}
 								sx={{
 									borderBottom: '1px solid',
@@ -138,6 +144,7 @@ export default class ChapterLayout extends ConfigGeneric<ConfigGenericProps, Con
 									draggable={!disabled}
 									onDragStart={event => {
 										this.dragFrom = index;
+										event.stopPropagation();
 										event.dataTransfer.effectAllowed = 'move';
 										event.dataTransfer.setData('text/plain', id);
 									}}
