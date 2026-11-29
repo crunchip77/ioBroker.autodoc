@@ -1,7 +1,8 @@
 import type React from 'react';
-import { FormControlLabel, Link, Stack, Switch, TextField, Typography } from '@mui/material';
+import { FormControlLabel, Link, Stack, Switch, Typography } from '@mui/material';
 import { ConfigGeneric, type ConfigGenericProps, type ConfigGenericState } from '@iobroker/json-config';
 
+import NativeTextField from './NativeTextField';
 import { widgetPanelSx } from './widgetChrome';
 import { widgetT } from './widgetI18n';
 
@@ -41,7 +42,7 @@ export default class ManualDocs extends ConfigGeneric<ConfigGenericProps, Config
 	): React.JSX.Element {
 		const rows = opts?.rows ?? 1;
 		return (
-			<TextField
+			<NativeTextField
 				size="small"
 				label={this.t(labelKey)}
 				helperText={this.t(helpKey)}
@@ -49,7 +50,7 @@ export default class ManualDocs extends ConfigGeneric<ConfigGenericProps, Config
 				value={this.text(attr)}
 				multiline={rows > 1}
 				minRows={rows > 1 ? rows : undefined}
-				onChange={event => this.setText(attr, event.target.value)}
+				onValueChange={value => this.setText(attr, value)}
 				slotProps={
 					opts?.mono
 						? {

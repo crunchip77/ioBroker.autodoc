@@ -1,7 +1,8 @@
 import type React from 'react';
-import { FormControl, InputLabel, MenuItem, Select, Stack, TextField, Typography } from '@mui/material';
+import { FormControl, InputLabel, MenuItem, Select, Stack, Typography } from '@mui/material';
 import { ConfigGeneric, type ConfigGenericProps, type ConfigGenericState } from '@iobroker/json-config';
 
+import NativeTextField from './NativeTextField';
 import { asText } from './widgetForm';
 import { widgetPanelSx } from './widgetChrome';
 import { widgetT } from './widgetI18n';
@@ -91,14 +92,14 @@ export default class HtmlAppearance extends ConfigGeneric<ConfigGenericProps, Co
 						'default',
 					)}
 				</Stack>
-				<TextField
+				<NativeTextField
 					size="small"
 					label={this.t('app_logo')}
 					helperText={this.t('app_logo_help')}
 					disabled={disabled}
 					value={asText(ConfigGeneric.getValue(this.props.data, 'htmlHeaderLogoUrl'))}
-					onChange={event => {
-						void this.onChange('htmlHeaderLogoUrl', event.target.value);
+					onValueChange={value => {
+						void this.onChange('htmlHeaderLogoUrl', value);
 					}}
 				/>
 			</Stack>

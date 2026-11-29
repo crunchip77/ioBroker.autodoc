@@ -30,30 +30,28 @@ const WIKI_SECTIONS =
 	'https://github.com/crunchip77/ioBroker.autodoc/blob/main/docs/user-guide/README.de.md#wiki-step4-custom-sections-json';
 
 /**
- * Schema für verschachtelte jsonConfig-Widgets: ohne eigenes schema malt ConfigGeneric nichts.
+ * Ein festes Schema-Objekt: bei jedem Render ein neues würde ConfigGeneric neu einhängen
+ * und den Cursor in Textfeldern ans Ende setzen.
  */
-function childSchema(label: string): ConfigGenericProps['schema'] {
-	return {
-		type: 'custom',
-		i18n: true,
-		url: 'custom/customComponents.11.js',
-		name: 'AutodocSet11/Components/InstanceConfig',
-		guiApi: 2,
-		label,
-		newLine: true,
-		xs: 12,
-		sm: 12,
-		md: 12,
-		lg: 12,
-		xl: 12,
-	};
-}
+const CHILD_SCHEMA: ConfigGenericProps['schema'] = {
+	type: 'custom',
+	i18n: true,
+	url: 'custom/customComponents.12.js',
+	name: 'AutodocSet12/Components/InstanceConfig',
+	guiApi: 2,
+	newLine: true,
+	xs: 12,
+	sm: 12,
+	md: 12,
+	lg: 12,
+	xl: 12,
+};
 
-function childProps(parent: ConfigGenericProps, attr: string, label: string): ConfigGenericProps {
+function childProps(parent: ConfigGenericProps, attr: string): ConfigGenericProps {
 	return {
 		...parent,
 		attr,
-		schema: childSchema(label),
+		schema: CHILD_SCHEMA,
 	};
 }
 
@@ -70,11 +68,11 @@ export default class InstanceConfig extends ConfigGeneric<ConfigGenericProps, Sh
 		return widgetT(this.props.oContext, key);
 	}
 
-	wrap(attr: string, label: string, Child: React.ComponentType<ConfigGenericProps>): React.JSX.Element {
+	wrap(attr: string, Child: React.ComponentType<ConfigGenericProps>): React.JSX.Element {
 		const C = Child;
 		return (
 			<C
-				{...childProps(this.props, attr, label)}
+				{...childProps(this.props, attr)}
 				key={attr}
 			/>
 		);
@@ -108,9 +106,9 @@ export default class InstanceConfig extends ConfigGeneric<ConfigGenericProps, Sh
 		void disabled;
 		return (
 			<Stack spacing={2}>
-				{this.wrap('_basicSettings', this.t('inst_tab_basic'), BasicSettings)}
-				{this.wrap('_generateStatus', this.t('gen_btn'), GenerateStatus)}
-				{this.wrap('_forumCard', this.t('inst_tab_basic'), ForumCard)}
+				{this.wrap('_basicSettings', BasicSettings)}
+				{this.wrap('_generateStatus', GenerateStatus)}
+				{this.wrap('_forumCard', ForumCard)}
 			</Stack>
 		);
 	}
@@ -118,13 +116,13 @@ export default class InstanceConfig extends ConfigGeneric<ConfigGenericProps, Sh
 	panelManual(): React.JSX.Element {
 		return (
 			<Stack spacing={2}>
-				{this.wrap('_manualDocs', this.t('inst_tab_manual'), ManualDocs)}
+				{this.wrap('_manualDocs', ManualDocs)}
 				{this.header('man_section_quick')}
-				{this.wrap('troubleshootLines', this.t('man_section_quick'), NotesTable)}
+				{this.wrap('troubleshootLines', NotesTable)}
 				{this.header('notes_key_adapter')}
-				{this.wrap('adapterNotes', this.t('notes_key_adapter'), NotesTable)}
+				{this.wrap('adapterNotes', NotesTable)}
 				{this.header('notes_key_room')}
-				{this.wrap('roomNotes', this.t('notes_key_room'), NotesTable)}
+				{this.wrap('roomNotes', NotesTable)}
 				{this.header('inst_hide_onboarding')}
 				<Typography
 					variant="body2"
@@ -132,8 +130,8 @@ export default class InstanceConfig extends ConfigGeneric<ConfigGenericProps, Sh
 				>
 					{this.t('inst_hide_onboarding_help')}
 				</Typography>
-				{this.wrap('onboardingHideRooms', this.t('inst_hide_onboarding'), NotesTable)}
-				{this.wrap('onboardingHideAdapters', this.t('inst_hide_onboarding'), NotesTable)}
+				{this.wrap('onboardingHideRooms', NotesTable)}
+				{this.wrap('onboardingHideAdapters', NotesTable)}
 				{this.header('inst_hide_user')}
 				<Typography
 					variant="body2"
@@ -141,44 +139,44 @@ export default class InstanceConfig extends ConfigGeneric<ConfigGenericProps, Sh
 				>
 					{this.t('inst_hide_user_help')}
 				</Typography>
-				{this.wrap('userHideRooms', this.t('inst_hide_user'), NotesTable)}
-				{this.wrap('userHideAdapters', this.t('inst_hide_user'), NotesTable)}
+				{this.wrap('userHideRooms', NotesTable)}
+				{this.wrap('userHideAdapters', NotesTable)}
 			</Stack>
 		);
 	}
 
 	panelAdvanced(): React.JSX.Element {
-		return this.wrap('_advancedSettings', this.t('inst_tab_advanced'), AdvancedSettings);
+		return this.wrap('_advancedSettings', AdvancedSettings);
 	}
 
 	panelLayout(): React.JSX.Element {
 		return (
 			<Stack spacing={2}>
-				{this.wrap('_htmlAppearance', this.t('inst_tab_layout'), HtmlAppearance)}
+				{this.wrap('_htmlAppearance', HtmlAppearance)}
+				{this.header('inst_styling')}
+				{this.wrap('_htmlStyling', HtmlStyling)}
+				{this.docLink(README_CSS, 'inst_link_css')}
 				{this.docLink(README_JSON, 'inst_link_json')}
 				{this.docLink(WIKI_CHAPTERS, 'inst_link_wiki_chapters')}
 				{this.header('inst_chapters_admin')}
-				{this.wrap('adminChapterOrderJson', this.t('inst_chapters_admin'), ChapterLayout)}
+				{this.wrap('adminChapterOrderJson', ChapterLayout)}
 				{this.header('inst_chapters_user')}
-				{this.wrap('userChapterOrderJson', this.t('inst_chapters_user'), ChapterLayout)}
+				{this.wrap('userChapterOrderJson', ChapterLayout)}
 				{this.header('inst_chapters_onboarding')}
-				{this.wrap('onboardingChapterOrderJson', this.t('inst_chapters_onboarding'), ChapterLayout)}
+				{this.wrap('onboardingChapterOrderJson', ChapterLayout)}
 				{this.header('inst_custom_sections')}
 				{this.docLink(WIKI_SECTIONS, 'inst_link_wiki_sections')}
-				{this.wrap('customDocSectionsJson', this.t('inst_custom_sections'), CustomDocSections)}
-				{this.header('inst_styling')}
-				{this.wrap('_htmlStyling', this.t('inst_styling'), HtmlStyling)}
-				{this.docLink(README_CSS, 'inst_link_css')}
+				{this.wrap('customDocSectionsJson', CustomDocSections)}
 			</Stack>
 		);
 	}
 
 	panelNotify(): React.JSX.Element {
-		return this.wrap('_notifySettings', this.t('inst_tab_notify'), NotifySettings);
+		return this.wrap('_notifySettings', NotifySettings);
 	}
 
 	panelAi(): React.JSX.Element {
-		return this.wrap('_aiSettings', this.t('inst_tab_ai'), AiSettings);
+		return this.wrap('_aiSettings', AiSettings);
 	}
 
 	renderItem(_error: string, disabled: boolean): React.JSX.Element {

@@ -6,6 +6,7 @@ import { ConfigGeneric, type ConfigGenericProps, type ConfigGenericState } from 
 
 import notes from '../../lib/notesTableState.js';
 import troubleshoot from '../../lib/troubleshootLines.js';
+import NativeTextField from './NativeTextField';
 import { widgetAddSx, widgetPanelSx, widgetRowSx } from './widgetChrome';
 import { widgetT } from './widgetI18n';
 
@@ -158,21 +159,21 @@ export default class NotesTable extends ConfigGeneric<ConfigGenericProps, NotesS
 						spacing={1}
 						sx={widgetRowSx}
 					>
-						<TextField
+						<NativeTextField
 							size="small"
 							variant="filled"
 							hiddenLabel
 							placeholder={keyLabel}
 							disabled={disabled}
 							value={row[mode.keyField] || ''}
-							onChange={event => {
+							onValueChange={value => {
 								const next = rows.slice();
-								next[index] = { ...row, [mode.keyField]: event.target.value };
+								next[index] = { ...row, [mode.keyField]: value };
 								this.write(next);
 							}}
 							sx={{ flex: '0 0 28%', minWidth: 140 }}
 						/>
-						<TextField
+						<NativeTextField
 							size="small"
 							variant="filled"
 							hiddenLabel
@@ -181,9 +182,9 @@ export default class NotesTable extends ConfigGeneric<ConfigGenericProps, NotesS
 							placeholder={this.t('notes_value')}
 							disabled={disabled}
 							value={row.note || ''}
-							onChange={event => {
+							onValueChange={value => {
 								const next = rows.slice();
-								next[index] = { ...row, note: event.target.value };
+								next[index] = { ...row, note: value };
 								this.write(next);
 							}}
 							sx={{ flex: 1 }}

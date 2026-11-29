@@ -1,5 +1,5 @@
 import type React from 'react';
-import { Button, Checkbox, FormControlLabel, IconButton, Stack, TextField, Typography } from '@mui/material';
+import { Button, Checkbox, FormControlLabel, IconButton, Stack, Typography } from '@mui/material';
 import Add from '@mui/icons-material/Add';
 import ArrowDownward from '@mui/icons-material/ArrowDownward';
 import ArrowUpward from '@mui/icons-material/ArrowUpward';
@@ -7,6 +7,7 @@ import Delete from '@mui/icons-material/Delete';
 import { ConfigGeneric, type ConfigGenericProps, type ConfigGenericState } from '@iobroker/json-config';
 
 import sections from '../../lib/customDocSectionsState.js';
+import NativeTextField from './NativeTextField';
 import { widgetAddSx, widgetPanelSx, widgetRowSx } from './widgetChrome';
 import { widgetT } from './widgetI18n';
 
@@ -98,27 +99,27 @@ export default class CustomDocSections extends ConfigGeneric<ConfigGenericProps,
 								</IconButton>
 							</Stack>
 						</Stack>
-						<TextField
+						<NativeTextField
 							size="small"
 							label={this.t('custom_section_title')}
 							disabled={disabled}
 							value={row.title}
-							onChange={event => {
+							onValueChange={value => {
 								const next = rows.slice();
-								next[index] = { ...row, title: event.target.value };
+								next[index] = { ...row, title: value };
 								this.write(next);
 							}}
 						/>
-						<TextField
+						<NativeTextField
 							size="small"
 							multiline
 							minRows={4}
 							label={this.t('custom_section_body')}
 							disabled={disabled}
 							value={row.body}
-							onChange={event => {
+							onValueChange={value => {
 								const next = rows.slice();
-								next[index] = { ...row, body: event.target.value };
+								next[index] = { ...row, body: value };
 								this.write(next);
 							}}
 						/>

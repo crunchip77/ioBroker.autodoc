@@ -1,5 +1,5 @@
 import type React from 'react';
-import { Checkbox, IconButton, List, ListItem, ListItemText, Stack, Typography } from '@mui/material';
+import { Box, Checkbox, IconButton, List, ListItem, ListItemText, Stack, Typography } from '@mui/material';
 import ArrowDownward from '@mui/icons-material/ArrowDownward';
 import ArrowUpward from '@mui/icons-material/ArrowUpward';
 import DragIndicator from '@mui/icons-material/DragIndicator';
@@ -93,14 +93,12 @@ export default class ChapterLayout extends ConfigGeneric<ConfigGenericProps, Con
 						return (
 							<ListItem
 								key={id}
-								draggable={!disabled}
-								onDragStart={() => {
-									this.dragFrom = index;
-								}}
 								onDragOver={event => {
 									event.preventDefault();
+									event.dataTransfer.dropEffect = 'move';
 								}}
-								onDrop={() => {
+								onDrop={event => {
+									event.preventDefault();
 									if (this.dragFrom < 0) {
 										return;
 									}
@@ -111,7 +109,6 @@ export default class ChapterLayout extends ConfigGeneric<ConfigGenericProps, Con
 									borderBottom: '1px solid',
 									borderColor: 'divider',
 									opacity: visible ? 1 : 0.55,
-									cursor: disabled ? 'default' : 'grab',
 								}}
 								secondaryAction={
 									<Stack
@@ -137,10 +134,26 @@ export default class ChapterLayout extends ConfigGeneric<ConfigGenericProps, Con
 									</Stack>
 								}
 							>
-								<DragIndicator
-									fontSize="small"
-									sx={{ mr: 1, color: 'text.disabled' }}
-								/>
+								<Box
+									draggable={!disabled}
+									onDragStart={event => {
+										this.dragFrom = index;
+										event.dataTransfer.effectAllowed = 'move';
+										event.dataTransfer.setData('text/plain', id);
+									}}
+									onDragEnd={() => {
+										this.dragFrom = -1;
+									}}
+									sx={{
+										display: 'flex',
+										mr: 1,
+										cursor: disabled ? 'default' : 'grab',
+										color: 'text.disabled',
+										'&:active': { cursor: disabled ? 'default' : 'grabbing' },
+									}}
+								>
+									<DragIndicator fontSize="small" />
+								</Box>
 								<Checkbox
 									edge="start"
 									disabled={disabled}

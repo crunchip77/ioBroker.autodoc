@@ -17,6 +17,7 @@ import {
 } from '@mui/material';
 import { ConfigGeneric, type ConfigGenericProps, type ConfigGenericState } from '@iobroker/json-config';
 
+import NativeTextField from './NativeTextField';
 import { asFlag, asNum, asText, clamp } from './widgetForm';
 import { widgetPanelSx } from './widgetChrome';
 import { widgetT } from './widgetI18n';
@@ -145,45 +146,45 @@ export default class AiSettings extends ConfigGeneric<ConfigGenericProps, AiStat
 							direction="row"
 							sx={{ flexWrap: 'wrap', gap: 1.5 }}
 						>
-							<TextField
+							<NativeTextField
 								size="small"
 								label={this.t('ai_model')}
 								helperText={this.t('ai_model_help')}
 								disabled={disabled}
 								value={asText(ConfigGeneric.getValue(this.props.data, 'aiModel'))}
-								onChange={event => {
-									void this.onChange('aiModel', event.target.value);
+								onValueChange={value => {
+									void this.onChange('aiModel', value);
 								}}
 								sx={{ flex: '1 1 220px' }}
 							/>
 							{ollama ? (
-								<TextField
+								<NativeTextField
 									size="small"
 									label={this.t('ai_base')}
 									helperText={this.t('ai_base_help')}
 									disabled={disabled}
 									value={asText(ConfigGeneric.getValue(this.props.data, 'aiBaseUrl'))}
-									onChange={event => {
-										void this.onChange('aiBaseUrl', event.target.value);
+									onValueChange={value => {
+										void this.onChange('aiBaseUrl', value);
 									}}
 									sx={{ flex: '1 1 220px' }}
 								/>
 							) : null}
-							<TextField
+							<NativeTextField
 								size="small"
 								label={this.t('ai_timeout')}
 								helperText={this.t('ai_timeout_help')}
 								disabled={disabled}
 								value={asText(ConfigGeneric.getValue(this.props.data, 'aiRequestTimeoutSeconds'))}
-								onChange={event => {
-									void this.onChange('aiRequestTimeoutSeconds', event.target.value);
+								onValueChange={value => {
+									void this.onChange('aiRequestTimeoutSeconds', value);
 								}}
 								sx={{ flex: '1 1 180px' }}
 							/>
 						</Stack>
 					) : null}
 					{on && !system && !ollama ? (
-						<TextField
+						<NativeTextField
 							size="small"
 							type="password"
 							autoComplete="off"
@@ -191,8 +192,8 @@ export default class AiSettings extends ConfigGeneric<ConfigGenericProps, AiStat
 							helperText={this.t('ai_key_hint')}
 							disabled={disabled}
 							value={asText(ConfigGeneric.getValue(this.props.data, 'aiApiKey'))}
-							onChange={event => {
-								void this.onChange('aiApiKey', event.target.value);
+							onValueChange={value => {
+								void this.onChange('aiApiKey', value);
 							}}
 							sx={{ maxWidth: 480 }}
 						/>
@@ -204,7 +205,7 @@ export default class AiSettings extends ConfigGeneric<ConfigGenericProps, AiStat
 						sx={widgetPanelSx}
 					>
 						<Typography variant="subtitle1">{this.t('ai_section_hints')}</Typography>
-						<TextField
+						<NativeTextField
 							size="small"
 							multiline
 							minRows={5}
@@ -212,33 +213,33 @@ export default class AiSettings extends ConfigGeneric<ConfigGenericProps, AiStat
 							helperText={this.t('ai_hints_help')}
 							disabled={disabled}
 							value={asText(ConfigGeneric.getValue(this.props.data, 'aiOwnerHints'))}
-							onChange={event => {
-								void this.onChange('aiOwnerHints', event.target.value);
+							onValueChange={value => {
+								void this.onChange('aiOwnerHints', value);
 							}}
 						/>
 						<Stack
 							direction="row"
 							sx={{ flexWrap: 'wrap', gap: 1.5 }}
 						>
-							<TextField
+							<NativeTextField
 								size="small"
 								label={this.t('ai_temp_user')}
 								helperText={this.t('ai_temp_user_help')}
 								disabled={disabled}
 								value={asText(ConfigGeneric.getValue(this.props.data, 'aiTemperatureUser'))}
-								onChange={event => {
-									void this.onChange('aiTemperatureUser', event.target.value);
+								onValueChange={value => {
+									void this.onChange('aiTemperatureUser', value);
 								}}
 								sx={{ flex: '1 1 200px' }}
 							/>
-							<TextField
+							<NativeTextField
 								size="small"
 								label={this.t('ai_temp_onb')}
 								helperText={this.t('ai_temp_onb_help')}
 								disabled={disabled}
 								value={asText(ConfigGeneric.getValue(this.props.data, 'aiTemperatureOnboarding'))}
-								onChange={event => {
-									void this.onChange('aiTemperatureOnboarding', event.target.value);
+								onValueChange={value => {
+									void this.onChange('aiTemperatureOnboarding', value);
 								}}
 								sx={{ flex: '1 1 200px' }}
 							/>

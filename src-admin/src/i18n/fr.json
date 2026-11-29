@@ -78,6 +78,8 @@
 	"style_font_preset_palatino": "Palatino",
 	"style_font_preset_times": "Times",
 	"style_font_preset_mono": "Chasse fixe",
+	"style_font_preset_select": "Police prédéfinie",
+	"style_font_preset_custom": "Personnalisée",
 	"style_font_label": "Police (CSS font-family)",
 	"style_font_help": "Vide = thème. Les caractères < et [ sont retirés pour la sécurité.",
 	"style_css_label": "CSS supplémentaire",

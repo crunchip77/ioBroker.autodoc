@@ -1,5 +1,5 @@
 {
-	"chapter_layout_hint": "Drag rows or use the arrows to set chapter order. Uncheck a chapter to hide it in this HTML profile.",
+	"chapter_layout_hint": "Drag the handle on the left or use the arrows to set chapter order. Uncheck a chapter to hide it in this HTML profile.",
 	"chapter_move_up": "Move up",
 	"chapter_move_down": "Move down",
 	"chapter_visible": "Show in this profile",
@@ -78,6 +78,8 @@
 	"style_font_preset_palatino": "Palatino",
 	"style_font_preset_times": "Times",
 	"style_font_preset_mono": "Monospace",
+	"style_font_preset_select": "Font preset",
+	"style_font_preset_custom": "Custom",
 	"style_font_label": "Font (CSS font-family)",
 	"style_font_help": "Leave empty for the theme. Characters < and [ are stripped for safety.",
 	"style_css_label": "Extra CSS",

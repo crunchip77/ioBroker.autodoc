@@ -1,7 +1,8 @@
 import type React from 'react';
-import { FormControlLabel, Stack, Switch, TextField, Typography } from '@mui/material';
+import { FormControlLabel, Stack, Switch, Typography } from '@mui/material';
 import { ConfigGeneric, type ConfigGenericProps, type ConfigGenericState } from '@iobroker/json-config';
 
+import NativeTextField from './NativeTextField';
 import { asFlag, asText } from './widgetForm';
 import { widgetPanelSx } from './widgetChrome';
 import { widgetT } from './widgetI18n';
@@ -46,30 +47,30 @@ export default class NotifySettings extends ConfigGeneric<ConfigGenericProps, Co
 							direction={{ xs: 'column', sm: 'row' }}
 							spacing={1.5}
 						>
-							<TextField
+							<NativeTextField
 								size="small"
 								label={this.t('ntf_instance')}
 								helperText={this.t('ntf_instance_help')}
 								disabled={disabled}
 								value={asText(ConfigGeneric.getValue(this.props.data, 'notifyInstance'))}
-								onChange={event => {
-									void this.onChange('notifyInstance', event.target.value);
+								onValueChange={value => {
+									void this.onChange('notifyInstance', value);
 								}}
 								sx={{ flex: 1 }}
 							/>
-							<TextField
+							<NativeTextField
 								size="small"
 								label={this.t('ntf_target')}
 								helperText={this.t('ntf_target_help')}
 								disabled={disabled}
 								value={asText(ConfigGeneric.getValue(this.props.data, 'notifyTarget'))}
-								onChange={event => {
-									void this.onChange('notifyTarget', event.target.value);
+								onValueChange={value => {
+									void this.onChange('notifyTarget', value);
 								}}
 								sx={{ flex: 1 }}
 							/>
 						</Stack>
-						<TextField
+						<NativeTextField
 							size="small"
 							multiline
 							minRows={2}
@@ -77,8 +78,8 @@ export default class NotifySettings extends ConfigGeneric<ConfigGenericProps, Co
 							helperText={this.t('ntf_message_help')}
 							disabled={disabled}
 							value={asText(ConfigGeneric.getValue(this.props.data, 'notifyMessage'))}
-							onChange={event => {
-								void this.onChange('notifyMessage', event.target.value);
+							onValueChange={value => {
+								void this.onChange('notifyMessage', value);
 							}}
 						/>
 					</>

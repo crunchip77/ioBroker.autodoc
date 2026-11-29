@@ -1,5 +1,5 @@
 {
-	"chapter_layout_hint": "Zeilen ziehen oder Pfeile: Reihenfolge der Kapitel. Häkchen aus = in diesem HTML-Profil ausblenden.",
+	"chapter_layout_hint": "Am Griff links ziehen oder Pfeile: Reihenfolge der Kapitel. Häkchen aus = in diesem HTML-Profil ausblenden.",
 	"chapter_move_up": "Nach oben",
 	"chapter_move_down": "Nach unten",
 	"chapter_visible": "In diesem Profil zeigen",
@@ -78,6 +78,8 @@
 	"style_font_preset_palatino": "Palatino",
 	"style_font_preset_times": "Times",
 	"style_font_preset_mono": "Festbreite",
+	"style_font_preset_select": "Schrift-Vorlage",
+	"style_font_preset_custom": "Eigene",
 	"style_font_label": "Schrift (CSS font-family)",
 	"style_font_help": "Leer = Theme. Zeichen < und [ werden aus Sicherheitsgründen entfernt.",
 	"style_css_label": "Zusätzliches CSS",

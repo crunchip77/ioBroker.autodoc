@@ -1,7 +1,8 @@
 import type React from 'react';
-import { Box, Chip, Stack, TextField, Typography } from '@mui/material';
+import { Box, FormControl, InputLabel, MenuItem, Select, Stack, Typography } from '@mui/material';
 import { ConfigGeneric, type ConfigGenericProps, type ConfigGenericState } from '@iobroker/json-config';
 
+import NativeTextField from './NativeTextField';
 import { widgetPanelSx } from './widgetChrome';
 import { widgetT } from './widgetI18n';
 
@@ -40,10 +41,19 @@ export default class HtmlStyling extends ConfigGeneric<ConfigGenericProps, Confi
 		return asText(ConfigGeneric.getValue(this.props.data, 'htmlExtraCss'));
 	}
 
+	presetKey(font: string): string {
+		const match = FONT_PRESETS.find(preset => preset.stack === font);
+		if (match) {
+			return match.key;
+		}
+		return font.trim() ? '_custom' : 'style_font_preset_theme';
+	}
+
 	renderItem(_error: string, disabled: boolean): React.JSX.Element {
 		const font = this.font();
 		const css = this.css();
 		const previewFont = font.trim() || 'inherit';
+		const preset = this.presetKey(font);
 
 		return (
 			<Stack
@@ -80,35 +90,53 @@ export default class HtmlStyling extends ConfigGeneric<ConfigGenericProps, Confi
 						{this.t('style_preview_body')}
 					</Typography>
 				</Box>
-				<Stack
-					direction="row"
-					sx={{ flexWrap: 'wrap', gap: 1 }}
+				<FormControl
+					size="small"
+					sx={{ maxWidth: 360 }}
 				>
-					{FONT_PRESETS.map(preset => (
-						<Chip
-							key={preset.key}
-							size="small"
-							label={this.t(preset.key)}
-							variant={font === preset.stack ? 'filled' : 'outlined'}
-							color={font === preset.stack ? 'primary' : 'default'}
-							disabled={disabled}
-							onClick={() => {
-								void this.onChange('htmlFontStack', preset.stack);
-							}}
-						/>
-					))}
-				</Stack>
-				<TextField
+					<InputLabel>{this.t('style_font_preset_select')}</InputLabel>
+					<Select
+						label={this.t('style_font_preset_select')}
+						disabled={disabled}
+						value={preset}
+						onChange={event => {
+							const key = String(event.target.value);
+							if (key === '_custom') {
+								return;
+							}
+							const next = FONT_PRESETS.find(item => item.key === key);
+							void this.onChange('htmlFontStack', next ? next.stack : '');
+						}}
+					>
+						{FONT_PRESETS.map(item => (
+							<MenuItem
+								key={item.key}
+								value={item.key}
+							>
+								{this.t(item.key)}
+							</MenuItem>
+						))}
+						{preset === '_custom' ? (
+							<MenuItem
+								value="_custom"
+								disabled
+							>
+								{this.t('style_font_preset_custom')}
+							</MenuItem>
+						) : null}
+					</Select>
+				</FormControl>
+				<NativeTextField
 					size="small"
 					label={this.t('style_font_label')}
 					helperText={this.t('style_font_help')}
 					disabled={disabled}
 					value={font}
-					onChange={event => {
-						void this.onChange('htmlFontStack', event.target.value);
+					onValueChange={value => {
+						void this.onChange('htmlFontStack', value);
 					}}
 				/>
-				<TextField
+				<NativeTextField
 					size="small"
 					multiline
 					minRows={5}
@@ -117,8 +145,8 @@ export default class HtmlStyling extends ConfigGeneric<ConfigGenericProps, Confi
 					helperText={this.t('style_css_help')}
 					disabled={disabled}
 					value={css}
-					onChange={event => {
-						void this.onChange('htmlExtraCss', event.target.value);
+					onValueChange={value => {
+						void this.onChange('htmlExtraCss', value);
 					}}
 					slotProps={{
 						input: {

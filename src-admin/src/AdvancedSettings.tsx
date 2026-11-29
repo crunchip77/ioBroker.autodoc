@@ -2,6 +2,7 @@ import type React from 'react';
 import { FormControlLabel, Link, Stack, Switch, TextField, Typography } from '@mui/material';
 import { ConfigGeneric, type ConfigGenericProps, type ConfigGenericState } from '@iobroker/json-config';
 
+import NativeTextField from './NativeTextField';
 import { widgetPanelSx } from './widgetChrome';
 import { widgetT } from './widgetI18n';
 
@@ -200,14 +201,14 @@ export default class AdvancedSettings extends ConfigGeneric<ConfigGenericProps, 
 						>
 							{this.t('adv_url_help')}
 						</Typography>
-						<TextField
+						<NativeTextField
 							size="small"
 							label={this.t('adv_base_url')}
 							helperText={this.t('adv_base_url_help')}
 							disabled={disabled}
 							value={this.text('baseUrl')}
-							onChange={event => {
-								void this.onChange('baseUrl', event.target.value);
+							onValueChange={value => {
+								void this.onChange('baseUrl', value);
 							}}
 						/>
 						{this.link(WIKI_QR, 'adv_docs_qr')}
@@ -266,14 +267,14 @@ export default class AdvancedSettings extends ConfigGeneric<ConfigGenericProps, 
 				{this.card(
 					'adv_section_export',
 					<>
-						<TextField
+						<NativeTextField
 							size="small"
 							label={this.t('adv_export_path')}
 							helperText={this.t('adv_export_path_help')}
 							disabled={disabled}
 							value={this.text('exportPath')}
-							onChange={event => {
-								void this.onChange('exportPath', event.target.value);
+							onValueChange={value => {
+								void this.onChange('exportPath', value);
 							}}
 						/>
 						{this.sw('pdfExportAfterGeneration', 'adv_pdf', 'adv_pdf_help', disabled, false)}
