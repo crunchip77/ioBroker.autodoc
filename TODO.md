@@ -157,7 +157,7 @@ Kein kurzfristiger Bau. Nutzen erst nach Resonanz aus **latest**/Forum. [PLAN](P
 
 ### Custom Templates — DnD
 
-Mit React ([§ 3.2](#admin-react)). Kapitel ausblenden/Reihenfolge/Presets/PDF sind **fertig**.
+Erledigt in `ChapterLayout` (ziehen/Pfeile). Kapitel ausblenden/Reihenfolge/Presets/PDF sind **fertig**.
 
 ---
 
