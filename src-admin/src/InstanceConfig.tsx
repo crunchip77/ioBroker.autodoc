@@ -14,6 +14,7 @@ import HtmlStyling from './HtmlStyling';
 import ManualDocs from './ManualDocs';
 import NotesTable from './NotesTable';
 import NotifySettings from './NotifySettings';
+import { adminInheritSx } from './widgetChrome';
 import { widgetT } from './widgetI18n';
 
 type TabId = 'basic' | 'manual' | 'advanced' | 'layout' | 'notify' | 'ai';
@@ -36,8 +37,8 @@ const WIKI_SECTIONS =
 const CHILD_SCHEMA: ConfigGenericProps['schema'] = {
 	type: 'custom',
 	i18n: true,
-	url: 'custom/customComponents.15.js',
-	name: 'AutodocSet15/Components/InstanceConfig',
+	url: 'custom/customComponents.16.js',
+	name: 'AutodocSet16/Components/InstanceConfig',
 	guiApi: 2,
 	newLine: true,
 	xs: 12,
@@ -124,21 +125,11 @@ export default class InstanceConfig extends ConfigGeneric<ConfigGenericProps, Sh
 				{this.header('notes_key_room')}
 				{this.wrap('roomNotes', NotesTable)}
 				{this.header('inst_hide_onboarding')}
-				<Typography
-					variant="body2"
-					color="text.secondary"
-				>
-					{this.t('inst_hide_onboarding_help')}
-				</Typography>
+				<Typography variant="body2">{this.t('inst_hide_onboarding_help')}</Typography>
 				{this.wrap('onboardingHideRooms', NotesTable)}
 				{this.wrap('onboardingHideAdapters', NotesTable)}
 				{this.header('inst_hide_user')}
-				<Typography
-					variant="body2"
-					color="text.secondary"
-				>
-					{this.t('inst_hide_user_help')}
-				</Typography>
+				<Typography variant="body2">{this.t('inst_hide_user_help')}</Typography>
 				{this.wrap('userHideRooms', NotesTable)}
 				{this.wrap('userHideAdapters', NotesTable)}
 			</Stack>
@@ -181,27 +172,10 @@ export default class InstanceConfig extends ConfigGeneric<ConfigGenericProps, Sh
 
 	renderItem(_error: string, disabled: boolean): React.JSX.Element {
 		const tab = this.state.tab;
-		const dark = this.props.oContext.themeType === 'dark';
 		return (
 			<Stack
 				spacing={1}
-				sx={{
-					width: '100%',
-					minWidth: 0,
-					color: 'text.primary',
-					...(dark
-						? {
-								'& .MuiTypography-body2, & .MuiTypography-caption': {
-									color: 'text.primary',
-									opacity: 0.72,
-								},
-								'& .MuiFormHelperText-root, & .MuiInputLabel-root': {
-									color: 'text.primary',
-									opacity: 0.72,
-								},
-							}
-						: {}),
-				}}
+				sx={{ ...(adminInheritSx as object), width: '100%', minWidth: 0 }}
 			>
 				<Tabs
 					value={tab}

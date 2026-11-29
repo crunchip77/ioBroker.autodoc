@@ -17,7 +17,7 @@ type Props = Omit<TextFieldProps, 'value' | 'onChange'> & {
  * @param props MUI-TextField plus native Wert/Callback
  */
 export default function NativeTextField(props: Props): React.JSX.Element {
-	const { value, onValueChange, variant, ...rest } = props;
+	const { value, onValueChange, variant, sx, ...rest } = props;
 	const [local, setLocal] = useState(value);
 	const prevTyped = useRef(value);
 
@@ -31,6 +31,7 @@ export default function NativeTextField(props: Props): React.JSX.Element {
 			{...rest}
 			variant={variant ?? 'standard'}
 			value={local}
+			sx={{ color: 'inherit', ...(sx as object) }}
 			onChange={event => {
 				const next = event.target.value;
 				prevTyped.current = local;

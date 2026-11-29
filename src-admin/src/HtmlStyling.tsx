@@ -70,9 +70,9 @@ export default class HtmlStyling extends ConfigGeneric<ConfigGenericProps, Confi
 					sx={{
 						p: 2,
 						borderRadius: 2,
-						border: '1px solid',
-						borderColor: 'divider',
-						bgcolor: 'background.default',
+						border: '1px solid rgba(128,128,128,0.35)',
+						bgcolor: 'transparent',
+						color: 'inherit',
 						fontFamily: previewFont,
 					}}
 				>
