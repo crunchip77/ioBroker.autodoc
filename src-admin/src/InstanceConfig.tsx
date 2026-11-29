@@ -1,5 +1,6 @@
 import type React from 'react';
 import { Box, Link, Stack, Tab, Tabs, Typography } from '@mui/material';
+import { ThemeProvider } from '@mui/material/styles';
 import { ConfigGeneric, type ConfigGenericProps, type ConfigGenericState } from '@iobroker/json-config';
 
 import AdvancedSettings from './AdvancedSettings';
@@ -36,8 +37,8 @@ const WIKI_SECTIONS =
 const CHILD_SCHEMA: ConfigGenericProps['schema'] = {
 	type: 'custom',
 	i18n: true,
-	url: 'custom/customComponents.13.js',
-	name: 'AutodocSet13/Components/InstanceConfig',
+	url: 'custom/customComponents.14.js',
+	name: 'AutodocSet14/Components/InstanceConfig',
 	guiApi: 2,
 	newLine: true,
 	xs: 12,
@@ -181,10 +182,28 @@ export default class InstanceConfig extends ConfigGeneric<ConfigGenericProps, Sh
 
 	renderItem(_error: string, disabled: boolean): React.JSX.Element {
 		const tab = this.state.tab;
-		return (
+		const theme = this.props.oContext.theme;
+		const dark = this.props.oContext.themeType === 'dark' || theme?.palette?.mode === 'dark';
+		const body = (
 			<Stack
 				spacing={1}
-				sx={{ width: '100%' }}
+				sx={{
+					width: '100%',
+					minWidth: 0,
+					color: 'text.primary',
+					...(dark
+						? {
+								'& .MuiTypography-body2, & .MuiTypography-caption': {
+									color: 'text.primary',
+									opacity: 0.72,
+								},
+								'& .MuiFormHelperText-root, & .MuiInputLabel-root': {
+									color: 'text.primary',
+									opacity: 0.72,
+								},
+							}
+						: {}),
+				}}
 			>
 				<Tabs
 					value={tab}
@@ -201,7 +220,7 @@ export default class InstanceConfig extends ConfigGeneric<ConfigGenericProps, Sh
 						/>
 					))}
 				</Tabs>
-				<Box sx={{ pt: 1 }}>
+				<Box sx={{ pt: 1, minWidth: 0 }}>
 					{tab === 'basic' ? this.panelBasic(disabled) : null}
 					{tab === 'manual' ? this.panelManual() : null}
 					{tab === 'advanced' ? this.panelAdvanced() : null}
@@ -211,5 +230,9 @@ export default class InstanceConfig extends ConfigGeneric<ConfigGenericProps, Sh
 				</Box>
 			</Stack>
 		);
+		if (!theme) {
+			return body;
+		}
+		return <ThemeProvider theme={theme}>{body}</ThemeProvider>;
 	}
 }

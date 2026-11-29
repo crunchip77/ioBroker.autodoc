@@ -63,7 +63,7 @@ export default class ManualDocs extends ConfigGeneric<ConfigGenericProps, Config
 							}
 						: undefined
 				}
-				sx={{ width: '100%', flex: opts?.flex }}
+				sx={{ width: '100%', minWidth: 0, flex: opts?.flex }}
 			/>
 		);
 	}
@@ -100,9 +100,14 @@ export default class ManualDocs extends ConfigGeneric<ConfigGenericProps, Config
 						<Stack
 							direction={{ xs: 'column', sm: 'row' }}
 							spacing={1.5}
+							sx={{ flexWrap: 'wrap', width: '100%' }}
 						>
-							{this.field('projectName', 'man_project_name', 'man_project_name_help', disabled)}
-							{this.field('manualContact', 'man_contact', 'man_contact_help', disabled)}
+							{this.field('projectName', 'man_project_name', 'man_project_name_help', disabled, {
+								flex: '1 1 240px',
+							})}
+							{this.field('manualContact', 'man_contact', 'man_contact_help', disabled, {
+								flex: '1 1 240px',
+							})}
 						</Stack>
 						{this.field('projectDescription', 'man_project_desc', 'man_project_desc_help', disabled, {
 							rows: 2,
