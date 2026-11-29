@@ -183,12 +183,19 @@ export default class AiSettings extends ConfigGeneric<ConfigGenericProps, AiStat
 						</Stack>
 					) : null}
 					{on && !system && !ollama ? (
-						<Typography
-							variant="caption"
-							color="text.secondary"
-						>
-							{this.t('ai_key_hint')}
-						</Typography>
+						<TextField
+							size="small"
+							type="password"
+							autoComplete="off"
+							label={this.t('ai_key')}
+							helperText={this.t('ai_key_hint')}
+							disabled={disabled}
+							value={asText(ConfigGeneric.getValue(this.props.data, 'aiApiKey'))}
+							onChange={event => {
+								void this.onChange('aiApiKey', event.target.value);
+							}}
+							sx={{ maxWidth: 480 }}
+						/>
 					) : null}
 				</Stack>
 				{on ? (

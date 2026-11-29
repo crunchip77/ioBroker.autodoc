@@ -39,9 +39,10 @@ Stand **2026-11-28**, Version **`0.9.48`**. Alltag **`dev`** → nach geprüftem
 | **Bot-PR Auto-Merge Dependabot** | ⬜ Review | [PR #75](https://github.com/crunchip77/ioBroker.autodoc/pull/75) |
 | **Dependabot** mermaid-cli 11.17.1 | ⬜ Review | [PR #83](https://github.com/crunchip77/ioBroker.autodoc/pull/83) |
 | **Plattform** (Context-Pack → `sendTo` → React → `system.ai` → …) | ⬜ nacheinander | [§ 3](#naechste-features), [PLAN](PLAN.md#plattform-ki-mcp-2026-11) |
-| **React-Instanz** | ⬜ Zielbild | [§ 3.2](#admin-react), [PLAN](PLAN.md#admin-ui-react-zielbild) |
+| **React-Instanz** | 🟡 `InstanceConfig`-Tabs; Rest Cutover/`ai-gui` | [§ 3.2](#admin-react) |
+| **js-controller 8 / Min. 7.x** | ⬜ merken, Minimum noch **≥ 6.0.11** | [§ 3.3](#js-controller-8) |
 | **Backup / KI-Skript B** | ⬜ bewusst später | [§ 4](#zurueckgestellt) |
-| **Kapitel-DnD** | ⬜ mit React, nicht jsonConfig | [PLAN Custom Templates](PLAN.md#custom-templates-detail) |
+| **Kapitel-DnD** | ✅ in `ChapterLayout` | [PLAN Custom Templates](PLAN.md#custom-templates-detail) |
 
 ---
 
@@ -91,7 +92,7 @@ Vollständige Reihenfolge: [CONTRIBUTING — Maintainer checklist](CONTRIBUTING.
 
 ## 3. Nächste Features (Reihenfolge)
 
-Ein Paket nach dem anderen. Begründung: [PLAN — Plattform](PLAN.md#plattform-ki-mcp-2026-11). **Nicht bauen:** eigener MCP-Server, zweites Chat-UI, js-controller-Minimum nur wegen 7.2.5 anheben.
+Ein Paket nach dem anderen. Begründung: [PLAN — Plattform](PLAN.md#plattform-ki-mcp-2026-11). **Nicht bauen:** eigener MCP-Server, zweites Chat-UI. Controller-Minimum: [§ 3.3](#js-controller-8).
 
 <a id="plattform-2026-11"></a>
 
@@ -100,7 +101,7 @@ Ein Paket nach dem anderen. Begründung: [PLAN — Plattform](PLAN.md#plattform-
 - [x] **1 — Context-Pack** — `autodoc-context.json` unter `/files/` (Inventar-Kurz, Delta, Raum-/Gäste-Kurz, Forum-Karte, Lücken). `autodoc-latest.json` bleibt Vollmodell.
 - [x] **2 — `sendTo`-API** — `getContextPack`, `getExportMeta`, `getRoomBrief` (neben `generateNow` / `cancelScriptSourceAi` / `getStatus` / `getForumCard`).
 - [x] **3 — `sendTo`-Absender** — wo Controller **≥ 7.2.5** den User setzt: `generateNow` nur mit Gruppenrecht **object.write**; ohne `obj.user` unverändert. Minimum js-controller bleibt ≥ 6.0.11.
-- [ ] **4 — React-Instanz** — [§ 3.2](#admin-react)
+- [x] **4 — React-Instanz (erste Scheibe)** — `InstanceConfig`-Tabs; jsonConfig-Hülle. Rest [§ 3.2](#admin-react).
 - [x] **5 — KI über `system.ai` / `@iobroker/ai-core`** — Credential `system` \| `manual`; bestehende Provider bleiben. AutoDoc bleibt Batch-Doku. (`@iobroker/ai-gui` / Cutover extra)
 - [x] **6 — Skript-KI** — Kommentar/`common.desc` zuerst; `common.source` nur Lücken. Blockly/Rules nur Name. Variante B weiter an Backup.
 - [x] **7 — Geräte** — Device Manager (`common.role` am Kanal) / `@iobroker/type-detector` **Best Effort**; Enums bleiben die Mitgliedschaft.
@@ -112,11 +113,11 @@ Ein Paket nach dem anderen. Begründung: [PLAN — Plattform](PLAN.md#plattform-
 
 jsonConfig bleibt bis Cutover die laufende UI. [PLAN](PLAN.md#admin-ui-react-zielbild).
 
-- [ ] Instanz-Ansicht in React (Tabs analog heute)
+- [x] Instanz-Ansicht in React (Tabs analog heute) — `InstanceConfig`, jsonConfig nur noch Hülle + hidden natives + `aiApiKey` password
 - [x] Kapitel-Listen in jsonConfig (`type: custom`, Admin 8 `guiApi: 2`) — Reihenfolge/Sichtbarkeit ohne JSON-Textfelder; `native` bleibt JSON-String
 - [x] Custom-Markdown-Abschnitte als Formular (gleiche `native`-JSON-String)
-- [ ] Cutover: `adminUI.config`; ein `native`-Schema
-- [ ] Nutzen: `@iobroker/ai-gui` / `system.ai`
+- [ ] Cutover: `adminUI.config` bleibt `json` (Admin kennt kein `react`); natives weiter dieselben Keys, Kapitel weiter JSON-Strings
+- [ ] Nutzen: `@iobroker/ai-gui` (Credential-UI); `system.ai` im Adapter ist schon da
 - [x] Generate-Status in jsonConfig (`type: custom`) — Instanz per `sendTo`, nicht fest `autodoc.0`
 - [x] Adapter-/Raum-Notizen und Ausblend-Listen in jsonConfig (`type: custom`) — gleiche native-Arrays
 - [x] HTML-Schrift/CSS als React-Widget (Vorschau + Presets; `htmlFontStack` / `htmlExtraCss`)
@@ -127,6 +128,18 @@ jsonConfig bleibt bis Cutover die laufende UI. [PLAN](PLAN.md#admin-ui-react-zie
 - [ ] Nicht im selben Schritt: MCP-Server, Asset-Upload
 
 Reihenfolge: **nach** Context-Pack/`sendTo`, **vor/mit** `system.ai`.
+
+<a id="js-controller-8"></a>
+
+### 3.3 js-controller 8 und Minimum
+
+Quelle: [CHANGELOG master](https://github.com/ioBroker/ioBroker.js-controller/blob/master/CHANGELOG.md) (**8.0.0-beta.0**, 2026-11-28). Live oft **7.2.5**. Adapter-Minimum bleibt **`>= 6.0.11`**, bis ein Release bewusst 6.x streicht.
+
+- [ ] **Minimum ≥ 7.x?** — 6.x fällt aus latest raus. **7.0.0** = Linie Lucy; **7.2.5** nur wenn `sendTo`-User Pflicht sein soll (heute optional). Nicht anheben „weil 8 Beta ist“.
+- [ ] **`common.supportedMessages.help`** — `sendTo`-Befehle für Assistenten (`getContextPack`, `getRoomBrief`, `generateNow`, …).
+- [ ] **`exportPath`:** jsonConfig `diskSelector`, wenn Admin 8 + Controller 8 das Feld anbieten.
+- [ ] Host-Fixes ohne Adapter-Code: `writeFile`/`readDir`-Meta, Datei-ACL für Nicht-Admins (`/files/`).
+- [ ] Backup-Verschlüsselung merken, wenn KI-B/Backitup kommt.
 
 ---
 
@@ -157,6 +170,7 @@ Mit React ([§ 3.2](#admin-react)). Kapitel ausblenden/Reihenfolge/Presets/PDF s
 - Wiki `docs/user-guide/`: weitere Sprachen (EN/DE + Screenshots sind da).
 - Forum-Karte: optionales Template „nur System“-HTML — Button in der Instanz reicht.
 - Onboarding: ein Satz bei **großen** Inventar-Deltas (heute bewusst ohne).
+- js-controller 8: [§ 3.3](#js-controller-8) (`supportedMessages.help`, `diskSelector`, Min. 7.x).
 
 ---
 

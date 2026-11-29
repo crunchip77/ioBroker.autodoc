@@ -7,6 +7,7 @@ import ForumCard from './ForumCard';
 import GenerateStatus from './GenerateStatus';
 import HtmlAppearance from './HtmlAppearance';
 import HtmlStyling from './HtmlStyling';
+import InstanceConfig from './InstanceConfig';
 import ManualDocs from './ManualDocs';
 import NotesTable from './NotesTable';
 import NotifySettings from './NotifySettings';
@@ -22,6 +23,7 @@ export {
 	GenerateStatus,
 	HtmlAppearance,
 	HtmlStyling,
+	InstanceConfig,
 	ManualDocs,
 	NotesTable,
 	NotifySettings,
@@ -36,6 +38,7 @@ export default {
 	GenerateStatus,
 	HtmlAppearance,
 	HtmlStyling,
+	InstanceConfig,
 	ManualDocs,
 	NotesTable,
 	NotifySettings,

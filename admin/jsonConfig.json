@@ -1,607 +1,544 @@
 {
 	"i18n": true,
-	"type": "tabs",
+	"type": "panel",
 	"items": {
-		"tabBasic": {
-			"type": "panel",
-			"label": "Basic settings",
-			"items": {
-				"_basicSettings": {
-					"type": "custom",
-					"i18n": true,
-					"url": "custom/customComponents.10.js",
-					"name": "AutodocSet10/Components/BasicSettings",
-					"guiApi": 2,
-					"doNotSave": true,
-					"label": "Basic settings",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
+		"_instanceConfig": {
+			"type": "custom",
+			"i18n": true,
+			"url": "custom/customComponents.11.js",
+			"name": "AutodocSet11/Components/InstanceConfig",
+			"guiApi": 2,
+			"doNotSave": true,
+			"label": "Instance settings",
+			"newLine": true,
+			"xs": 12,
+			"sm": 12,
+			"md": 12,
+			"lg": 12,
+			"xl": 12
+		},
+		"profile": {
+			"type": "select",
+			"label": "Documentation profile",
+			"hidden": true,
+			"options": [
+				{
+					"label": "Admin",
+					"value": "admin"
 				},
-				"profile": {
-					"type": "select",
-					"label": "Documentation profile",
-					"hidden": true,
-					"options": [
-						{ "label": "Admin", "value": "admin" },
-						{ "label": "User/Family", "value": "user" },
-						{ "label": "Onboarding", "value": "onboarding" }
-					]
+				{
+					"label": "User/Family",
+					"value": "user"
 				},
-				"language": {
-					"type": "select",
-					"label": "Documentation language",
-					"hidden": true,
-					"options": [
-						{ "label": "English", "value": "en" },
-						{ "label": "German", "value": "de" },
-						{ "label": "French", "value": "fr" }
-					]
-				},
-				"autoGenerateOnStart": { "type": "checkbox", "label": "Generate documentation on adapter start", "hidden": true },
-				"autoGenerateOnEvents": { "type": "checkbox", "label": "Generate documentation on adapter changes", "hidden": true },
-				"autoGenerateInterval": { "type": "number", "label": "Scheduled interval (hours)", "hidden": true },
-				"readLiveStates": { "type": "checkbox", "label": "Read live state values (opt-in)", "hidden": true },
-				"_basicSectionManual": {
-					"type": "header",
-					"text": "Basic section manual",
-					"size": 4,
-					"newLine": true
-				},
-				"_generateStatus": {
-					"type": "custom",
-					"i18n": true,
-					"url": "custom/customComponents.10.js",
-					"name": "AutodocSet10/Components/GenerateStatus",
-					"guiApi": 2,
-					"doNotSave": true,
-					"label": "Generate documentation now",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"_forumCard": {
-					"type": "custom",
-					"i18n": true,
-					"url": "custom/customComponents.10.js",
-					"name": "AutodocSet10/Components/ForumCard",
-					"guiApi": 2,
-					"doNotSave": true,
-					"label": "Forum system card (plaintext)",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
+				{
+					"label": "Onboarding",
+					"value": "onboarding"
 				}
-			}
+			]
 		},
-		"tabManual": {
-			"type": "panel",
-			"label": "My documentation",
-			"items": {
-				"_manualDocs": {
-					"type": "custom",
-					"i18n": true,
-					"url": "custom/customComponents.10.js",
-					"name": "AutodocSet10/Components/ManualDocs",
-					"guiApi": 2,
-					"doNotSave": true,
-					"label": "My documentation",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
+		"language": {
+			"type": "select",
+			"label": "Documentation language",
+			"hidden": true,
+			"options": [
+				{
+					"label": "English",
+					"value": "en"
 				},
-				"projectName": { "type": "text", "label": "Project name", "hidden": true },
-				"projectDescription": { "type": "text", "label": "Project description", "hidden": true },
-				"manualContact": { "type": "text", "label": "Contact person", "hidden": true },
-				"additionalNotes": { "type": "text", "label": "General notes", "hidden": true },
-				"guestHelpNote": { "type": "text", "label": "Help & emergencies (guests/family)", "hidden": true },
-				"homeRoutinesNote": { "type": "text", "label": "Routines & automations (your words)", "hidden": true },
-				"ownerPlaybookNote": { "type": "text", "label": "How we run this home (your playbook)", "hidden": true },
-				"enableManualMermaid": {
-					"type": "checkbox",
-					"label": "Include Mermaid diagram in documentation",
-					"hidden": true
+				{
+					"label": "German",
+					"value": "de"
 				},
-				"manualMermaidDiagram": { "type": "text", "label": "Mermaid diagram (optional)", "hidden": true },
-				"troubleshootWifiHint": { "type": "text", "label": "Quick: Wi-Fi / network", "hidden": true },
-				"troubleshootPowerHint": { "type": "text", "label": "Quick: power / fuses", "hidden": true },
-				"troubleshootWaterHint": { "type": "text", "label": "Quick: water shutoff", "hidden": true },
-				"troubleshootExtraHint": { "type": "text", "label": "Quick: other", "hidden": true },
-				"_troubleshootHeader": {
-					"type": "header",
-					"text": "Emergency short lines",
-					"size": 4,
-					"newLine": true
-				},
-				"troubleshootLines": {
-					"type": "custom",
-					"i18n": true,
-					"url": "custom/customComponents.10.js",
-					"name": "AutodocSet10/Components/NotesTable",
-					"guiApi": 2,
-					"label": "Emergency short lines",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"_adapterNotesHeader": {
-					"type": "header",
-					"text": "Per-adapter notes",
-					"size": 4,
-					"newLine": true
-				},
-				"adapterNotes": {
-					"type": "custom",
-					"i18n": true,
-					"url": "custom/customComponents.10.js",
-					"name": "AutodocSet10/Components/NotesTable",
-					"guiApi": 2,
-					"label": "Adapter notes",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"_roomNotesHeader": {
-					"type": "header",
-					"text": "Per-room notes",
-					"size": 4,
-					"newLine": true
-				},
-				"roomNotes": {
-					"type": "custom",
-					"i18n": true,
-					"url": "custom/customComponents.10.js",
-					"name": "AutodocSet10/Components/NotesTable",
-					"guiApi": 2,
-					"label": "Room notes",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"_onboardingHideHeader": {
-					"type": "header",
-					"text": "Onboarding - hide from guests",
-					"size": 4,
-					"newLine": true
-				},
-				"_onboardingHideHint": {
-					"type": "staticText",
-					"text": "Onboarding hide hint",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"onboardingHideRooms": {
-					"type": "custom",
-					"i18n": true,
-					"url": "custom/customComponents.10.js",
-					"name": "AutodocSet10/Components/NotesTable",
-					"guiApi": 2,
-					"label": "Hidden rooms (Onboarding)",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"onboardingHideAdapters": {
-					"type": "custom",
-					"i18n": true,
-					"url": "custom/customComponents.10.js",
-					"name": "AutodocSet10/Components/NotesTable",
-					"guiApi": 2,
-					"label": "Hidden adapters (Onboarding)",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"onboardingGuestShowScriptNames": {
-					"type": "checkbox",
-					"label": "Onboarding guest view — list internal JavaScript file names",
-					"hidden": true
-				},
-				"_userHideHeader": {
-					"type": "header",
-					"text": "User/Family - hide from family",
-					"size": 4,
-					"newLine": true
-				},
-				"_userHideHint": {
-					"type": "staticText",
-					"text": "User hide hint",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"userHideRooms": {
-					"type": "custom",
-					"i18n": true,
-					"url": "custom/customComponents.10.js",
-					"name": "AutodocSet10/Components/NotesTable",
-					"guiApi": 2,
-					"label": "Hidden rooms (User/Family)",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"userHideAdapters": {
-					"type": "custom",
-					"i18n": true,
-					"url": "custom/customComponents.10.js",
-					"name": "AutodocSet10/Components/NotesTable",
-					"guiApi": 2,
-					"label": "Hidden adapters (User/Family)",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
+				{
+					"label": "French",
+					"value": "fr"
 				}
-			}
+			]
 		},
-		"tabAdvanced": {
-			"type": "panel",
-			"label": "Advanced",
-			"items": {
-				"_advancedSettings": {
-					"type": "custom",
-					"i18n": true,
-					"url": "custom/customComponents.10.js",
-					"name": "AutodocSet10/Components/AdvancedSettings",
-					"guiApi": 2,
-					"doNotSave": true,
-					"label": "Advanced",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"onlyEnabledInstances": { "type": "checkbox", "label": "Only document enabled instances", "hidden": true },
-				"hideInstanceDetailsInMarkdown": { "type": "checkbox", "label": "Hide instance details in markdown", "hidden": true },
-				"hideAdminDeltaSinceLastRun": { "type": "checkbox", "label": "Hide “changes since last run” in Admin exports", "hidden": true },
-				"maxDocumentedInstances": { "type": "number", "label": "Maximum documented instances", "hidden": true },
-				"maxStoredFiles": { "type": "number", "label": "Maximum stored documentation files", "hidden": true },
-				"baseUrl": { "type": "text", "label": "ioBroker base URL (optional)", "hidden": true },
-				"maintenanceScoreCheckDescription": { "type": "checkbox", "label": "Maintenance score include description check", "hidden": true },
-				"maintenanceScoreCheckBaseUrl": { "type": "checkbox", "label": "Maintenance score include base URL check", "hidden": true },
-				"maintenanceScoreCheckUnassigned": { "type": "checkbox", "label": "Maintenance score include unassigned check", "hidden": true },
-				"maintenanceScoreMinDescriptionChars": { "type": "number", "label": "Maintenance score min description length", "hidden": true },
-				"maintenanceScoreUnassignedWarnAt": { "type": "number", "label": "Maintenance score unassigned warn at", "hidden": true },
-				"exportPath": { "type": "text", "label": "Filesystem export path (optional)", "hidden": true },
-				"pdfExportAfterGeneration": { "type": "checkbox", "label": "Pdf export after generation label", "hidden": true }
-			}
+		"autoGenerateOnStart": {
+			"type": "checkbox",
+			"label": "Generate documentation on adapter start",
+			"hidden": true
 		},
-		"tabDocLayout": {
-			"type": "panel",
-			"label": "HTML export & extra sections",
-			"items": {
-				"_htmlAppearance": {
-					"type": "custom",
-					"i18n": true,
-					"url": "custom/customComponents.10.js",
-					"name": "AutodocSet10/Components/HtmlAppearance",
-					"guiApi": 2,
-					"doNotSave": true,
-					"label": "HTML color scheme",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
+		"autoGenerateOnEvents": {
+			"type": "checkbox",
+			"label": "Generate documentation on adapter changes",
+			"hidden": true
+		},
+		"autoGenerateInterval": {
+			"type": "number",
+			"label": "Scheduled interval (hours)",
+			"hidden": true
+		},
+		"readLiveStates": {
+			"type": "checkbox",
+			"label": "Read live state values (opt-in)",
+			"hidden": true
+		},
+		"projectName": {
+			"type": "text",
+			"label": "Project name",
+			"hidden": true
+		},
+		"projectDescription": {
+			"type": "text",
+			"label": "Project description",
+			"hidden": true
+		},
+		"manualContact": {
+			"type": "text",
+			"label": "Contact person",
+			"hidden": true
+		},
+		"additionalNotes": {
+			"type": "text",
+			"label": "General notes",
+			"hidden": true
+		},
+		"guestHelpNote": {
+			"type": "text",
+			"label": "Help & emergencies (guests/family)",
+			"hidden": true
+		},
+		"homeRoutinesNote": {
+			"type": "text",
+			"label": "Routines & automations (your words)",
+			"hidden": true
+		},
+		"ownerPlaybookNote": {
+			"type": "text",
+			"label": "How we run this home (your playbook)",
+			"hidden": true
+		},
+		"enableManualMermaid": {
+			"type": "checkbox",
+			"label": "Include Mermaid diagram in documentation",
+			"hidden": true
+		},
+		"manualMermaidDiagram": {
+			"type": "text",
+			"label": "Mermaid diagram (optional)",
+			"hidden": true
+		},
+		"troubleshootWifiHint": {
+			"type": "text",
+			"label": "Quick: Wi-Fi / network",
+			"hidden": true
+		},
+		"troubleshootPowerHint": {
+			"type": "text",
+			"label": "Quick: power / fuses",
+			"hidden": true
+		},
+		"troubleshootWaterHint": {
+			"type": "text",
+			"label": "Quick: water shutoff",
+			"hidden": true
+		},
+		"troubleshootExtraHint": {
+			"type": "text",
+			"label": "Quick: other",
+			"hidden": true
+		},
+		"troubleshootLines": {
+			"type": "custom",
+			"i18n": true,
+			"url": "custom/customComponents.11.js",
+			"name": "AutodocSet11/Components/NotesTable",
+			"guiApi": 2,
+			"label": "Emergency short lines",
+			"newLine": true,
+			"xs": 12,
+			"sm": 12,
+			"md": 12,
+			"lg": 12,
+			"xl": 12,
+			"hidden": true
+		},
+		"adapterNotes": {
+			"type": "custom",
+			"i18n": true,
+			"url": "custom/customComponents.11.js",
+			"name": "AutodocSet11/Components/NotesTable",
+			"guiApi": 2,
+			"label": "Adapter notes",
+			"newLine": true,
+			"xs": 12,
+			"sm": 12,
+			"md": 12,
+			"lg": 12,
+			"xl": 12,
+			"hidden": true
+		},
+		"roomNotes": {
+			"type": "custom",
+			"i18n": true,
+			"url": "custom/customComponents.11.js",
+			"name": "AutodocSet11/Components/NotesTable",
+			"guiApi": 2,
+			"label": "Room notes",
+			"newLine": true,
+			"xs": 12,
+			"sm": 12,
+			"md": 12,
+			"lg": 12,
+			"xl": 12,
+			"hidden": true
+		},
+		"onboardingHideRooms": {
+			"type": "custom",
+			"i18n": true,
+			"url": "custom/customComponents.11.js",
+			"name": "AutodocSet11/Components/NotesTable",
+			"guiApi": 2,
+			"label": "Hidden rooms (Onboarding)",
+			"newLine": true,
+			"xs": 12,
+			"sm": 12,
+			"md": 12,
+			"lg": 12,
+			"xl": 12,
+			"hidden": true
+		},
+		"onboardingHideAdapters": {
+			"type": "custom",
+			"i18n": true,
+			"url": "custom/customComponents.11.js",
+			"name": "AutodocSet11/Components/NotesTable",
+			"guiApi": 2,
+			"label": "Hidden adapters (Onboarding)",
+			"newLine": true,
+			"xs": 12,
+			"sm": 12,
+			"md": 12,
+			"lg": 12,
+			"xl": 12,
+			"hidden": true
+		},
+		"onboardingGuestShowScriptNames": {
+			"type": "checkbox",
+			"label": "Onboarding guest view — list internal JavaScript file names",
+			"hidden": true
+		},
+		"userHideRooms": {
+			"type": "custom",
+			"i18n": true,
+			"url": "custom/customComponents.11.js",
+			"name": "AutodocSet11/Components/NotesTable",
+			"guiApi": 2,
+			"label": "Hidden rooms (User/Family)",
+			"newLine": true,
+			"xs": 12,
+			"sm": 12,
+			"md": 12,
+			"lg": 12,
+			"xl": 12,
+			"hidden": true
+		},
+		"userHideAdapters": {
+			"type": "custom",
+			"i18n": true,
+			"url": "custom/customComponents.11.js",
+			"name": "AutodocSet11/Components/NotesTable",
+			"guiApi": 2,
+			"label": "Hidden adapters (User/Family)",
+			"newLine": true,
+			"xs": 12,
+			"sm": 12,
+			"md": 12,
+			"lg": 12,
+			"xl": 12,
+			"hidden": true
+		},
+		"onlyEnabledInstances": {
+			"type": "checkbox",
+			"label": "Only document enabled instances",
+			"hidden": true
+		},
+		"hideInstanceDetailsInMarkdown": {
+			"type": "checkbox",
+			"label": "Hide instance details in markdown",
+			"hidden": true
+		},
+		"hideAdminDeltaSinceLastRun": {
+			"type": "checkbox",
+			"label": "Hide “changes since last run” in Admin exports",
+			"hidden": true
+		},
+		"maxDocumentedInstances": {
+			"type": "number",
+			"label": "Maximum documented instances",
+			"hidden": true
+		},
+		"maxStoredFiles": {
+			"type": "number",
+			"label": "Maximum stored documentation files",
+			"hidden": true
+		},
+		"baseUrl": {
+			"type": "text",
+			"label": "ioBroker base URL (optional)",
+			"hidden": true
+		},
+		"maintenanceScoreCheckDescription": {
+			"type": "checkbox",
+			"label": "Maintenance score include description check",
+			"hidden": true
+		},
+		"maintenanceScoreCheckBaseUrl": {
+			"type": "checkbox",
+			"label": "Maintenance score include base URL check",
+			"hidden": true
+		},
+		"maintenanceScoreCheckUnassigned": {
+			"type": "checkbox",
+			"label": "Maintenance score include unassigned check",
+			"hidden": true
+		},
+		"maintenanceScoreMinDescriptionChars": {
+			"type": "number",
+			"label": "Maintenance score min description length",
+			"hidden": true
+		},
+		"maintenanceScoreUnassignedWarnAt": {
+			"type": "number",
+			"label": "Maintenance score unassigned warn at",
+			"hidden": true
+		},
+		"exportPath": {
+			"type": "text",
+			"label": "Filesystem export path (optional)",
+			"hidden": true
+		},
+		"pdfExportAfterGeneration": {
+			"type": "checkbox",
+			"label": "Pdf export after generation label",
+			"hidden": true
+		},
+		"htmlColorScheme": {
+			"type": "select",
+			"label": "HTML color scheme",
+			"hidden": true,
+			"options": [
+				{
+					"label": "auto",
+					"value": "auto"
 				},
-				"htmlColorScheme": {
-					"type": "select",
-					"label": "HTML color scheme",
-					"hidden": true,
-					"options": [
-						{ "label": "auto", "value": "auto" },
-						{ "label": "light", "value": "light" },
-						{ "label": "dark", "value": "dark" }
-					]
+				{
+					"label": "light",
+					"value": "light"
 				},
-				"htmlThemePreset": {
-					"type": "select",
-					"label": "HTML theme preset",
-					"hidden": true,
-					"options": [
-						{ "label": "default", "value": "default" },
-						{ "label": "highContrast", "value": "highContrast" },
-						{ "label": "warm", "value": "warm" },
-						{ "label": "slate", "value": "slate" }
-					]
-				},
-				"htmlHeaderLogoUrl": { "type": "text", "label": "Sidebar logo URL", "hidden": true },
-				"_docSectionChapters": {
-					"type": "header",
-					"text": "Doc section chapters",
-					"size": 4,
-					"newLine": true
-				},
-				"_docsLinkReadmeJsonCookbook": {
-					"type": "staticLink",
-					"label": "Docs link README JSON cookbook",
-					"href": "https://github.com/crunchip77/ioBroker.autodoc/blob/main/README.md#json-cookbook-snippets",
-					"target": "_blank",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"_docsLinkWikiDEChapterRecipes": {
-					"type": "staticLink",
-					"label": "Docs link wiki DE chapter layout step 6",
-					"href": "https://github.com/crunchip77/ioBroker.autodoc/blob/main/docs/user-guide/README.de.md#wiki-admin-json-cookbook",
-					"target": "_blank",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"_adminChaptersHeader": {
-					"type": "header",
-					"text": "Admin HTML — hide chapters",
-					"size": 4,
-					"newLine": true
-				},
-				"adminChapterOrderJson": {
-					"type": "custom",
-					"i18n": true,
-					"url": "custom/customComponents.10.js",
-					"name": "AutodocSet10/Components/ChapterLayout",
-					"guiApi": 2,
-					"label": "Admin chapter layout",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"_userChaptersHeader": {
-					"type": "header",
-					"text": "User/Family HTML — hide chapters",
-					"size": 4,
-					"newLine": true
-				},
-				"userChapterOrderJson": {
-					"type": "custom",
-					"i18n": true,
-					"url": "custom/customComponents.10.js",
-					"name": "AutodocSet10/Components/ChapterLayout",
-					"guiApi": 2,
-					"label": "User chapter layout",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"_onboardingChaptersHeader": {
-					"type": "header",
-					"text": "Onboarding HTML — hide chapters",
-					"size": 4,
-					"newLine": true
-				},
-				"onboardingChapterOrderJson": {
-					"type": "custom",
-					"i18n": true,
-					"url": "custom/customComponents.10.js",
-					"name": "AutodocSet10/Components/ChapterLayout",
-					"guiApi": 2,
-					"label": "Onboarding chapter layout",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"_customSectionsHeader": {
-					"type": "header",
-					"text": "Custom Markdown sections",
-					"size": 4,
-					"newLine": true
-				},
-				"_docsLinkWikiGermanCustomSections": {
-					"type": "staticLink",
-					"label": "Docs link wiki German custom sections",
-					"href": "https://github.com/crunchip77/ioBroker.autodoc/blob/main/docs/user-guide/README.de.md#schritt-4--zusätzliches-markdown-kapitel-tab-html---zusatzkapitel--custom-sections-customdocsectionsjson",
-					"target": "_blank",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"customDocSectionsJson": {
-					"type": "custom",
-					"i18n": true,
-					"url": "custom/customComponents.10.js",
-					"name": "AutodocSet10/Components/CustomDocSections",
-					"guiApi": 2,
-					"label": "Custom Markdown sections",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"_docSectionExpertStyling": {
-					"type": "header",
-					"text": "Doc section expert styling",
-					"size": 4,
-					"newLine": true
-				},
-				"_htmlStyling": {
-					"type": "custom",
-					"i18n": true,
-					"url": "custom/customComponents.10.js",
-					"name": "AutodocSet10/Components/HtmlStyling",
-					"guiApi": 2,
-					"doNotSave": true,
-					"label": "Font stack (CSS)",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"htmlFontStack": {
-					"type": "text",
-					"label": "Font stack (CSS)",
-					"hidden": true
-				},
-				"htmlExtraCss": {
-					"type": "text",
-					"label": "Extra CSS",
-					"hidden": true
-				},
-				"_docsLinkReadmeHtmlCss": {
-					"type": "staticLink",
-					"label": "Docs link README HTML CSS",
-					"href": "https://github.com/crunchip77/ioBroker.autodoc/blob/main/README.md#html-custom-css-examples",
-					"target": "_blank",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
+				{
+					"label": "dark",
+					"value": "dark"
 				}
-			}
+			]
 		},
-		"tabNotify": {
-			"type": "panel",
-			"label": "Notifications",
-			"items": {
-				"_notifySettings": {
-					"type": "custom",
-					"i18n": true,
-					"url": "custom/customComponents.10.js",
-					"name": "AutodocSet10/Components/NotifySettings",
-					"guiApi": 2,
-					"doNotSave": true,
-					"label": "Notifications",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
+		"htmlThemePreset": {
+			"type": "select",
+			"label": "HTML theme preset",
+			"hidden": true,
+			"options": [
+				{
+					"label": "default",
+					"value": "default"
 				},
-				"notifyEnabled": { "type": "checkbox", "label": "Send notification after documentation generation", "hidden": true },
-				"notifyInstance": { "type": "text", "label": "Messaging adapter instance", "hidden": true },
-				"notifyTarget": { "type": "text", "label": "Recipient (optional)", "hidden": true },
-				"notifyMessage": { "type": "text", "label": "Custom message template (optional)", "hidden": true }
-			}
+				{
+					"label": "highContrast",
+					"value": "highContrast"
+				},
+				{
+					"label": "warm",
+					"value": "warm"
+				},
+				{
+					"label": "slate",
+					"value": "slate"
+				}
+			]
 		},
-		"tabAi": {
-			"type": "panel",
-			"label": "AI documentation",
-			"items": {
-				"_aiSettings": {
-					"type": "custom",
-					"i18n": true,
-					"url": "custom/customComponents.10.js",
-					"name": "AutodocSet10/Components/AiSettings",
-					"guiApi": 2,
-					"doNotSave": true,
-					"label": "AI documentation",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
+		"htmlHeaderLogoUrl": {
+			"type": "text",
+			"label": "Sidebar logo URL",
+			"hidden": true
+		},
+		"adminChapterOrderJson": {
+			"type": "custom",
+			"i18n": true,
+			"url": "custom/customComponents.11.js",
+			"name": "AutodocSet11/Components/ChapterLayout",
+			"guiApi": 2,
+			"label": "Admin chapter layout",
+			"newLine": true,
+			"xs": 12,
+			"sm": 12,
+			"md": 12,
+			"lg": 12,
+			"xl": 12,
+			"hidden": true
+		},
+		"userChapterOrderJson": {
+			"type": "custom",
+			"i18n": true,
+			"url": "custom/customComponents.11.js",
+			"name": "AutodocSet11/Components/ChapterLayout",
+			"guiApi": 2,
+			"label": "User chapter layout",
+			"newLine": true,
+			"xs": 12,
+			"sm": 12,
+			"md": 12,
+			"lg": 12,
+			"xl": 12,
+			"hidden": true
+		},
+		"onboardingChapterOrderJson": {
+			"type": "custom",
+			"i18n": true,
+			"url": "custom/customComponents.11.js",
+			"name": "AutodocSet11/Components/ChapterLayout",
+			"guiApi": 2,
+			"label": "Onboarding chapter layout",
+			"newLine": true,
+			"xs": 12,
+			"sm": 12,
+			"md": 12,
+			"lg": 12,
+			"xl": 12,
+			"hidden": true
+		},
+		"customDocSectionsJson": {
+			"type": "custom",
+			"i18n": true,
+			"url": "custom/customComponents.11.js",
+			"name": "AutodocSet11/Components/CustomDocSections",
+			"guiApi": 2,
+			"label": "Custom Markdown sections",
+			"newLine": true,
+			"xs": 12,
+			"sm": 12,
+			"md": 12,
+			"lg": 12,
+			"xl": 12,
+			"hidden": true
+		},
+		"htmlFontStack": {
+			"type": "text",
+			"label": "Font stack (CSS)",
+			"hidden": true
+		},
+		"htmlExtraCss": {
+			"type": "text",
+			"label": "Extra CSS",
+			"hidden": true
+		},
+		"notifyEnabled": {
+			"type": "checkbox",
+			"label": "Send notification after documentation generation",
+			"hidden": true
+		},
+		"notifyInstance": {
+			"type": "text",
+			"label": "Messaging adapter instance",
+			"hidden": true
+		},
+		"notifyTarget": {
+			"type": "text",
+			"label": "Recipient (optional)",
+			"hidden": true
+		},
+		"notifyMessage": {
+			"type": "text",
+			"label": "Custom message template (optional)",
+			"hidden": true
+		},
+		"aiCredentialType": {
+			"type": "select",
+			"label": "AI credential source",
+			"hidden": true,
+			"options": [
+				{
+					"label": "Manual",
+					"value": "manual"
 				},
-				"aiCredentialType": {
-					"type": "select",
-					"label": "AI credential source",
-					"hidden": true,
-					"options": [
-						{ "label": "Manual", "value": "manual" },
-						{ "label": "System", "value": "system" }
-					]
+				{
+					"label": "System",
+					"value": "system"
+				}
+			]
+		},
+		"aiProvider": {
+			"type": "select",
+			"label": "AI provider",
+			"hidden": true,
+			"options": [
+				{
+					"label": "Disabled",
+					"value": "none"
 				},
-				"aiProvider": {
-					"type": "select",
-					"label": "AI provider",
-					"hidden": true,
-					"options": [
-						{ "label": "Disabled", "value": "none" },
-						{ "label": "Ollama", "value": "ollama" },
-						{ "label": "Mistral", "value": "mistral" },
-						{ "label": "Groq", "value": "groq" },
-						{ "label": "Anthropic", "value": "anthropic" }
-					]
+				{
+					"label": "Ollama",
+					"value": "ollama"
 				},
-				"aiModel": { "type": "text", "label": "AI model (optional)", "hidden": true },
-				"aiApiKey": {
-					"type": "password",
-					"label": "API key",
-					"help": "Mistral: console.mistral.ai | Groq: starts with gsk_... | Anthropic: starts with sk-ant-... | Ollama: leave empty",
-					"hidden": "data.aiCredentialType === 'system' || data.aiProvider === 'none' || data.aiProvider === 'ollama'",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 8,
-					"lg": 8,
-					"xl": 8
+				{
+					"label": "Mistral",
+					"value": "mistral"
 				},
-				"aiBaseUrl": { "type": "text", "label": "Ollama base URL", "hidden": true },
-				"aiRequestTimeoutSeconds": { "type": "text", "label": "AI request timeout seconds (optional)", "hidden": true },
-				"aiOwnerHints": { "type": "text", "label": "AI context hints (owner notes)", "hidden": true },
-				"aiTemperatureUser": { "type": "text", "label": "AI temperature — user profile (optional)", "hidden": true },
-				"aiTemperatureOnboarding": { "type": "text", "label": "AI temperature — onboarding (optional)", "hidden": true },
-				"aiAnalyzeScriptSources": { "type": "checkbox", "label": "AI explain JavaScript scripts (opt-in)", "hidden": true },
-				"aiMaxScriptCharsForAi": { "type": "number", "label": "Max characters of script source per KI call", "hidden": true }
-			}
+				{
+					"label": "Groq",
+					"value": "groq"
+				},
+				{
+					"label": "Anthropic",
+					"value": "anthropic"
+				}
+			]
+		},
+		"aiModel": {
+			"type": "text",
+			"label": "AI model (optional)",
+			"hidden": true
+		},
+		"aiApiKey": {
+			"type": "password",
+			"label": "API key",
+			"help": "Mistral: console.mistral.ai | Groq: starts with gsk_... | Anthropic: starts with sk-ant-... | Ollama: leave empty",
+			"hidden": true
+		},
+		"aiBaseUrl": {
+			"type": "text",
+			"label": "Ollama base URL",
+			"hidden": true
+		},
+		"aiRequestTimeoutSeconds": {
+			"type": "text",
+			"label": "AI request timeout seconds (optional)",
+			"hidden": true
+		},
+		"aiOwnerHints": {
+			"type": "text",
+			"label": "AI context hints (owner notes)",
+			"hidden": true
+		},
+		"aiTemperatureUser": {
+			"type": "text",
+			"label": "AI temperature — user profile (optional)",
+			"hidden": true
+		},
+		"aiTemperatureOnboarding": {
+			"type": "text",
+			"label": "AI temperature — onboarding (optional)",
+			"hidden": true
+		},
+		"aiAnalyzeScriptSources": {
+			"type": "checkbox",
+			"label": "AI explain JavaScript scripts (opt-in)",
+			"hidden": true
+		},
+		"aiMaxScriptCharsForAi": {
+			"type": "number",
+			"label": "Max characters of script source per KI call",
+			"hidden": true
 		}
 	}
 }

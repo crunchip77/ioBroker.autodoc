@@ -57,9 +57,9 @@ Produkt-Roadmap lebt in **TODO/PLAN**, nicht als GitHub-Issue-Kopie.
 
 ### Technische Eckdaten
 
-- JavaScript, `@iobroker/adapter-core`, Admin **jsonConfig** bis React-Cutover (`adminUI.config: json`)
-- Node **≥ 22**, js-controller **≥ 6.0.11** (Minimum **nicht** nur wegen 7.2.5 anheben)
-- Admin **≥ 8.0.0** (React-Custom `guiApi: 2`; jsonConfig bleibt bis Cutover)
+- JavaScript, `@iobroker/adapter-core`, Admin **jsonConfig**-Hülle + React-`InstanceConfig` (`adminUI.config: json`; Admin kennt kein `react`)
+- Node **≥ 22**, js-controller **≥ 6.0.11**. Anheben auf **7.x** ist eine eigene Release-Entscheidung (6.x-Nutzer), nicht „weil 8 Beta“ und nicht nur wegen `sendTo`-User — [TODO § 3.3](TODO.md#js-controller-8)
+- Admin **≥ 8.0.0** (React-Custom `guiApi: 2`)
 - Repo: [crunchip77/ioBroker.autodoc](https://github.com/crunchip77/ioBroker.autodoc)
 
 ---
@@ -76,7 +76,7 @@ Produkt-Roadmap lebt in **TODO/PLAN**, nicht als GitHub-Issue-Kopie.
 | Context-Pack (`autodoc-context.json`) | ✅ Datei pro Lauf |
 | `sendTo` Lesen (`getContextPack` / Meta / Raum) | ✅ |
 | `sendTo` `generateNow` Absender | ✅ User nur wenn Controller ihn setzt (`object.write`) |
-| React-Instanz (Cutover) | ⬜ jsonConfig bleibt die Hülle; alle Instanz-Tabs sind React-Custom (API-Key weiter jsonConfig-password) |
+| React-Instanz (Cutover) | 🟡 eine React-Tab-Leiste (`InstanceConfig`); jsonConfig nur Hülle/`aiApiKey`; `adminUI.config` weiter json |
 | `system.ai` | ✅ Credential `system` \| `manual`; Keys weiter jsonConfig-password im Manual-Modus |
 | Device Manager / type-detector | ✅ Best Effort: Kanal-`role` + `@iobroker/type-detector`; `common.custom.autodoc` extra |
 | `common.custom.autodoc` | ✅ Objekt-Reiter jsonCustom; native-Notizen Fallback |
@@ -107,20 +107,18 @@ Checkboxen: [TODO § 3.2](TODO.md#admin-react).
 | **KI-Provider** | Ziel **`system.ai`** + optional manuelle Keys über **`@iobroker/ai-core`**. Opt-in, Secret-Heuristik, kein KI-Flut im Admin-Profil. |
 | **Skript-KI** | Kommentar/`common.desc` zuerst; `common.source` nur Lücken. Blockly/Rules nur Name. Variante B = Backup. |
 | **Geräte / Absicht** | DM-Kanal-`role` + `@iobroker/type-detector` Best Effort; optionale Objekt-Notiz über den AutoDoc-Reiter. |
-| **Nicht** | Eigener MCP-Server; Cursor-Abo als `aiApiKey`; Controller-Minimum nur für User-Feld. |
+| **Nicht** | Eigener MCP-Server; Cursor-Abo als `aiApiKey`. Controller-Minimum nicht nur für das `sendTo`-User-Feld. |
 
 Reihenfolge: [TODO § 3.1](TODO.md#plattform-2026-11).
 
-### Reconnaissance (Live, 2026-11-28)
-
-Ältere Notizen (js-controller 7.2.2 / „latest fehlt“) sind **überholt**.
+### Reconnaissance (Live, 2026-11-29)
 
 | Komponente | Stand | Für AutoDoc |
 | ---------- | ----- | ----------- |
-| **js-controller** | **7.2.5**; Minimum Adapter **≥ 6.0.11** | User auf `sendTo` **optional**. Discovery über Objekte/Views. |
-| **Admin** | 8.x, KI-Assistent, MCP, **`system.ai`** | Assistent = Bedienung. AutoDoc liefert Context-Pack + `sendTo`. |
-| **`@iobroker/ai-core` / `ai-gui`** | geteilt Admin / javascript 10.4+ | Eigene `aiApiKey`-Felder angleichen, nicht dauerhaft parallel. |
-| **javascript** | 10.4+: Editor-KI, `execute` mit User | AutoDoc erklärt nicht denselben Quelltext nochmal an einen zweiten Key. |
+| **js-controller** | Live oft **7.2.5**; **8.0.0-beta.0** im Changelog. Adapter-Minimum **≥ 6.0.11** | `sendTo`-User optional. 8.x: `supportedMessages.help`, Datei-ACL, `diskSelector` — [TODO § 3.3](TODO.md#js-controller-8). |
+| **Admin** | 8.x, KI-Assistent, MCP, **`system.ai`** | Assistent = Bedienung. AutoDoc: Context-Pack + `sendTo`. |
+| **`@iobroker/ai-core` / `ai-gui`** | geteilt Admin / javascript 10.4+ | `ai-gui` noch nicht in der Instanz-UI. |
+| **javascript** | 10.4+: Editor-KI, `execute` mit User | AutoDoc erklärt denselben Quelltext nicht an einen zweiten Key. |
 | **iobroker.mcp** / Admin-`/mcp` | Streamable HTTP, ACL | Clients lesen `/files/` und `sendTo`. |
 | **ioBroker.repositories** | **`autodoc` in latest** | **stable** weiter [#74](https://github.com/crunchip77/ioBroker.autodoc/issues/74). |
 
@@ -164,7 +162,7 @@ Sinnvoll: Kapitel ein/aus + Reihenfolge, Theme/Presets, freie Markdown-Sektionen
 
 **Da:** Hide-JSON (Admin/User/Onboarding), Order-JSON, `htmlThemePreset` + Theme-Felder, `customDocSectionsJson`, PDF.
 
-**Offen:** Drag-and-Drop **mit React**.
+**Da:** Kapitel-Liste mit Ziehen/Pfeilen in React (`ChapterLayout`). jsonConfig-Hülle.
 
 ---
 
