@@ -41,6 +41,7 @@ Stand **2026-11-28**, Version **`0.9.48`**. Alltag **`dev`** → nach geprüftem
 | **Plattform** (Context-Pack → `sendTo` → React → `system.ai` → …) | ⬜ nacheinander | [§ 3](#naechste-features), [PLAN](PLAN.md#plattform-ki-mcp-2026-11) |
 | **React-Instanz** | 🟡 `InstanceConfig`-Tabs; Rest Cutover/`ai-gui` | [§ 3.2](#admin-react) |
 | **js-controller 8 / Min. 7.x** | ⬜ merken, Minimum noch **≥ 6.0.11** | [§ 3.3](#js-controller-8) |
+| **CI `@iobroker/testing`** | ⬜ beim nächsten npm-Release prüfen | [§ 3.4](#iobroker-testing-ci) |
 | **Backup / KI-Skript B** | ⬜ bewusst später | [§ 4](#zurueckgestellt) |
 | **Kapitel-DnD** | ✅ in `ChapterLayout` | [PLAN Custom Templates](PLAN.md#custom-templates-detail) |
 
@@ -105,7 +106,7 @@ Ein Paket nach dem anderen. Begründung: [PLAN — Plattform](PLAN.md#plattform-
 - [x] **5 — KI über `system.ai` / `@iobroker/ai-core`** — Credential `system` \| `manual`; bestehende Provider bleiben. AutoDoc bleibt Batch-Doku. (`@iobroker/ai-gui` / Cutover extra)
 - [x] **6 — Skript-KI** — Kommentar/`common.desc` zuerst; `common.source` nur Lücken. Blockly/Rules nur Name. Variante B weiter an Backup.
 - [x] **7 — Geräte** — Device Manager (`common.role` am Kanal) / `@iobroker/type-detector` **Best Effort**; Enums bleiben die Mitgliedschaft.
-- [x] **8 — `common.custom.autodoc`** — Admin-Objekt-Reiter (jsonCustom `autodoc.N`); `roomNotes`/`adapterNotes` bleiben Fallback. Notfall-Kurzzeilen als Liste mit **+**.
+- [x] **8 — `common.custom.autodoc`** — Admin-Objekt-Reiter (jsonCustom `autodoc.N`); `roomNotes`/`adapterNotes` bleiben Fallback. Notfall-Kurzzeilen als Liste mit **+**. Userdata/Aliase: Notiz in der Beschreibungsspalte.
 
 <a id="admin-react"></a>
 
@@ -118,6 +119,7 @@ jsonConfig bleibt bis Cutover die laufende UI. [PLAN](PLAN.md#admin-ui-react-zie
 - [x] Custom-Markdown-Abschnitte als Formular (gleiche `native`-JSON-String)
 - [ ] Cutover: `adminUI.config` bleibt `json` (Admin kennt kein `react`); natives weiter dieselben Keys, Kapitel weiter JSON-Strings
 - [ ] Nutzen: `@iobroker/ai-gui` (Credential-UI); `system.ai` im Adapter ist schon da
+- [ ] **Später (nach Rest):** Instanz-Anbieter-Block weg (`ai_cred_manual` / Ollama-Mistral-Groq-Claude in autodoc.0). Übrig: **Aus** | **System-KI**, optional Modell/Timeout. Nicht still `system.ai` erben.
 - [x] Generate-Status in jsonConfig (`type: custom`) — Instanz per `sendTo`, nicht fest `autodoc.0`
 - [x] Adapter-/Raum-Notizen und Ausblend-Listen in jsonConfig (`type: custom`) — gleiche native-Arrays
 - [x] HTML-Schrift/CSS als React-Widget (Vorschau + Presets; `htmlFontStack` / `htmlExtraCss`)
@@ -140,6 +142,14 @@ Quelle: [CHANGELOG master](https://github.com/ioBroker/ioBroker.js-controller/bl
 - [ ] **`exportPath`:** jsonConfig `diskSelector`, wenn Admin 8 + Controller 8 das Feld anbieten.
 - [ ] Host-Fixes ohne Adapter-Code: `writeFile`/`readDir`-Meta, Datei-ACL für Nicht-Admins (`/files/`).
 - [ ] Backup-Verschlüsselung merken, wenn KI-B/Backitup kommt.
+
+<a id="iobroker-testing-ci"></a>
+
+### 3.4 CI: `@iobroker/testing` (merken)
+
+Telegram-Hinweis 2026-11-29 (Community): bei **neuen Releases** CI bricht, wenn die Testhilfen zu alt sind. Klarstellung: Ziel ist **`@iobroker/testing@6.3.4`** und (wo genutzt) **`@iobroker/legacy-testing@4.0.7`** — nicht auf 6.3.3 „stehen bleiben“. Ältere Adapter-Linien (5.x) sollen mitziehen, nicht auf 5.x-testing bleiben.
+
+AutoDoc heute: **`@iobroker/testing": "^6.3.2"`**, kein `legacy-testing`. Beim **nächsten npm-Release** Version prüfen und ggf. anheben — nicht extra jetzt.
 
 ---
 
