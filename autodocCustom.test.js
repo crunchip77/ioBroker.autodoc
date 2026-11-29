@@ -1,7 +1,7 @@
 'use strict';
 
 const { expect } = require('chai');
-const { parseAutodocCustom, firstNote, MAX_AUTODOC_NOTE_CHARS } = require('./lib/autodocCustom');
+const { parseAutodocCustom, firstNote, combineDescAndOwnerNote, MAX_AUTODOC_NOTE_CHARS } = require('./lib/autodocCustom');
 
 describe('autodocCustom', () => {
 	it('liest String und note/text am Objekt', () => {
@@ -25,5 +25,12 @@ describe('autodocCustom', () => {
 		expect(parseAutodocCustom({ autodoc: long })).to.have.length(MAX_AUTODOC_NOTE_CHARS);
 		expect(firstNote('am Objekt', 'aus Tabelle')).to.equal('am Objekt');
 		expect(firstNote('', 'aus Tabelle')).to.equal('aus Tabelle');
+	});
+
+	it('combineDescAndOwnerNote: Notiz wenn desc leer, sonst beide', () => {
+		expect(combineDescAndOwnerNote('', 'mein neues Handy')).to.equal('mein neues Handy');
+		expect(combineDescAndOwnerNote('Licht', 'nur manuell')).to.equal('Licht — nur manuell');
+		expect(combineDescAndOwnerNote('gleich', 'gleich')).to.equal('gleich');
+		expect(combineDescAndOwnerNote('', '')).to.equal('');
 	});
 });
