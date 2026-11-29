@@ -195,6 +195,7 @@
   "Optional timer: regenerate every X hours, independent of start and adapter-change options above. 0 = no scheduled runs (events and start still work). Example: 24 = about once per day.": "Optional: zusätzlich alle X Stunden neu erzeugen — unabhängig von Start und „bei Adapteränderungen“ oben. 0 = kein Stunden-Zeitplan (Start und Ereignisse funktionieren trotzdem). Beispiel: 24 ≈ einmal pro Tag.",
   "Pdf export after generation help": "Optional: Nach jedem erfolgreichen Lauf autodoc-admin.pdf, autodoc-user.pdf, autodoc-onboarding.pdf per Headless-Chromium (`puppeteer` im Adapterverzeichnis). Dieselben Sandbox-Flags wie Mermaid-CLI. Eingebettetes SVG druckt offline; jsDelivr-Mermaid braucht beim PDF Netz. Große Dokumente: Minuten, RAM/CPU. Manuell: State action.exportPdf ohne volle Neu-Generierung.",
   "Pdf export after generation label": "Nach jedem Doku-Lauf PDF erzeugen",
+  "Emergency short lines": "Notfall-Kurzzeilen",
   "Documentation note": "Dokumentationsnotiz",
   "One short sentence in the generated HTML. AutoDoc does not invent this text.": "Ein kurzer Satz in der erzeugten HTML. AutoDoc erfindet diesen Text nicht.",
   "Per-adapter notes": "Adapter-Notizen",

@@ -2,7 +2,6 @@ import type React from 'react';
 import { FormControlLabel, Link, Stack, Switch, TextField, Typography } from '@mui/material';
 import { ConfigGeneric, type ConfigGenericProps, type ConfigGenericState } from '@iobroker/json-config';
 
-import NotesTable from './NotesTable';
 import { widgetPanelSx } from './widgetChrome';
 import { widgetT } from './widgetI18n';
 
@@ -175,21 +174,6 @@ export default class ManualDocs extends ConfigGeneric<ConfigGenericProps, Config
 								{this.t('man_mermaid_docs')}
 							</Link>
 						) : null}
-					</>,
-				)}
-				{this.card(
-					'man_section_quick',
-					<>
-						<Typography
-							variant="body2"
-							color="text.secondary"
-						>
-							{this.t('man_quick_help')}
-						</Typography>
-						<NotesTable
-							{...this.props}
-							attr="troubleshootLines"
-						/>
 					</>,
 				)}
 			</Stack>

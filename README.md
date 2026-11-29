@@ -52,7 +52,7 @@ No other adapters are required. Optional: a **web** adapter to open generated fi
 
 Configure the instance in **ioBroker Admin** (basics, manual notes, advanced, notifications, AI). Generation: manual, on startup, on a timer, or after adapter changes (debounced).
 
-Optional **why**-line on a room, device, or adapter instance: **Objects** → object → **AutoDoc** tab (enable the instance, then one short sentence). AutoDoc stores that as `common.custom.autodoc.0` and does not invent the text. Instance **roomNotes** / **adapterNotes** still apply if the object has no tab note.
+Optional **why**-line: **Objects** → a **state** (Datenpunkt, same place as history) → **Custom** → enable **autodoc.0** → one short sentence. Not a top-level Admin tab, and not on rooms/enums. Room/adapter notes stay in the instance under *My documentation*.
 
 ### Documentation instance overview
 

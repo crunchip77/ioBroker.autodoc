@@ -12,8 +12,8 @@ const config = {
 	plugins: [
 		federation({
 			manifest: true,
-			name: 'AutodocSet9',
-			filename: 'customComponents.9.js',
+			name: 'AutodocSet10',
+			filename: 'customComponents.10.js',
 			exposes: {
 				'./Components': './src/Components.tsx',
 			},

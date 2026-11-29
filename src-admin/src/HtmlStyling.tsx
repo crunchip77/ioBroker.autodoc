@@ -5,11 +5,18 @@ import { ConfigGeneric, type ConfigGenericProps, type ConfigGenericState } from 
 import { widgetPanelSx } from './widgetChrome';
 import { widgetT } from './widgetI18n';
 
-/** Voreinstellungen: leer = Theme-Schrift der HTML-Seite. */
+/** Voreinstellungen: nur Systemschriften, kein Webfont-Download. Leer = Theme. */
 const FONT_PRESETS: { key: string; stack: string }[] = [
 	{ key: 'style_font_preset_theme', stack: '' },
 	{ key: 'style_font_preset_system', stack: 'system-ui, sans-serif' },
+	{ key: 'style_font_preset_segoe', stack: '"Segoe UI", Tahoma, sans-serif' },
+	{ key: 'style_font_preset_arial', stack: 'Arial, Helvetica, sans-serif' },
+	{ key: 'style_font_preset_verdana', stack: 'Verdana, Geneva, sans-serif' },
+	{ key: 'style_font_preset_trebuchet', stack: '"Trebuchet MS", sans-serif' },
 	{ key: 'style_font_preset_georgia', stack: 'Georgia, serif' },
+	{ key: 'style_font_preset_palatino', stack: 'Palatino, "Palatino Linotype", "Book Antiqua", serif' },
+	{ key: 'style_font_preset_times', stack: '"Times New Roman", Times, serif' },
+	{ key: 'style_font_preset_mono', stack: 'ui-monospace, Consolas, monospace' },
 ];
 
 function asText(value: unknown): string {

@@ -102,6 +102,7 @@
 	"General notes": "General notes",
 	"General notes about this installation (e.g. special setups, known issues)": "General notes about this installation (e.g. special setups, known issues)",
 	"Anything that doesn't fit elsewhere: e.g. 'Backup runs every Sunday, server is in the basement' — same field for maintenance windows, NAS paths, or hardware quirks.": "Anything that doesn't fit elsewhere: e.g. 'Backup runs every Sunday, server is in the basement' — same field for maintenance windows, NAS paths, or hardware quirks.",
+	"Emergency short lines": "Emergency short lines",
 	"Documentation note": "Documentation note",
 	"One short sentence in the generated HTML. AutoDoc does not invent this text.": "One short sentence in the generated HTML. AutoDoc does not invent this text.",
 	"Per-adapter notes": "Per-adapter notes",
