@@ -255,6 +255,5 @@
 	"[ \"welcome\", \"quickstart\", \"rooms\" ]": "[ \"welcome\", \"quickstart\", \"rooms\" ]",
 	"[ \"atAGlance\", \"rooms\", \"manual\" ]": "[ \"atAGlance\", \"rooms\", \"manual\" ]",
 	"[ { \"title\": \"DEMO title\", \"body\": \"Markdown only — replace DEMO text.\", \"profiles\": [ \"onboarding\" ] } ]": "[ { \"title\": \"DEMO title\", \"body\": \"Markdown only — replace DEMO text.\", \"profiles\": [ \"onboarding\" ] } ]",
-	"flowchart LR\n    DEMOROOM --> DEMOGW": "flowchart LR\n    DEMOROOM --> DEMOGW",
-	"Your own Mermaid source (flowchart, sequence, …). HTML embeds SVG when @mermaid-js/mermaid-cli is installed; otherwise the browser may load Mermaid from jsDelivr. Markdown keeps a mermaid fence. Hide with chapter id mermaid. Tip: \flowchart LR uses page width.": "Your own Mermaid source (flowchart, sequence, …). HTML embeds SVG when @mermaid-js/mermaid-cli is installed; otherwise the browser may load Mermaid from jsDelivr. Markdown keeps a mermaid fence. Hide with chapter id mermaid. Tip: \flowchart LR uses page width."
+	"flowchart LR\n    DEMOROOM --> DEMOGW": "flowchart LR\n    DEMOROOM --> DEMOGW"
 }
