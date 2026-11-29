@@ -58,7 +58,7 @@ Produkt-Roadmap lebt in **TODO/PLAN**, nicht als GitHub-Issue-Kopie.
 ### Technische Eckdaten
 
 - JavaScript, `@iobroker/adapter-core`, Admin **jsonConfig**-Hülle + React-`InstanceConfig` (`adminUI.config: json`; Admin kennt kein `react`)
-- Node **≥ 22**, js-controller **≥ 6.0.11**. Anheben auf **7.x** ist eine eigene Release-Entscheidung (6.x-Nutzer), nicht „weil 8 Beta“ und nicht nur wegen `sendTo`-User — [TODO § 3.3](TODO.md#js-controller-8)
+- Node **≥ 22**, js-controller **≥ 7.2.5** (stable; `sendTo`-User und Credential-Store). Nicht wegen Controller-8-Beta.
 - Admin **≥ 8.0.0** (React-Custom `guiApi: 2`)
 - Repo: [crunchip77/ioBroker.autodoc](https://github.com/crunchip77/ioBroker.autodoc)
 
@@ -115,7 +115,7 @@ Reihenfolge: [TODO § 3.1](TODO.md#plattform-2026-11).
 
 | Komponente | Stand | Für AutoDoc |
 | ---------- | ----- | ----------- |
-| **js-controller** | Live oft **7.2.5**; **8.0.0-beta.0** im Changelog. Adapter-Minimum **≥ 6.0.11** | `sendTo`-User optional. 8.x: `supportedMessages.help`, Datei-ACL, `diskSelector` — [TODO § 3.3](TODO.md#js-controller-8). |
+| **js-controller** | Live **7.2.5** (Adapter-Minimum). **8.0.0-beta.0** extra | `sendTo`-User Pflicht. `supportedMessages.help` gesetzt; Assistenten nutzen es ab Controller 8. `diskSelector` weiter 8.x. |
 | **Admin** | 8.x, KI-Assistent, MCP, **`system.ai`** | Assistent = Bedienung. AutoDoc: Context-Pack + `sendTo`. |
 | **`@iobroker/ai-core` / `ai-gui`** | geteilt Admin / javascript 10.4+ | `ai-core` für Generate. **`ai-gui` = Chat** — nicht in AutoDoc (kein zweites Chat-UI). |
 | **javascript** | 10.4+: Editor-KI, `execute` mit User | AutoDoc erklärt denselben Quelltext nicht an einen zweiten Key. |

@@ -148,6 +148,10 @@
     "type": "general",
     "compact": true,
     "messagebox": true,
+    "supportedMessages": {
+      "custom": true,
+      "help": true
+    },
     "connectionType": "local",
     "dataSource": "push",
     "supportCustoms": true,
@@ -171,7 +175,7 @@
     },
     "dependencies": [
       {
-        "js-controller": ">=6.0.11"
+        "js-controller": ">=7.2.5"
       }
     ],
     "globalDependencies": [

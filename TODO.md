@@ -40,7 +40,7 @@ Stand **2026-11-28**, Version **`0.9.48`**. Alltag **`dev`** → nach geprüftem
 | **Dependabot** mermaid-cli 11.17.1 | ⬜ Review | [PR #83](https://github.com/crunchip77/ioBroker.autodoc/pull/83) |
 | **Plattform** (Context-Pack → `sendTo` → React → `system.ai` → …) | ⬜ nacheinander | [§ 3](#naechste-features), [PLAN](PLAN.md#plattform-ki-mcp-2026-11) |
 | **React-Instanz** | 🟡 Tabs live; Rest Cutover / i18n-Merge | [§ 3.2](#admin-react) |
-| **js-controller 8 / Min. 7.x** | ⬜ merken, Minimum noch **≥ 6.0.11** | [§ 3.3](#js-controller-8) |
+| **js-controller 8 / Min. 7.2.5** | 🟡 Min. gesetzt; `help` da; Rest 8.x | [§ 3.3](#js-controller-8) |
 | **CI `@iobroker/testing`** | ⬜ beim nächsten npm-Release prüfen | [§ 3.4](#iobroker-testing-ci) |
 | **Backup / KI-Skript B** | ⬜ bewusst später | [§ 4](#zurueckgestellt) |
 | **Kapitel-DnD** | ✅ in `ChapterLayout` | [PLAN Custom Templates](PLAN.md#custom-templates-detail) |
@@ -101,7 +101,7 @@ Ein Paket nach dem anderen. Begründung: [PLAN — Plattform](PLAN.md#plattform-
 
 - [x] **1 — Context-Pack** — `autodoc-context.json` unter `/files/` (Inventar-Kurz, Delta, Raum-/Gäste-Kurz, Forum-Karte, Lücken). `autodoc-latest.json` bleibt Vollmodell.
 - [x] **2 — `sendTo`-API** — `getContextPack`, `getExportMeta`, `getRoomBrief` (neben `generateNow` / `cancelScriptSourceAi` / `getStatus` / `getForumCard`).
-- [x] **3 — `sendTo`-Absender** — wo Controller **≥ 7.2.5** den User setzt: `generateNow` nur mit Gruppenrecht **object.write**; ohne `obj.user` unverändert. Minimum js-controller bleibt ≥ 6.0.11.
+- [x] **3 — `sendTo`-Absender** — `generateNow` nur mit Gruppenrecht **object.write** (`obj.user`). Minimum js-controller **≥ 7.2.5**.
 - [x] **4 — React-Instanz (erste Scheibe)** — `InstanceConfig`-Tabs; jsonConfig-Hülle. Rest [§ 3.2](#admin-react).
 - [x] **5 — KI über `system.ai` / `@iobroker/ai-core`** — Credential `system` \| `manual`; bestehende Provider bleiben. AutoDoc bleibt Batch-Doku. (`@iobroker/ai-gui` / Cutover extra)
 - [x] **6 — Skript-KI** — Kommentar/`common.desc` zuerst; `common.source` nur Lücken. Blockly/Rules nur Name. Variante B weiter an Backup.
@@ -135,10 +135,10 @@ Reihenfolge: **nach** Context-Pack/`sendTo`, **vor/mit** `system.ai`.
 
 ### 3.3 js-controller 8 und Minimum
 
-Quelle: [CHANGELOG master](https://github.com/ioBroker/ioBroker.js-controller/blob/master/CHANGELOG.md) (**8.0.0-beta.0**, 2026-11-28). Live oft **7.2.5**. Adapter-Minimum bleibt **`>= 6.0.11`**, bis ein Release bewusst 6.x streicht.
+Quelle: [CHANGELOG master](https://github.com/ioBroker/ioBroker.js-controller/blob/master/CHANGELOG.md). Adapter-Minimum **`>= 7.2.5`** (stable; 6.x raus). Controller **8** bleibt Beta.
 
-- [ ] **Minimum ≥ 7.x?** — 6.x fällt aus latest raus. **7.0.0** = Linie Lucy; **7.2.5** nur wenn `sendTo`-User Pflicht sein soll (heute optional). Nicht anheben „weil 8 Beta ist“.
-- [ ] **`common.supportedMessages.help`** — `sendTo`-Befehle für Assistenten (`getContextPack`, `getRoomBrief`, `generateNow`, …).
+- [x] **Minimum ≥ 7.2.5** — `sendTo`-User und system.ai-Credentials. Nicht wegen 8-Beta.
+- [x] **`common.supportedMessages.help`** — Flag + `sendTo help` (`lib/sendToHelp.js`). Assistenten lesen das ab **js-controller 8**; 7.2.5 ignoriert das Flag, der Befehl geht trotzdem.
 - [ ] **`exportPath`:** jsonConfig `diskSelector`, wenn Admin 8 + Controller 8 das Feld anbieten.
 - [ ] Host-Fixes ohne Adapter-Code: `writeFile`/`readDir`-Meta, Datei-ACL für Nicht-Admins (`/files/`).
 - [ ] Backup-Verschlüsselung merken, wenn KI-B/Backitup kommt.
@@ -180,7 +180,7 @@ Erledigt in `ChapterLayout` (ziehen/Pfeile). Kapitel ausblenden/Reihenfolge/Pres
 - Wiki `docs/user-guide/`: weitere Sprachen (EN/DE + Screenshots sind da).
 - Forum-Karte: optionales Template „nur System“-HTML — Button in der Instanz reicht.
 - Onboarding: ein Satz bei **großen** Inventar-Deltas (heute bewusst ohne).
-- js-controller 8: [§ 3.3](#js-controller-8) (`supportedMessages.help`, `diskSelector`, Min. 7.x).
+- js-controller 8: [§ 3.3](#js-controller-8) (`diskSelector`, Datei-ACL). Min. ist **7.2.5**.
 
 ---
 

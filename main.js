@@ -21,6 +21,7 @@ const AiEnhancer = require('./lib/aiEnhancer');
 const { buildForumCard } = require('./lib/forumCard');
 const { buildContextPack } = require('./lib/contextPack');
 const { parseContextPackJson, findRoomBrief, buildExportMeta } = require('./lib/sendToReadApi');
+const { buildSendToHelpReply } = require('./lib/sendToHelp');
 const { normalizeMessageUser, groupsAllowObjectWrite } = require('./lib/sendToSenderAcl');
 const { buildGenerationStatus } = require('./lib/generationStatus');
 const { localizeCompareSummary } = require('./lib/docChangeFormat');
@@ -1327,6 +1328,13 @@ class Autodoc extends utils.Adapter {
 	 */
 	async onMessage(obj) {
 		if (!obj || typeof obj !== 'object' || !obj.command) {
+			return;
+		}
+
+		if (obj.command === 'help') {
+			if (obj.callback) {
+				this.sendTo(obj.from, obj.command, buildSendToHelpReply(), obj.callback);
+			}
 			return;
 		}
 

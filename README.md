@@ -41,7 +41,7 @@ Files land under `/files/autodoc.<instance>/` (latest HTML plus rotated `.md` / 
 **Requirements**
 
 - **Node.js** ≥ 22 (`package.json` → `engines`)
-- **ioBroker.js-controller** ≥ 6.0.11 (`io-package.json` → `common.dependencies`)
+- **ioBroker.js-controller** ≥ 7.2.5 (`io-package.json` → `common.dependencies`)
 - **ioBroker Admin** ≥ 8.0.0 (`common.globalDependencies`) — jsonConfig plus React chapter layout (`guiApi` 2)
 
 No other adapters are required. Optional: a **web** adapter to open generated files outside the Admin file browser. **PDF** needs optional **`puppeteer`** in the adapter directory — see [Optional PDF export](#optional-pdf-export-puppeteer).
@@ -232,10 +232,10 @@ h2 { border-bottom-color: var(--link); }
 
 - **Mermaid:** removed auto host topology (`autoMermaidHostGraph`). Manual diagram is **opt-in** (`enableManualMermaid`); existing instances that already have diagram text keep it until they turn the option off. `io-package.json` no longer defaults the flag to `false` (that would wipe diagrams on Git/npm upgrade).
 - **Context-Pack:** each generate writes compact `autodoc-context.json` under `/files/` (inventory, delta, rooms, forum card, maintenance gaps). Full model stays `autodoc-latest.json`.
-- **`sendTo`:** `getContextPack`, `getExportMeta`, `getRoomBrief` (plus existing `generateNow` / `getStatus` / `getForumCard`). `generateNow` checks the sender when js-controller ≥ 7.2.5 sets `obj.user` (needs group object.write); older controllers / scripts unchanged. js-controller minimum stays ≥ 6.0.11.
+- **`sendTo`:** `help` (English command list for assistants), `getContextPack`, `getExportMeta`, `getRoomBrief`, `generateNow`, `getStatus`, `getForumCard`. `generateNow` needs group **object.write** when the controller sets `obj.user`. js-controller minimum **≥ 7.2.5**. `common.supportedMessages.help` is for js-controller 8 agents; 7.2.5 ignores the flag.
 - **Admin React (first slice):** HTML tab chapter order/visibility is a list (drag or arrows), still stored as the same JSON strings. Needs **Admin 8**. jsonConfig remains the instance UI.
 - **Admin React:** one instance page (`InstanceConfig` tabs) behind jsonConfig. Same `native` fields. Cloud **API keys** stay `encryptedNative` (password field in the KI tab). `generateNow` / forum card / script-KI cancel use `sendTo` on this instance.
-- **system.ai:** instance AI can use Admin **System → AI** (`aiCredentialType: system`) via `@iobroker/ai-core`. **KI off** still skips models (no silent inherit). Manual Ollama/Groq/Mistral/Anthropic unchanged. js-controller minimum stays ≥ 6.0.11 (credential store needs 7.2+).
+- **system.ai:** instance AI can use Admin **System → AI** (`aiCredentialType: system`) via `@iobroker/ai-core`. **KI off** still skips models (no silent inherit). Manual Ollama/Groq/Mistral/Anthropic unchanged.
 - **Script KI:** opt-in summaries prefer **comments / `common.desc`**; full `common.source` only when that intent is thin. Blockly/Rules: name only.
 - **Devices:** room cards use Device Manager / type-detector kinds (`rgb`, `blind`, …) when present; otherwise ChannelDetector on the channel. Enum membership is unchanged.
 - **Object AutoDoc tab:** optional one-line owner note on a room, device, or adapter instance (Objects → AutoDoc). Instance **roomNotes** / **adapterNotes** stay as fallback when the object has no tab note. **Emergency short lines** in *My documentation* are a list (add rows), not four fixed fields.
