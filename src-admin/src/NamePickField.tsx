@@ -44,6 +44,7 @@ export default function NamePickField(props: Props): React.JSX.Element {
 		<Autocomplete
 			freeSolo
 			autoHighlight
+			openOnFocus
 			disabled={disabled}
 			options={options}
 			filterOptions={startFilter}
@@ -60,6 +61,18 @@ export default function NamePickField(props: Props): React.JSX.Element {
 				if (name && onPick) {
 					onPick(name);
 				}
+			}}
+			slotProps={{
+				popper: {
+					sx: { zIndex: 20000 },
+				},
+				paper: {
+					sx: {
+						bgcolor: 'background.paper',
+						backgroundImage: 'none',
+						color: 'text.primary',
+					},
+				},
 			}}
 			renderInput={params => (
 				<TextField

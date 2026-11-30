@@ -18,9 +18,9 @@ const { namesFromEnumRows, adapterNamesFromInstanceRows, viewToRows } = pickName
 type NotesState = ConfigGenericState & { draft: string; picks: string[] };
 
 type ViewSocket = {
-	/** Admin: (type, start, end) → Map id→Objekt, nicht Couch-rows. */
+	getEnums?: (name?: string) => Promise<unknown>;
+	getAdapterInstances?: (adapter?: string) => Promise<unknown>;
 	getObjectViewSystem?: (type: string, start: string, end: string) => Promise<unknown>;
-	/** Veraltet: (start, end, type). */
 	getObjectView?: (start: string, end: string, type: string) => Promise<unknown>;
 };
 
@@ -67,22 +67,35 @@ export default class NotesTable extends ConfigGeneric<ConfigGenericProps, NotesS
 		return sock;
 	}
 
+	async tryCall(run: () => Promise<unknown>): Promise<unknown> {
+		try {
+			return await run();
+		} catch {
+			return null;
+		}
+	}
+
 	async fetchView(type: string, start: string, end: string): Promise<unknown[]> {
 		const sock = this.socket();
 		if (!sock) {
 			return [];
 		}
-		try {
-			if (typeof sock.getObjectViewSystem === 'function') {
-				return viewToRows(await sock.getObjectViewSystem(type, start, end));
+		const system = await this.tryCall(async () => {
+			if (typeof sock.getObjectViewSystem !== 'function') {
+				return null;
 			}
-			if (typeof sock.getObjectView === 'function') {
-				return viewToRows(await sock.getObjectView(start, end, type));
-			}
-		} catch {
-			return [];
+			return sock.getObjectViewSystem(type, start, end);
+		});
+		if (system) {
+			return viewToRows(system);
 		}
-		return [];
+		const legacy = await this.tryCall(async () => {
+			if (typeof sock.getObjectView !== 'function') {
+				return null;
+			}
+			return sock.getObjectView(start, end, type);
+		});
+		return viewToRows(legacy);
 	}
 
 	async loadPicks(): Promise<void> {
@@ -91,16 +104,41 @@ export default class NotesTable extends ConfigGeneric<ConfigGenericProps, NotesS
 			return;
 		}
 		const lang = this.docLang();
+		const sock = this.socket();
 		let list: string[] = [];
 		if (field === 'adapter') {
-			const rows = await this.fetchView('instance', 'system.adapter.', 'system.adapter.\u9999');
-			list = adapterNamesFromInstanceRows(rows);
-		} else if (field === 'function') {
-			const rows = await this.fetchView('enum', 'enum.functions.', 'enum.functions.\u9999');
-			list = namesFromEnumRows(rows, lang, 'enum.functions');
+			const instances = await this.tryCall(async () => {
+				if (!sock || typeof sock.getAdapterInstances !== 'function') {
+					return null;
+				}
+				return sock.getAdapterInstances();
+			});
+			if (instances) {
+				list = adapterNamesFromInstanceRows(instances);
+			}
+			if (list.length === 0) {
+				list = adapterNamesFromInstanceRows(
+					await this.fetchView('instance', 'system.adapter.', 'system.adapter.\u9999'),
+				);
+			}
 		} else {
-			const rows = await this.fetchView('enum', 'enum.rooms.', 'enum.rooms.\u9999');
-			list = namesFromEnumRows(rows, lang, 'enum.rooms');
+			const folder = field === 'function' ? 'functions' : 'rooms';
+			const enums = await this.tryCall(async () => {
+				if (!sock || typeof sock.getEnums !== 'function') {
+					return null;
+				}
+				return sock.getEnums(folder);
+			});
+			if (enums) {
+				list = namesFromEnumRows(enums, lang, `enum.${folder}`);
+			}
+			if (list.length === 0) {
+				list = namesFromEnumRows(
+					await this.fetchView('enum', `enum.${folder}.`, `enum.${folder}.\u9999`),
+					lang,
+					`enum.${folder}`,
+				);
+			}
 		}
 		this.setState({ picks: list });
 	}

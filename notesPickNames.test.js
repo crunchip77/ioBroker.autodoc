@@ -36,4 +36,12 @@ describe('notesPickNames', () => {
 		};
 		expect(adapterNamesFromInstanceRows(map)).to.deep.equal(['javascript', 'shelly']);
 	});
+
+	it('liest getAdapterInstances-Array (Objekt selbst, ohne value-Hülle)', () => {
+		expect(
+			adapterNamesFromInstanceRows([
+				{ _id: 'system.adapter.shelly.0', common: { name: 'shelly' } },
+			]),
+		).to.deep.equal(['shelly']);
+	});
 });
