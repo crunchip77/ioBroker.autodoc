@@ -143,6 +143,7 @@ jsonConfig bleibt bis Cutover die laufende UI. [PLAN](PLAN.md#admin-ui-react-zie
 - [x] **6 — Type-ahead:** Raum/Funktion/Adapter-Namen über `sendTo getPickNames` (Chips unter dem Feld); Gäste-Hide-Chips gleich. Kein Funktions-Hide.
 - [x] **7 — Ehrliche Lücken:** leere Räume/Notizen ohne Treffer; `alive`/`connected`; Familie nennt Regel-Engines; Gäste-Satz ab 5 Inventar-Deltas.
 - [x] **8 — Setup-Punktzahl:** nur manuelle Setup-Checks; Scan ohne Prozent; Tiefe Hinweis ohne KI.
+- [x] **9 — Leichter Erstlauf:** Erzeugen-Tab mit Links; Forum/Filter eingeklappt; Familie-Sätze aus Scan; `sendTo suggestHouseNotes` (System-KI, Übernehmen).
 
 <a id="js-controller-8"></a>
 

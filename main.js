@@ -27,6 +27,15 @@ const { buildGenerationStatus } = require('./lib/generationStatus');
 const { localizeCompareSummary } = require('./lib/docChangeFormat');
 const { htmlProfileIds, isOnboardingHtmlEnabled } = require('./lib/htmlProfiles');
 const { pickNamesFromViews } = require('./lib/notesPickNames');
+const { resolveAiRuntime } = require('./lib/aiRuntimeSettings');
+const {
+	buildSuggestPrompt,
+	extractJsonObject,
+	filterSuggestions,
+	hasAnySuggestion,
+	SUGGEST_SYSTEM,
+} = require('./lib/houseNoteSuggestions');
+const { chatCompletion } = require('@iobroker/ai-core');
 
 /** Large exports live under adapter /files only; `documentation.*` body states use placeholders (see below). */
 const DOCS_STATE_METADATA_PLACEHOLDER =
@@ -1387,12 +1396,21 @@ class Autodoc extends utils.Adapter {
 				const lastGen = await this.getStateAsync('info.lastGeneration');
 				const nextGen = await this.getStateAsync('info.nextGeneration');
 				const lastTrigger = await this.getStateAsync('info.lastTrigger');
-				const payload = buildGenerationStatus({
-					lastGeneration: lastGen && lastGen.val,
-					nextGeneration: nextGen && nextGen.val,
-					lastTrigger: lastTrigger && lastTrigger.val,
-					running: this._documentationGenerationInProgress,
-				});
+				const readUrl = async id => {
+					const st = await this.getStateAsync(id);
+					return st && st.val != null ? String(st.val) : '';
+				};
+				const payload = {
+					...buildGenerationStatus({
+						lastGeneration: lastGen && lastGen.val,
+						nextGeneration: nextGen && nextGen.val,
+						lastTrigger: lastTrigger && lastTrigger.val,
+						running: this._documentationGenerationInProgress,
+					}),
+					htmlUrlAdmin: await readUrl('info.htmlUrlAdmin'),
+					htmlUrlUser: await readUrl('info.htmlUrlUser'),
+					htmlUrlOnboarding: await readUrl('info.htmlUrlOnboarding'),
+				};
 				if (obj.callback) {
 					this.sendTo(obj.from, obj.command, payload, obj.callback);
 				}
@@ -1429,6 +1447,75 @@ class Autodoc extends utils.Adapter {
 						{ result: 'error', rooms: [], functions: [], adapters: [] },
 						obj.callback,
 					);
+				}
+			}
+			return;
+		}
+
+		if (obj.command === 'suggestHouseNotes') {
+			try {
+				const runtime = await resolveAiRuntime(this, this.config);
+				if (!runtime) {
+					if (obj.callback) {
+						this.sendTo(obj.from, obj.command, { result: 'error', error: 'ai_off' }, obj.callback);
+					}
+					return;
+				}
+				let raw = '';
+				try {
+					raw = await this.readAdapterFileUtf8(`${this.namespace}.files`, 'autodoc-context.json');
+				} catch (e) {
+					this.log.debug(`suggestHouseNotes pack: ${e.message}`);
+				}
+				const parsedPack = parseContextPackJson(raw);
+				if (!parsedPack.ok) {
+					if (obj.callback) {
+						this.sendTo(obj.from, obj.command, { result: 'error', error: 'no_pack' }, obj.callback);
+					}
+					return;
+				}
+				const lang = (this.config && this.config.language) || 'en';
+				const rooms = await this.getObjectViewAsync('system', 'enum', {
+					startkey: 'enum.rooms.',
+					endkey: 'enum.rooms.\u9999',
+				});
+				const functions = await this.getObjectViewAsync('system', 'enum', {
+					startkey: 'enum.functions.',
+					endkey: 'enum.functions.\u9999',
+				});
+				const instances = await this.getObjectViewAsync('system', 'instance', {});
+				const names = pickNamesFromViews({ rooms, functions, instances }, lang);
+				const prompt = buildSuggestPrompt(parsedPack.pack, names, lang);
+				const answer = await chatCompletion({
+					provider: runtime.stackProvider,
+					apiKey: runtime.apiKey || '',
+					baseUrl: runtime.baseUrl || undefined,
+					allowSelfSignedCerts: runtime.allowSelfSignedCerts,
+					model: runtime.model,
+					messages: [
+						{ role: 'system', content: SUGGEST_SYSTEM },
+						{ role: 'user', content: prompt },
+					],
+					timeoutMs: 45000,
+					maxTokens: 900,
+					reasoningEffort: runtime.reasoningEffort,
+				});
+				const text = (answer && answer.content) || '';
+				const json = extractJsonObject(text);
+				const suggestions = filterSuggestions(json, this.config);
+				if (!hasAnySuggestion(suggestions)) {
+					if (obj.callback) {
+						this.sendTo(obj.from, obj.command, { result: 'error', error: 'empty' }, obj.callback);
+					}
+					return;
+				}
+				if (obj.callback) {
+					this.sendTo(obj.from, obj.command, { result: 'ok', suggestions }, obj.callback);
+				}
+			} catch (err) {
+				this.log.error(`suggestHouseNotes: ${err.message}`);
+				if (obj.callback) {
+					this.sendTo(obj.from, obj.command, { result: 'error', error: 'failed' }, obj.callback);
 				}
 			}
 			return;

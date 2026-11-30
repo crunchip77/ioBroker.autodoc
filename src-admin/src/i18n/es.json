@@ -276,5 +276,20 @@
 	"notes_key_function": "Function",
 	"notes_typeahead": "Type the first letters — matching names appear. You can still enter a name by hand.",
 	"notes_pick_ready": "Name list loaded.",
-	"notes_pick_empty": "No names yet — the instance must be running. You can still type by hand."
+	"notes_pick_empty": "No names yet — the instance must be running. You can still type by hand.",
+	"gen_open_admin": "Open Admin HTML",
+	"gen_open_user": "Open family HTML",
+	"gen_open_guest": "Open guest HTML",
+	"inst_run_intro": "Generate first. Language and guest HTML are enough to start. Forum card, PDF and filters are under More settings.",
+	"inst_run_more": "More settings (forum card, filters, PDF)",
+	"inst_house_intro": "Optional. Family HTML already describes rooms from the scan. Use this tab only for your own words, or let System-KI draft short lines you can accept.",
+	"sug_intro": "System-KI can draft short room, adapter, function and emergency lines from the last generate. Nothing is saved until you click Apply, then Save the instance.",
+	"sug_need_ai": "Turn on System-KI under Extra first. Without it the scan still documents the house.",
+	"sug_btn": "Suggest notes from last generate",
+	"sug_loading": "Asking the model …",
+	"sug_apply": "Apply",
+	"sug_err_ai": "System-KI is off or not configured (Admin → System → AI).",
+	"sug_err_pack": "Generate once first — suggestions need the context pack.",
+	"sug_err_empty": "The model returned nothing usable. Try again after a generate.",
+	"sug_err_fail": "Could not fetch suggestions."
 }

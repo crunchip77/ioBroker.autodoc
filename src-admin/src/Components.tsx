@@ -5,6 +5,7 @@ import ChapterLayout from './ChapterLayout';
 import CustomDocSections from './CustomDocSections';
 import ForumCard from './ForumCard';
 import GenerateStatus from './GenerateStatus';
+import HouseNotesSuggest from './HouseNotesSuggest';
 import HtmlAppearance from './HtmlAppearance';
 import HtmlStyling from './HtmlStyling';
 import InstanceConfig from './InstanceConfig';
@@ -21,6 +22,7 @@ export {
 	CustomDocSections,
 	ForumCard,
 	GenerateStatus,
+	HouseNotesSuggest,
 	HtmlAppearance,
 	HtmlStyling,
 	InstanceConfig,
@@ -36,6 +38,7 @@ export default {
 	CustomDocSections,
 	ForumCard,
 	GenerateStatus,
+	HouseNotesSuggest,
 	HtmlAppearance,
 	HtmlStyling,
 	InstanceConfig,

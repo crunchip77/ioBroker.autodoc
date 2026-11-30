@@ -1,9 +1,21 @@
 import type React from 'react';
-import { Button, Chip, Dialog, DialogActions, DialogContent, DialogTitle, Stack, Typography } from '@mui/material';
+import {
+	Box,
+	Button,
+	Chip,
+	Dialog,
+	DialogActions,
+	DialogContent,
+	DialogTitle,
+	Link,
+	Stack,
+	Typography,
+} from '@mui/material';
 import { ConfigGeneric, type ConfigGenericProps, type ConfigGenericState } from '@iobroker/json-config';
 
 import { widgetPanelSx } from './widgetChrome';
 import { widgetT } from './widgetI18n';
+import { asFlag } from './widgetForm';
 
 type GenState = ConfigGenericState & {
 	lastGeneration: string;
@@ -13,6 +25,9 @@ type GenState = ConfigGenericState & {
 	confirmOpen: boolean;
 	sending: boolean;
 	error: string;
+	htmlUrlAdmin: string;
+	htmlUrlUser: string;
+	htmlUrlOnboarding: string;
 };
 
 type SocketSend = {
@@ -37,6 +52,9 @@ export default class GenerateStatus extends ConfigGeneric<ConfigGenericProps, Ge
 			confirmOpen: false,
 			sending: false,
 			error: '',
+			htmlUrlAdmin: '',
+			htmlUrlUser: '',
+			htmlUrlOnboarding: '',
 		};
 	}
 
@@ -84,6 +102,9 @@ export default class GenerateStatus extends ConfigGeneric<ConfigGenericProps, Ge
 			running?: unknown;
 			text?: unknown;
 			error?: unknown;
+			htmlUrlAdmin?: unknown;
+			htmlUrlUser?: unknown;
+			htmlUrlOnboarding?: unknown;
 		};
 		if (rec.error === 'forbidden') {
 			this.setState({ error: this.t('gen_forbidden'), sending: false });
@@ -95,6 +116,9 @@ export default class GenerateStatus extends ConfigGeneric<ConfigGenericProps, Ge
 			nextGeneration: this.asText(rec.nextGeneration),
 			running: !!rec.running,
 			error: '',
+			htmlUrlAdmin: this.asText(rec.htmlUrlAdmin),
+			htmlUrlUser: this.asText(rec.htmlUrlUser),
+			htmlUrlOnboarding: this.asText(rec.htmlUrlOnboarding),
 		});
 	}
 
@@ -178,6 +202,38 @@ export default class GenerateStatus extends ConfigGeneric<ConfigGenericProps, Ge
 						{this.t('gen_status_last')}: {this.state.lastGeneration}
 						{this.state.lastTrigger ? ` (${this.state.lastTrigger})` : ''}
 					</Typography>
+				) : null}
+				{this.state.lastGeneration ? (
+					<Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2 }}>
+						{this.state.htmlUrlAdmin ? (
+							<Link
+								href={this.state.htmlUrlAdmin}
+								target="_blank"
+								rel="noreferrer"
+							>
+								{this.t('gen_open_admin')}
+							</Link>
+						) : null}
+						{this.state.htmlUrlUser ? (
+							<Link
+								href={this.state.htmlUrlUser}
+								target="_blank"
+								rel="noreferrer"
+							>
+								{this.t('gen_open_user')}
+							</Link>
+						) : null}
+						{asFlag(ConfigGeneric.getValue(this.props.data, 'onboardingHtmlEnabled'), true) &&
+						this.state.htmlUrlOnboarding ? (
+							<Link
+								href={this.state.htmlUrlOnboarding}
+								target="_blank"
+								rel="noreferrer"
+							>
+								{this.t('gen_open_guest')}
+							</Link>
+						) : null}
+					</Box>
 				) : null}
 				{this.state.nextGeneration ? (
 					<Typography variant="body2">

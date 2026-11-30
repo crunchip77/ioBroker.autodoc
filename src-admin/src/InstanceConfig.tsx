@@ -1,5 +1,18 @@
 import type React from 'react';
-import { Box, FormControlLabel, Link, Stack, Switch, Tab, Tabs, Typography } from '@mui/material';
+import {
+	Accordion,
+	AccordionDetails,
+	AccordionSummary,
+	Box,
+	FormControlLabel,
+	Link,
+	Stack,
+	Switch,
+	Tab,
+	Tabs,
+	Typography,
+} from '@mui/material';
+import ExpandMore from '@mui/icons-material/ExpandMore';
 import { ConfigGeneric, type ConfigGenericProps, type ConfigGenericState } from '@iobroker/json-config';
 
 import AdvancedSettings from './AdvancedSettings';
@@ -9,6 +22,7 @@ import ChapterLayout from './ChapterLayout';
 import CustomDocSections from './CustomDocSections';
 import ForumCard from './ForumCard';
 import GenerateStatus from './GenerateStatus';
+import HouseNotesSuggest from './HouseNotesSuggest';
 import HtmlAppearance from './HtmlAppearance';
 import HtmlStyling from './HtmlStyling';
 import ManualDocs from './ManualDocs';
@@ -109,10 +123,20 @@ export default class InstanceConfig extends ConfigGeneric<ConfigGenericProps, Sh
 		void disabled;
 		return (
 			<Stack spacing={2}>
+				<Typography variant="body2">{this.t('inst_run_intro')}</Typography>
 				{this.wrap('_basicSettings', BasicSettings)}
 				{this.wrap('_generateStatus', GenerateStatus)}
-				{this.wrap('_forumCard', ForumCard)}
-				{this.wrap('_advancedSettings', AdvancedSettings)}
+				<Accordion disableGutters>
+					<AccordionSummary expandIcon={<ExpandMore />}>
+						<Typography variant="subtitle2">{this.t('inst_run_more')}</Typography>
+					</AccordionSummary>
+					<AccordionDetails>
+						<Stack spacing={2}>
+							{this.wrap('_forumCard', ForumCard)}
+							{this.wrap('_advancedSettings', AdvancedSettings)}
+						</Stack>
+					</AccordionDetails>
+				</Accordion>
 			</Stack>
 		);
 	}
@@ -120,6 +144,8 @@ export default class InstanceConfig extends ConfigGeneric<ConfigGenericProps, Sh
 	panelHouse(): React.JSX.Element {
 		return (
 			<Stack spacing={2}>
+				<Typography variant="body2">{this.t('inst_house_intro')}</Typography>
+				{this.wrap('_houseNotesSuggest', HouseNotesSuggest)}
 				{this.wrap('_manualDocs', ManualDocs)}
 				{this.header('man_section_quick')}
 				{this.wrap('troubleshootLines', NotesTable)}
@@ -134,10 +160,7 @@ export default class InstanceConfig extends ConfigGeneric<ConfigGenericProps, Sh
 	}
 
 	panelGuest(disabled: boolean): React.JSX.Element {
-		const showScripts = asFlag(
-			ConfigGeneric.getValue(this.props.data, 'onboardingGuestShowScriptNames'),
-			false,
-		);
+		const showScripts = asFlag(ConfigGeneric.getValue(this.props.data, 'onboardingGuestShowScriptNames'), false);
 		return (
 			<Stack spacing={2}>
 				<Typography variant="body2">{this.t('inst_guest_intro')}</Typography>

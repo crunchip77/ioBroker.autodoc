@@ -252,6 +252,7 @@ h2 { border-bottom-color: var(--link); }
 - **Object AutoDoc tab:** optional one-line owner note (Objects → AutoDoc). Instance **roomNotes** / **adapterNotes** stay as fallback. Userdata and aliases show the note in the HTML tables. **Emergency short lines** in *My documentation* are a list (add rows), not four fixed fields.
 - **Honest gaps:** Admin lists empty rooms and notes that do not match ioBroker; family sees empty rooms in plain language. Enabled instances show `alive`/`connected` when those states exist. Family names rule-engine adapters (scenes/Node-RED) without listing flows. Guest HTML gets one sentence only after **five or more** inventory changes.
 - **Setup score:** Admin maintenance percentage is **setup only** (texts / base URL). Scan is pass/fail without mixing into the number; extra hints (diagram, custom chapter, devices in rooms) are unscored; AI is never required.
+- **Easier first run:** Generate tab shows the three HTML links after a run; forum/PDF stay under More settings. Family (and guest) room pages add a scan sentence without notes. Optional **System-KI** drafts house-knowledge lines (`sendTo suggestHouseNotes`); Apply then instance Save.
 
 ### 0.9.48 (2026-09-22)
 
