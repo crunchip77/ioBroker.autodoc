@@ -115,33 +115,17 @@ export default class AiSettings extends ConfigGeneric<ConfigGenericProps, AiStat
 						</Typography>
 					) : null}
 					{on ? (
-						<Stack
-							direction="row"
-							sx={{ flexWrap: 'wrap', gap: 1.5 }}
-						>
-							<NativeTextField
-								size="small"
-								label={this.t('ai_model')}
-								helperText={this.t('ai_model_help')}
-								disabled={disabled}
-								value={asText(ConfigGeneric.getValue(this.props.data, 'aiModel'))}
-								onValueChange={value => {
-									void this.onChange('aiModel', value);
-								}}
-								sx={{ flex: '1 1 220px' }}
-							/>
-							<NativeTextField
-								size="small"
-								label={this.t('ai_timeout')}
-								helperText={this.t('ai_timeout_help')}
-								disabled={disabled}
-								value={asText(ConfigGeneric.getValue(this.props.data, 'aiRequestTimeoutSeconds'))}
-								onValueChange={value => {
-									void this.onChange('aiRequestTimeoutSeconds', value);
-								}}
-								sx={{ flex: '1 1 180px' }}
-							/>
-						</Stack>
+						<NativeTextField
+							size="small"
+							label={this.t('ai_timeout')}
+							helperText={this.t('ai_timeout_help')}
+							disabled={disabled}
+							value={asText(ConfigGeneric.getValue(this.props.data, 'aiRequestTimeoutSeconds'))}
+							onValueChange={value => {
+								void this.onChange('aiRequestTimeoutSeconds', value);
+							}}
+							sx={{ maxWidth: 280 }}
+						/>
 					) : null}
 				</Stack>
 				{on ? (

@@ -25,7 +25,7 @@ One run scans adapters, hosts, rooms, functions, scripts, aliases, userdata, and
 | **User** | Household | Rooms, devices, automations in plain language |
 | **Onboarding** | Guests | Welcome, capabilities, QR / link to the latest HTML |
 
-Files land under `/files/autodoc.<instance>/` (latest HTML plus rotated `.md` / `.html` / `.json`). Optional notifications and **opt-in AI** (separate providers) can enrich the text.
+Files land under `/files/autodoc.<instance>/` (latest HTML plus rotated `.md` / `.html` / `.json`). Optional notifications and **opt-in AI** (Admin **System → AI**) can enrich the text.
 
 - Standalone HTML per profile (search, dark mode, responsive layout)
 - Markdown + JSON export with configurable rotation
@@ -52,7 +52,7 @@ No other adapters are required. Optional: a **web** adapter to open generated fi
 
 Configure the instance in **ioBroker Admin** (basics, manual notes, advanced, notifications, AI). Generation: manual, on startup, on a timer, or after adapter changes (debounced).
 
-Optional **why**-line: **Objects** → a **state** (Datenpunkt, same place as history) → **Custom** → enable **autodoc.0** → one short sentence. Not a top-level Admin tab, and not on rooms/enums. Room/adapter notes stay in the instance under *My documentation*.
+Optional **why**-line: **Objects** → object → **AutoDoc** tab (jsonCustom) — one short sentence. Instance **room / adapter notes** under *My documentation* remain the fallback if the object has no tab note. Userdata and aliases show that note in the HTML tables.
 
 ### Documentation instance overview
 
@@ -81,6 +81,7 @@ Optional **why**-line: **Objects** → a **state** (Datenpunkt, same place as hi
 | `getForumCard` | **string** (forum plaintext; jsonConfig) |
 | `generateNow` | `{ result: 'ok' }` or `{ result: 'error', error: 'forbidden' }` if `obj.user` is set and that user lacks group **object.write**. No `user` (older controller / script / adapter) → same as before |
 | `getStatus` | `{ text, lastGeneration, nextGeneration, lastTrigger, running }` (`text` is the old one-line string) |
+| `help` | `{ help, commands: [{ command, write }] }` for assistants (js-controller 8 reads `supportedMessages.help`; 7.2.5 still answers the command) |
 | `cancelScriptSourceAi` | as before |
 
 ### Media, Redis, and state storage (short)
@@ -108,7 +109,7 @@ Embedded Mermaid SVG (when `mmdc` ran) prints offline; jsDelivr client Mermaid s
 
 ### AI context hints (guest vs resident)
 
-**AI context hints** go into the LLM prompt only; they are **not** printed in the documentation. For **guest onboarding**, use everyday facts — IT/project wording can leak jargon; a safety step then replaces that AI block with neutral guest text. The **resident / family** profile does not use that restriction. Configure under **KI documentation / AI documentation** after enabling a provider.
+**AI context hints** go into the LLM prompt only; they are **not** printed in the documentation. For **guest onboarding**, use everyday facts — IT/project wording can leak jargon; a safety step then replaces that AI block with neutral guest text. The **resident / family** profile does not use that restriction. Configure under the **AI** tab after choosing **System-KI** (Admin → System → AI).
 
 ## Copy-paste examples
 
@@ -233,13 +234,11 @@ h2 { border-bottom-color: var(--link); }
 - **Mermaid:** removed auto host topology (`autoMermaidHostGraph`). Manual diagram is **opt-in** (`enableManualMermaid`); existing instances that already have diagram text keep it until they turn the option off. `io-package.json` no longer defaults the flag to `false` (that would wipe diagrams on Git/npm upgrade).
 - **Context-Pack:** each generate writes compact `autodoc-context.json` under `/files/` (inventory, delta, rooms, forum card, maintenance gaps). Full model stays `autodoc-latest.json`.
 - **`sendTo`:** `help` (English command list for assistants), `getContextPack`, `getExportMeta`, `getRoomBrief`, `generateNow`, `getStatus`, `getForumCard`. `generateNow` needs group **object.write** when the controller sets `obj.user`. js-controller minimum **≥ 7.2.5**. `common.supportedMessages.help` is for js-controller 8 agents; 7.2.5 ignores the flag.
-- **Admin React (first slice):** HTML tab chapter order/visibility is a list (drag or arrows), still stored as the same JSON strings. Needs **Admin 8**. jsonConfig remains the instance UI.
-- **Admin React:** one instance page (`InstanceConfig` tabs) behind jsonConfig. Same `native` fields. Cloud **API keys** stay `encryptedNative` (password field in the KI tab). `generateNow` / forum card / script-KI cancel use `sendTo` on this instance.
-- **system.ai:** instance AI is **Off** or **System-KI** (`aiCredentialType: system`) via `@iobroker/ai-core`. No instance Ollama/Groq/Mistral/Anthropic fields. **KI off** still skips models (no silent inherit). Put Ollama in Admin → System → AI. Optional instance model/timeout only.
+- **Admin React:** one instance page (`InstanceConfig` tabs) behind jsonConfig (`adminUI.config` stays `json`). Chapter order/visibility is a list (drag or arrows), still stored as the same JSON strings. Needs **Admin 8**. `generateNow` / forum card / script-KI cancel use `sendTo` on this instance.
+- **system.ai:** instance AI is **Off** or **System-KI** (`aiCredentialType: system`) via `@iobroker/ai-core`. Provider, model and key come only from Admin → System → AI. Leftover instance `aiProvider` / `aiModel` are ignored (no silent inherit). Optional instance timeout only (batch generate).
 - **Script KI:** opt-in summaries prefer **comments / `common.desc`**; full `common.source` only when that intent is thin. Blockly/Rules: name only.
 - **Devices:** room cards use Device Manager / type-detector kinds (`rgb`, `blind`, …) when present; otherwise ChannelDetector on the channel. Enum membership is unchanged.
-- **Object AutoDoc tab:** optional one-line owner note on a room, device, or adapter instance (Objects → AutoDoc). Instance **roomNotes** / **adapterNotes** stay as fallback when the object has no tab note. **Emergency short lines** in *My documentation* are a list (add rows), not four fixed fields.
-- **Instance KI:** only **Off** or **System-KI**. Instance provider/API-key fields are gone; leftover `aiProvider` is ignored (no silent `system.ai`).
+- **Object AutoDoc tab:** optional one-line owner note (Objects → AutoDoc). Instance **roomNotes** / **adapterNotes** stay as fallback. Userdata and aliases show the note in the HTML tables. **Emergency short lines** in *My documentation* are a list (add rows), not four fixed fields.
 
 ### 0.9.48 (2026-09-22)
 

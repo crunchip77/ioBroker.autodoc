@@ -47,9 +47,9 @@ Quelle der Wahrheit für **Codes** (E/W/S) und Puppeteer: **CONTRIBUTING**. Hier
 | ------ | ------- |
 | **ioBroker-Bot Checker-Issue** (aktuell [#65](https://github.com/crunchip77/ioBroker.autodoc/issues/65)) | Jede Zeile prüfen. Bekannte False Positives (z. B. **W5042**) **nicht** „wegfixen“. Nach echten Fixes `@iobroker-bot recheck` — Issue **nicht** leer schließen. |
 | **Bot „add to stable“** (aktuell [#74](https://github.com/crunchip77/ioBroker.autodoc/issues/74)) | **Nicht manuell schließen** (Bot öffnet sonst neu). Blocker als Kommentar (zu wenige Tester). Alte Nummern (**#54**) nicht weiter zitieren. |
-| **Bot-PRs** (Template/Auto-Merge) | Review wie normale PRs. Aktuell [PR #75](https://github.com/crunchip77/ioBroker.autodoc/pull/75). |
+| **Bot-PRs** (Template/Auto-Merge) | Review wie normale PRs. [PR #75](https://github.com/crunchip77/ioBroker.autodoc/pull/75) gemerged. |
 | **Dependabot** | Patch/Minor bei grüner CI mergen. **Majors** `puppeteer` / `@mermaid-js/mermaid-cli` schließen, bis der Peer-Lock in CONTRIBUTING bewusst fällt. |
-| **`pull_request_target`** ([#66](https://github.com/crunchip77/ioBroker.autodoc/issues/66)) | Workflow anpassen (Vorlage: `pull_request` für Dependabot-Auto-Merge), dann Issue schließen. |
+| **`pull_request_target`** ([#66](https://github.com/crunchip77/ioBroker.autodoc/issues/66)) | ✅ erledigt (`pull_request` mit PR #75). |
 | **Listen-PR** `ioBroker.repositories` | Nur wenn der Eintrag **fehlt**; Checker vorher ohne vermeidbare **Errors**. Objekt-Dump als **Datei-Anhang**. **latest** ist Stand 2026-11-28 **drin** — kein zweiter PR „weil W4001 früher mal war“. |
 | **Feature-PRs** in diesem Repo | Kurz, nur der Diff. Arbeit auf **`dev`**. |
 
@@ -69,15 +69,15 @@ Produkt-Roadmap lebt in **TODO/PLAN**, nicht als GitHub-Issue-Kopie.
 | Bereich | Stand |
 | ------- | ----- |
 | Profile, Discovery, Renderer, i18n EN/DE/FR, Multihost, QR, Forum-Karte | ✅ |
-| KI Variante A, Custom Templates (ohne DnD), PDF, Mermaid+SVG, Quick Start, Hybrid-Notfall | ✅ |
+| KI Variante A, Custom Templates (inkl. DnD), PDF, Mermaid+SVG (opt-in), Quick Start, Hybrid-Notfall | ✅ |
 | Große Doku nur `/files/`, States Platzhalter (ab 0.9.39), Delta-UX, Automatisierung-Überblick | ✅ **0.9.48** |
 | npm **0.9.48** + Provenance; **latest**-Liste | ✅ |
 | **stable**-Liste | ⬜ zurückgestellt — [TODO § 2](TODO.md#prozess) |
 | Context-Pack (`autodoc-context.json`) | ✅ Datei pro Lauf |
 | `sendTo` Lesen (`getContextPack` / Meta / Raum) | ✅ |
 | `sendTo` `generateNow` Absender | ✅ User nur wenn Controller ihn setzt (`object.write`) |
-| React-Instanz (Cutover) | 🟡 eine React-Tab-Leiste (`InstanceConfig`); jsonConfig nur Hülle/`aiApiKey`; `adminUI.config` weiter json |
-| `system.ai` | ✅ nur **Aus \| System-KI**; Keys/Anbieter in Admin → System → KI. Kein stilles Erben. |
+| React-Instanz (Cutover) | 🟡 `InstanceConfig`-Tabs; jsonConfig-Hülle; `adminUI.config` weiter `json` (Admin kennt kein `react`) |
+| `system.ai` | ✅ nur **Aus \| System-KI**; Keys/Anbieter/**Modell** in Admin → System → KI. Kein stilles Erben. |
 | Device Manager / type-detector | ✅ Best Effort: Kanal-`role` + `@iobroker/type-detector`; `common.custom.autodoc` extra |
 | `common.custom.autodoc` | ✅ Objekt-Reiter jsonCustom; native-Notizen Fallback |
 | Backup / KI-B | ⬜ zurückgestellt |
@@ -88,9 +88,9 @@ Produkt-Roadmap lebt in **TODO/PLAN**, nicht als GitHub-Issue-Kopie.
 
 ## Festlegung — Instanz-UI React (2026-11-28)
 
-**jsonConfig** bleibt bis zum Cutover die **funktionierende** Seite. Sie skaliert schlecht: Kapitelreihenfolge als JSON-String, keine DnD, KI-Credentials nicht wie Admin 8 (`@iobroker/ai-gui`).
+**jsonConfig** bleibt die laufende Hülle, bis Admin `adminUI.config: react` kennt. Kapitel-Listen sind React-Widgets; `native` bleibt JSON-String. KI-Zugang: **Aus \| System-KI** (`system.ai`), **nicht** `@iobroker/ai-gui` (das Paket ist Editor-Chat).
 
-**Beschluss:** Instanz-Ansicht wird **React** (ein `native`-Schema, Feature-Parität, dann `adminUI.config`). Kein paralleles Doppelfeld. Keine Asset-Galerie in dem Schritt.
+**Beschluss:** ein `native`-Schema, Feature-Parität hinter der json-Hülle. Cutover erst, wenn Admin `react` als Config-Typ hat. Keine Asset-Galerie.
 
 Checkboxen: [TODO § 3.2](TODO.md#admin-react).
 
@@ -104,7 +104,7 @@ Checkboxen: [TODO § 3.2](TODO.md#admin-react).
 | ----- | ---------- |
 | **Context-Pack** | Kleines Artefakt unter `/files/` als Default für Modelle/`sendTo`. `doc.json` bleibt voll. |
 | **`sendTo`** | Lesekommandos für Pack/Meta/Raumkurz; `generateNow` mit User-Recht wo der Controller den User setzt. |
-| **KI-Provider** | Ziel **`system.ai`** + optional manuelle Keys über **`@iobroker/ai-core`**. Opt-in, Secret-Heuristik, kein KI-Flut im Admin-Profil. |
+| **KI-Provider** | Nur **Aus \| System-KI** (`system.ai` via `@iobroker/ai-core`). Kein Instanz-Ollama/Key/**Modell**. Opt-in, kein stilles Erben. |
 | **Skript-KI** | Kommentar/`common.desc` zuerst; `common.source` nur Lücken. Blockly/Rules nur Name. Variante B = Backup. |
 | **Geräte / Absicht** | DM-Kanal-`role` + `@iobroker/type-detector` Best Effort; optionale Objekt-Notiz über den AutoDoc-Reiter. |
 | **Nicht** | Eigener MCP-Server; Cursor-Abo als `aiApiKey`. Controller-Minimum nicht nur für das `sendTo`-User-Feld. |
@@ -135,7 +135,7 @@ Bei Controller-/Admin-Sprüngen diese Tabelle **ersetzen**, nicht stapeln.
 | **A / B** | **A** live (`aiAnalyzeScriptSources`) ✅. **B** an Backup gekoppelt. |
 | **Tiefe** | Pro Skript Kurztext wenn Feature an; optional eine globale Zusammenfassung; Admin ohne KI-Marketing. |
 | **Datenschutz** | Opt-in, Heuristik gegen Secrets (wie `filterNative`), kein Vollversprechen. |
-| **Provider** | Bis Plattform-Anschluss: `native`-Felder; danach `system.ai` \| manuell. |
+| **Provider** | **Aus \| System-KI**. Alte Instanz-`aiProvider`-Werte werden ignoriert. |
 | **Quelle** | Kommentar/`common.desc` zuerst; voller `common.source` nur bei dünnem Intent. Blockly/Rules nur Name. |
 
 ---
@@ -148,7 +148,7 @@ Umgesetzt: jsonConfig `textSendTo` **`getForumCard`**, State `info.forumCardPlai
 
 | Frage | Beschluss |
 | ----- | ---------- |
-| **Wo** | Primär Instanz-UI (heute jsonConfig, Ziel React). HTML-Snippet in Admin-Doku behalten. |
+| **Wo** | Instanz-UI (React-Tab hinter jsonConfig-Hülle). HTML-Snippet in Admin-Doku behalten. |
 | **Format** | Plaintext, forumtauglich, kein HTML in der Zwischenablage. |
 | **Templates** | Kapitel „nur System“ ersetzt den Copy-Button **nicht**. |
 
@@ -179,7 +179,7 @@ Forum ([Test Adapter autodoc](https://forum.iobroker.net/topic/84267/test-adapte
 - User-Zeile `alive`/`connected`; Zeitplan-Landkarte vertiefen.
 - Weitere Diagnose-Signale nur bei harten Daten.
 
-**Plattform-Brücken** (DM, `system.ai`) stehen in [TODO § 3](TODO.md#naechste-features), nicht hier nochmal als Roadmap.
+**Plattform-Brücken** (DM, `system.ai`, Context-Pack, `sendTo`) sind auf **`dev`** — Rest in [TODO § 3.2–3.3](TODO.md#admin-react) (Cutover, `diskSelector`).
 
 ---
 

@@ -2,7 +2,7 @@
 
 Arbeitsliste: **offen oben**, Erledigtes nur als Kurzüberblick. **Warum** und Architektur: [PLAN.md](PLAN.md). **Nutzer-Changelog:** [README.md](README.md). **Release/Checker-Details:** [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Stand **2026-11-28**, Version **`0.9.48`**. Alltag **`dev`** → nach geprüftem Stand **`main`** → später npm/Listen ([CONTRIBUTING](CONTRIBUTING.md#maintainer-checklist-release-order)).
+Stand **2026-11-30**, Version **`0.9.48`** (npm). Produktstand inkl. Plattform-Scheibe auf **`dev`**. **`main`** / npm = extra Schritt ([CONTRIBUTING](CONTRIBUTING.md#maintainer-checklist-release-order)).
 
 | Datei | Rolle |
 | ----- | ----- |
@@ -17,7 +17,7 @@ Stand **2026-11-28**, Version **`0.9.48`**. Alltag **`dev`** → nach geprüftem
 
 1. [Offen — Überblick](#offen-ueberblick)
 2. [Prozess: Listen, Bot, PRs](#prozess)
-3. [Nächste Features](#naechste-features)
+3. [Plattform und Rest](#naechste-features)
 4. [Zurückgestellt](#zurueckgestellt)
 5. [Optional](#optional)
 6. [Bewusst weggelassen](#bewusst-weggelassen)
@@ -34,12 +34,12 @@ Stand **2026-11-28**, Version **`0.9.48`**. Alltag **`dev`** → nach geprüftem
 | **npm** `iobroker.autodoc` **0.9.48** + Provenance | ✅ | CONTRIBUTING Release-Checkliste |
 | **latest**-Liste (`sources-dist.json`) | ✅ Eintrag **`autodoc`** vorhanden | kein W4001-Nachbau |
 | **stable**-Liste | ⬜ zurückgestellt (zu wenige Tester) | [#74](https://github.com/crunchip77/ioBroker.autodoc/issues/74) — **nicht** manuell schließen |
-| **Checker-Bot** | 🟡 prüfen, nicht blind abhaken | [#65](https://github.com/crunchip77/ioBroker.autodoc/issues/65) |
+| **Checker-Bot** | 🟡 Recheck **2026-11-30**; offen nur W5042 + S4047 | [#65](https://github.com/crunchip77/ioBroker.autodoc/issues/65) — **nicht** schließen |
 | **`pull_request_target`** | ✅ Workflow `pull_request` | [#66](https://github.com/crunchip77/ioBroker.autodoc/issues/66) |
 | **Bot-PR Auto-Merge Dependabot** | ✅ gemerged | [PR #75](https://github.com/crunchip77/ioBroker.autodoc/pull/75) |
 | **Dependabot** mermaid-cli 11.17.1 | ✅ gemerged | [PR #83](https://github.com/crunchip77/ioBroker.autodoc/pull/83) |
-| **Plattform** (Context-Pack → `sendTo` → React → `system.ai` → …) | ⬜ nacheinander | [§ 3](#naechste-features), [PLAN](PLAN.md#plattform-ki-mcp-2026-11) |
-| **React-Instanz** | 🟡 Tabs live; Rest Cutover | [§ 3.2](#admin-react) |
+| **Plattform** 1–8 | ✅ auf `dev` | [§ 3.1](#plattform-2026-11), [PLAN](PLAN.md#plattform-ki-mcp-2026-11) |
+| **React-Instanz** | 🟡 Tabs live; Cutover wartet auf Admin-`react` | [§ 3.2](#admin-react) |
 | **js-controller 8 / Min. 7.2.5** | 🟡 Min. gesetzt; `help` da; Rest 8.x | [§ 3.3](#js-controller-8) |
 | **CI `@iobroker/testing`** | ✅ **6.3.4** auf `dev` und `main` | [§ 3.4](#iobroker-testing-ci) |
 | **Backup / KI-Skript B** | ⬜ bewusst später | [§ 4](#zurueckgestellt) |
@@ -63,12 +63,10 @@ Stand **2026-11-28**, Version **`0.9.48`**. Alltag **`dev`** → nach geprüftem
 
 Offen:
 
-- [ ] **[#65](https://github.com/crunchip77/ioBroker.autodoc/issues/65)** Checker — nicht die ganze Liste als TODO übernehmen:
-  - **E0036** `@iobroker/testing` **^6.3.4** auf `main` — `@iobroker-bot recheck`.
-  - **W5604 / W5605** Mermaid-i18n auf `main`; Widget-Keys auf `dev` aus `en` aufgefüllt (`copy-admin-custom.js`). **W5606** bei englischem Lückenfüller erwartet ([CONTRIBUTING](CONTRIBUTING.md#admin-ui-translations-i18n)).
-  - **W5042** `puppeteer`: **bewusst** `optionalDependencies` — **nicht** nach `dependencies` schieben ([CONTRIBUTING](CONTRIBUTING.md#optional-puppeteer-mermaid-cli)).
-  - **W8004** Bot-PR **#75** — ✅ gemerged (`pull_request` statt `pull_request_target`).
-  - **S4047** = Hinweis **stable** — gleiche Entscheidung wie [#74](#prozess).
+- [ ] **[#65](https://github.com/crunchip77/ioBroker.autodoc/issues/65)** Recheck **2026-11-30** (`main` `ac00036`). Vermeidbare Punkte erledigt. **Nicht** schließen. Bleibt:
+  - **W5042** `puppeteer`: **bewusst** `optionalDependencies` ([CONTRIBUTING](CONTRIBUTING.md#optional-puppeteer-mermaid-cli)).
+  - **S4047** = **stable** — wie [#74](#prozess).
+  - Nach **Produkt-Merge `dev`→`main`:** erneut `recheck` (Widget-i18n: englischer Lückenfüller → **W5606** möglich).
 - [x] **[#66](https://github.com/crunchip77/ioBroker.autodoc/issues/66)** `pull_request_target` — erledigt mit PR **#75**.
 
 Nach Fixes: im Issue **`@iobroker-bot recheck`** oder **`recreate`**. Issues **nicht** „leer schließen“, um die Liste sauber zu machen.
@@ -86,15 +84,15 @@ Feature-PRs: kurz, nur der Diff — [.cursor/rules/concise-pr-and-comments.mdc](
 Vollständige Reihenfolge: [CONTRIBUTING — Maintainer checklist](CONTRIBUTING.md#maintainer-checklist-release-order). Kurz: Tests → `main` → Tag/`deploy` (Provenance) → GitHub Release → `dev` sync. **`npm publish` allein ist unvollständig.**
 
 - [x] Trusted Publishing / **E2008** ab **0.9.48**
-- [ ] Checker ohne **vermeidbare** Errors; **W5042** bleibt dokumentiert
+- [x] Vermeidbare Checker-Errors auf `main` (Recheck 2026-11-30); **W5042** bleibt dokumentiert
 
 ---
 
 <a id="naechste-features"></a>
 
-## 3. Nächste Features (Reihenfolge)
+## 3. Plattform und Rest
 
-Ein Paket nach dem anderen. Begründung: [PLAN — Plattform](PLAN.md#plattform-ki-mcp-2026-11). **Nicht bauen:** eigener MCP-Server, zweites Chat-UI. Controller-Minimum: [§ 3.3](#js-controller-8).
+**3.1** (Pakete 1–8) ist auf **`dev`**. Offen nur Cutover / Controller-8-Felder. Begründung: [PLAN — Plattform](PLAN.md#plattform-ki-mcp-2026-11). **Nicht bauen:** eigener MCP-Server, zweites Chat-UI.
 
 <a id="plattform-2026-11"></a>
 
@@ -127,10 +125,8 @@ jsonConfig bleibt bis Cutover die laufende UI. [PLAN](PLAN.md#admin-ui-react-zie
 - [x] Tab „Erweitert“: Filter/URL/Score/PDF als `AdvancedSettings`
 - [x] Restliche Instanz-Tabs als Custom-Widgets (Basic, Forum-Karte, HTML-Aussehen, Notify, KI)
 - [x] i18n: Widget-Keys nach `admin/i18n` mergen (`copy-admin-custom.js`)
-- [x] Instanz-KI nur **Aus \| System-KI** (optional Modell/Timeout). Kein stilles `system.ai`. Alte Instanz-Anbieter werden ignoriert.
-- [ ] Nicht im selben Schritt: MCP-Server, Asset-Upload
-
-Reihenfolge: **nach** Context-Pack/`sendTo`, **vor/mit** `system.ai`.
+- [x] Instanz-KI nur **Aus \| System-KI**. Modell/Key nur in Admin → System → KI. Optionales Instanz-Timeout. Kein stilles `system.ai`. Alte Instanz-`aiProvider`/`aiModel` werden ignoriert.
+- [ ] Nicht bauen: MCP-Server, Asset-Upload (PLAN: bewusst weggelassen)
 
 <a id="js-controller-8"></a>
 
@@ -207,7 +203,7 @@ Einzelne Checkbox-Historie liegt im **Git** und im **README-Changelog**. Hier nu
 | Bereich | Stand |
 | ------- | ----- |
 | Phasen 1–4, Profile, i18n EN/DE/FR, Multihost, QR, Forum-Karte | ✅ |
-| KI Variante A (`aiAnalyzeScriptSources`), Provider-Tab `hidden` | ✅ |
+| KI Variante A; Instanz nur Aus \| System-KI (`system.ai`) | ✅ |
 | Custom Templates: Hide/Order JSON, Presets, Custom-Sections, User/Onboarding-Order | ✅ |
 | 5.x.1 Hybrid-Notfall, 5.x.2 Quick Start, Mermaid SVG/mmdc (manuell, **opt-in**; Auto-Host-Graph entfernt) | ✅ |
 | PDF 0.9.33, States nur Platzhalter ab 0.9.39, exportHashes | ✅ |
@@ -215,3 +211,4 @@ Einzelne Checkbox-Historie liegt im **Git** und im **README-Changelog**. Hier nu
 | Phase B Doku-UX, Delta-UX, Automatisierung im Überblick | ✅ **0.9.48** |
 | npm + GitHub Releases + Provenance | ✅ **0.9.48** |
 | Checker-Runde **#60** (E4052, E6034, CI Node 26) | ✅ geschlossen |
+| Plattform 2026-11 (Context-Pack, `sendTo`, React-Tabs, `system.ai`, Geräte, Objekt-Notiz) | ✅ auf `dev` |
