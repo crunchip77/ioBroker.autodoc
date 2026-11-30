@@ -204,6 +204,7 @@ Forum ([Test Adapter autodoc](https://forum.iobroker.net/topic/84267/test-adapte
 - Kuratierte „Warum“-Ebene: Objekt-Reiter AutoDoc (Paket 8) ✅; native-Notizen bleiben.
 - Leere Räume / Notizen ohne Treffer und Instanz-`alive`/`connected` (nur wenn der State da ist) ✅ auf `dev`.
 - Gäste: ein Satz bei **≥ 5** Inventar-Deltas ✅ auf `dev`.
+- Setup-Punktzahl nur manuelle Felder; Scan/Tiefe ohne Mittelwert; KI nicht in der Note ✅ auf `dev`.
 - Weitere Diagnose-Signale nur bei harten Daten.
 
 **Plattform-Brücken** (DM, `system.ai`, Context-Pack, `sendTo`) sind auf **`dev`** — Rest in [TODO § 3.2–3.3](TODO.md#admin-react) (Cutover, `diskSelector`).

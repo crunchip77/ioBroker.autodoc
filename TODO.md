@@ -141,7 +141,8 @@ jsonConfig bleibt bis Cutover die laufende UI. [PLAN](PLAN.md#admin-ui-react-zie
 - [x] **4 — Texte:** Tab-Labels und Intros an die Jobs; README/Wiki kurz. Screenshots folgen später.
 - [x] **5 — Funktions-Notizen:** Tabelle analog Raum/Adapter in Hauswissen; kein Ausblenden nach Funktion.
 - [x] **6 — Type-ahead:** Raum/Funktion/Adapter-Namen über `sendTo getPickNames` (Chips unter dem Feld); Gäste-Hide-Chips gleich. Kein Funktions-Hide.
-- [x] **7 — Ehrliche Lücken:** leere Räume/Notizen ohne Treffer; `alive`/`connected`; Familie nennt Regel-Engines; Gäste-Satz ab 5 Inventar-Deltas. Commit/Install wartet auf **ja**.
+- [x] **7 — Ehrliche Lücken:** leere Räume/Notizen ohne Treffer; `alive`/`connected`; Familie nennt Regel-Engines; Gäste-Satz ab 5 Inventar-Deltas.
+- [x] **8 — Setup-Punktzahl:** nur manuelle Setup-Checks; Scan ohne Prozent; Tiefe Hinweis ohne KI.
 
 <a id="js-controller-8"></a>
 
@@ -222,7 +223,7 @@ Einzelne Checkbox-Historie liegt im **Git** und im **README-Changelog**. Hier nu
 | Custom Templates: Hide/Order JSON, Presets, Custom-Sections, User/Onboarding-Order | ✅ |
 | 5.x.1 Hybrid-Notfall, 5.x.2 Quick Start, Mermaid SVG/mmdc (manuell, **opt-in**; Auto-Host-Graph entfernt) | ✅ |
 | PDF 0.9.33, States nur Platzhalter ab 0.9.39, exportHashes | ✅ |
-| Dokumentations-Score dreiteilig, Admin-MD Diagnose | ✅ |
+| Dokumentations-Score Setup-only (Scan/Hinweise ohne Mittelwert), Admin-MD Diagnose | ✅ |
 | Phase B Doku-UX, Delta-UX, Automatisierung im Überblick | ✅ **0.9.48** |
 | npm + GitHub Releases + Provenance | ✅ **0.9.48** |
 | Checker-Runde **#60** (E4052, E6034, CI Node 26) | ✅ geschlossen |
