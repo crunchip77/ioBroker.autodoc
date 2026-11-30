@@ -1,7 +1,12 @@
 'use strict';
 
 const { expect } = require('chai');
-const { i18nName, namesFromEnumRows, adapterNamesFromInstanceRows } = require('./lib/notesPickNames');
+const {
+	i18nName,
+	namesFromEnumRows,
+	adapterNamesFromInstanceRows,
+	pickNamesFromViews,
+} = require('./lib/notesPickNames');
 
 describe('notesPickNames', () => {
 	it('i18nName nimmt die Dokumentationssprache, sonst en', () => {
@@ -39,9 +44,29 @@ describe('notesPickNames', () => {
 
 	it('liest getAdapterInstances-Array (Objekt selbst, ohne value-Hülle)', () => {
 		expect(
-			adapterNamesFromInstanceRows([
-				{ _id: 'system.adapter.shelly.0', common: { name: 'shelly' } },
-			]),
+			adapterNamesFromInstanceRows([{ _id: 'system.adapter.shelly.0', common: { name: 'shelly' } }]),
 		).to.deep.equal(['shelly']);
+	});
+
+	it('pickNamesFromViews fasst Couch-Views zusammen', () => {
+		const names = pickNamesFromViews(
+			{
+				rooms: {
+					rows: [{ id: 'enum.rooms.living', value: { common: { name: 'Wohnzimmer' } } }],
+				},
+				functions: {
+					rows: [{ id: 'enum.functions.light', value: { common: { name: 'Licht' } } }],
+				},
+				instances: {
+					rows: [{ id: 'system.adapter.hue.0', value: { common: { name: 'hue' } } }],
+				},
+			},
+			'de',
+		);
+		expect(names).to.deep.equal({
+			rooms: ['Wohnzimmer'],
+			functions: ['Licht'],
+			adapters: ['hue'],
+		});
 	});
 });

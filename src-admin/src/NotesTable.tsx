@@ -5,7 +5,6 @@ import Delete from '@mui/icons-material/Delete';
 import { ConfigGeneric, type ConfigGenericProps, type ConfigGenericState } from '@iobroker/json-config';
 
 import notes from '../../lib/notesTableState.js';
-import pickNames from '../../lib/notesPickNames.js';
 import troubleshoot from '../../lib/troubleshootLines.js';
 import NamePickField from './NamePickField';
 import NativeTextField from './NativeTextField';
@@ -13,16 +12,43 @@ import { widgetAddSx, widgetPanelSx, widgetRowSx } from './widgetChrome';
 import { widgetT } from './widgetI18n';
 
 const { modeFromAttr, parseRows, emptyRow, sanitizeRows } = notes;
-const { namesFromEnumRows, adapterNamesFromInstanceRows, viewToRows } = pickNames;
 
 type NotesState = ConfigGenericState & { draft: string; picks: string[] };
 
-type ViewSocket = {
-	getEnums?: (name?: string) => Promise<unknown>;
-	getAdapterInstances?: (adapter?: string) => Promise<unknown>;
-	getObjectViewSystem?: (type: string, start: string, end: string) => Promise<unknown>;
-	getObjectView?: (start: string, end: string, type: string) => Promise<unknown>;
+type SocketSend = {
+	sendTo: (instance: string, command: string, msg: unknown) => Promise<unknown>;
 };
+
+function asNameList(raw: unknown): string[] {
+	if (!Array.isArray(raw)) {
+		return [];
+	}
+	const seen = new Set<string>();
+	const out: string[] = [];
+	for (const item of raw) {
+		if (typeof item !== 'string') {
+			continue;
+		}
+		const name = item.trim();
+		if (!name || seen.has(name.toLowerCase())) {
+			continue;
+		}
+		seen.add(name.toLowerCase());
+		out.push(name);
+	}
+	return out;
+}
+
+function pickPayload(raw: unknown): Record<string, unknown> {
+	if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+		return {};
+	}
+	const rec = raw as Record<string, unknown>;
+	if (rec.native && typeof rec.native === 'object' && !Array.isArray(rec.native)) {
+		return rec.native as Record<string, unknown>;
+	}
+	return rec;
+}
 
 /**
  * jsonConfig-Custom: Notizen als Karten, Ausblenden als Chips.
@@ -54,48 +80,24 @@ export default class NotesTable extends ConfigGeneric<ConfigGenericProps, NotesS
 		return widgetT(this.props.oContext, key);
 	}
 
-	docLang(): string {
-		const raw = ConfigGeneric.getValue(this.props.data, 'language');
-		return typeof raw === 'string' && raw ? raw : 'en';
+	pickHint(): string {
+		if (this.state.picks.length > 0) {
+			return this.t('notes_pick_ready');
+		}
+		return this.t('notes_pick_empty');
 	}
 
-	socket(): ViewSocket | null {
-		const sock = this.props.oContext.socket as unknown as ViewSocket | undefined;
-		if (!sock) {
+	socket(): SocketSend | null {
+		const sock = this.props.oContext.socket as unknown as SocketSend | undefined;
+		if (!sock || typeof sock.sendTo !== 'function') {
 			return null;
 		}
 		return sock;
 	}
 
-	async tryCall(run: () => Promise<unknown>): Promise<unknown> {
-		try {
-			return await run();
-		} catch {
-			return null;
-		}
-	}
-
-	async fetchView(type: string, start: string, end: string): Promise<unknown[]> {
-		const sock = this.socket();
-		if (!sock) {
-			return [];
-		}
-		const system = await this.tryCall(async () => {
-			if (typeof sock.getObjectViewSystem !== 'function') {
-				return null;
-			}
-			return sock.getObjectViewSystem(type, start, end);
-		});
-		if (system) {
-			return viewToRows(system);
-		}
-		const legacy = await this.tryCall(async () => {
-			if (typeof sock.getObjectView !== 'function') {
-				return null;
-			}
-			return sock.getObjectView(start, end, type);
-		});
-		return viewToRows(legacy);
+	instanceId(): string {
+		const ctx = this.props.oContext;
+		return `${ctx.adapterName}.${ctx.instance}`;
 	}
 
 	async loadPicks(): Promise<void> {
@@ -103,44 +105,31 @@ export default class NotesTable extends ConfigGeneric<ConfigGenericProps, NotesS
 		if (field === 'title') {
 			return;
 		}
-		const lang = this.docLang();
 		const sock = this.socket();
-		let list: string[] = [];
-		if (field === 'adapter') {
-			const instances = await this.tryCall(async () => {
-				if (!sock || typeof sock.getAdapterInstances !== 'function') {
-					return null;
-				}
-				return sock.getAdapterInstances();
-			});
-			if (instances) {
-				list = adapterNamesFromInstanceRows(instances);
-			}
-			if (list.length === 0) {
-				list = adapterNamesFromInstanceRows(
-					await this.fetchView('instance', 'system.adapter.', 'system.adapter.\u9999'),
-				);
-			}
-		} else {
-			const folder = field === 'function' ? 'functions' : 'rooms';
-			const enums = await this.tryCall(async () => {
-				if (!sock || typeof sock.getEnums !== 'function') {
-					return null;
-				}
-				return sock.getEnums(folder);
-			});
-			if (enums) {
-				list = namesFromEnumRows(enums, lang, `enum.${folder}`);
-			}
-			if (list.length === 0) {
-				list = namesFromEnumRows(
-					await this.fetchView('enum', `enum.${folder}.`, `enum.${folder}.\u9999`),
-					lang,
-					`enum.${folder}`,
-				);
-			}
+		if (!sock) {
+			return;
 		}
-		this.setState({ picks: list });
+		try {
+			const raw = await sock.sendTo(this.instanceId(), 'getPickNames', null);
+			const payload = pickPayload(raw);
+			let list: string[] = [];
+			if (field === 'adapter') {
+				list = asNameList(payload.adapters);
+			} else if (field === 'function') {
+				list = asNameList(payload.functions);
+			} else {
+				list = asNameList(payload.rooms);
+			}
+			this.setState({ picks: list });
+		} catch {
+			this.setState({ picks: [] });
+		}
+	}
+
+	componentDidUpdate(prevProps: ConfigGenericProps): void {
+		if (!prevProps.alive && this.props.alive) {
+			void this.loadPicks();
+		}
 	}
 
 	mode(): ReturnType<typeof modeFromAttr> {
@@ -208,7 +197,7 @@ export default class NotesTable extends ConfigGeneric<ConfigGenericProps, NotesS
 					variant="caption"
 					color="text.secondary"
 				>
-					{this.t('notes_typeahead')}
+					{this.t('notes_typeahead')} {this.pickHint()}
 				</Typography>
 				<Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, alignItems: 'center' }}>
 					{keys.map(name => (
@@ -262,7 +251,7 @@ export default class NotesTable extends ConfigGeneric<ConfigGenericProps, NotesS
 						variant="caption"
 						color="text.secondary"
 					>
-						{this.t('notes_typeahead')}
+						{this.t('notes_typeahead')} {this.pickHint()}
 					</Typography>
 				) : null}
 				{rows.length === 0 ? (

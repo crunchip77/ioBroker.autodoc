@@ -140,7 +140,7 @@ jsonConfig bleibt bis Cutover die laufende UI. [PLAN](PLAN.md#admin-ui-react-zie
 - [x] **3 — Profil-Dropdown:** Markdown-Fokus (nicht „welche HTML“). Gäste-Option nur wenn Gäste-HTML an.
 - [x] **4 — Texte:** Tab-Labels und Intros an die Jobs; README/Wiki kurz. Screenshots folgen später.
 - [x] **5 — Funktions-Notizen:** Tabelle analog Raum/Adapter in Hauswissen; kein Ausblenden nach Funktion.
-- [x] **6 — Type-ahead:** Raum/Funktion/Adapter-Namen aus Enums/Instanzen (wie Generate); Gäste-Hide-Chips (Räume/Adapter) gleich. Kein Funktions-Hide. Commit wartet auf **ja**.
+- [x] **6 — Type-ahead:** Raum/Funktion/Adapter-Namen über `sendTo getPickNames` (gleiche Quelle wie Generate); Gäste-Hide-Chips gleich. Kein Funktions-Hide. Commit/Install wartet auf **ja**.
 
 <a id="js-controller-8"></a>
 

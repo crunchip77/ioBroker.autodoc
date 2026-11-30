@@ -68,6 +68,8 @@
 	"notes_remove": "Supprimer la ligne",
 	"notes_empty": "Pas encore de notes — ajoutez une ligne ci-dessous.",
 	"notes_typeahead": "Tapez les premières lettres — les noms correspondants apparaissent. Saisie libre possible.",
+	"notes_pick_ready": "Liste de noms chargée.",
+	"notes_pick_empty": "Pas encore de noms — l’instance doit tourner. Saisie libre possible.",
 	"style_hint": "Facultatif. Des champs vides conservent le thème et la police HTML. Le CSS s’applique aux pages exportées, pas à cet écran Admin.",
 	"style_preview_title": "Aperçu de la police",
 	"style_preview_body": "Exemple : Salon · 21,5 °C · lumière allumée",

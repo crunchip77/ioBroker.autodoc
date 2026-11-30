@@ -274,5 +274,7 @@
 	"inst_extra_intro": "Notifications and optional AI. Neither is required for documentation.",
 	"notes_hint_function": "One note per function (exact enum.functions name, e.g. heating). Shown with that group in Admin, family, and guest HTML.",
 	"notes_key_function": "Function",
-	"notes_typeahead": "Type the first letters — matching names appear. You can still enter a name by hand."
+	"notes_typeahead": "Type the first letters — matching names appear. You can still enter a name by hand.",
+	"notes_pick_ready": "Name list loaded.",
+	"notes_pick_empty": "No names yet — the instance must be running. You can still type by hand."
 }

@@ -68,6 +68,8 @@
 	"notes_remove": "Remove row",
 	"notes_empty": "No notes yet — add a row below.",
 	"notes_typeahead": "Type the first letters — matching names appear. You can still enter a name by hand.",
+	"notes_pick_ready": "Name list loaded.",
+	"notes_pick_empty": "No names yet — the instance must be running. You can still type by hand.",
 	"style_hint": "Optional. Empty fields keep the HTML theme and font. CSS applies only to the exported pages, not this Admin view.",
 	"style_preview_title": "Font preview",
 	"style_preview_body": "Example: Living room · 21.5 °C · lights on",

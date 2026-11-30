@@ -26,6 +26,7 @@ const { normalizeMessageUser, groupsAllowObjectWrite } = require('./lib/sendToSe
 const { buildGenerationStatus } = require('./lib/generationStatus');
 const { localizeCompareSummary } = require('./lib/docChangeFormat');
 const { htmlProfileIds, isOnboardingHtmlEnabled } = require('./lib/htmlProfiles');
+const { pickNamesFromViews } = require('./lib/notesPickNames');
 
 /** Large exports live under adapter /files only; `documentation.*` body states use placeholders (see below). */
 const DOCS_STATE_METADATA_PLACEHOLDER =
@@ -1334,7 +1335,7 @@ class Autodoc extends utils.Adapter {
 
 	/**
 	 * Handle sendTo messages — jsonConfig, scripts, MCP: generateNow, getStatus, getForumCard,
-	 * getContextPack, getExportMeta, getRoomBrief (kein eigenes MCP).
+	 * getPickNames, getContextPack, getExportMeta, getRoomBrief (kein eigenes MCP).
 	 *
 	 * @param {object} obj Message object from ioBroker.
 	 */
@@ -1398,6 +1399,36 @@ class Autodoc extends utils.Adapter {
 			} catch {
 				if (obj.callback) {
 					this.sendTo(obj.from, obj.command, { text: 'Error reading status', running: false }, obj.callback);
+				}
+			}
+			return;
+		}
+
+		if (obj.command === 'getPickNames') {
+			try {
+				const lang = (this.config && this.config.language) || 'en';
+				const rooms = await this.getObjectViewAsync('system', 'enum', {
+					startkey: 'enum.rooms.',
+					endkey: 'enum.rooms.\u9999',
+				});
+				const functions = await this.getObjectViewAsync('system', 'enum', {
+					startkey: 'enum.functions.',
+					endkey: 'enum.functions.\u9999',
+				});
+				const instances = await this.getObjectViewAsync('system', 'instance', {});
+				const names = pickNamesFromViews({ rooms, functions, instances }, lang);
+				if (obj.callback) {
+					this.sendTo(obj.from, obj.command, { result: 'ok', ...names }, obj.callback);
+				}
+			} catch (err) {
+				this.log.error(`getPickNames: ${err.message}`);
+				if (obj.callback) {
+					this.sendTo(
+						obj.from,
+						obj.command,
+						{ result: 'error', rooms: [], functions: [], adapters: [] },
+						obj.callback,
+					);
 				}
 			}
 			return;
