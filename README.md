@@ -250,6 +250,7 @@ h2 { border-bottom-color: var(--link); }
 - **Script KI:** opt-in summaries prefer **comments / `common.desc`**; full `common.source` only when that intent is thin. Blockly/Rules: name only.
 - **Devices:** room cards use Device Manager / type-detector kinds (`rgb`, `blind`, …) when present; otherwise ChannelDetector on the channel. Enum membership is unchanged.
 - **Object AutoDoc tab:** optional one-line owner note (Objects → AutoDoc). Instance **roomNotes** / **adapterNotes** stay as fallback. Userdata and aliases show the note in the HTML tables. **Emergency short lines** in *My documentation* are a list (add rows), not four fixed fields.
+- **Honest gaps:** Admin lists empty rooms and notes that do not match ioBroker; family sees empty rooms in plain language. Enabled instances show `alive`/`connected` when those states exist. Family names rule-engine adapters (scenes/Node-RED) without listing flows. Guest HTML gets one sentence only after **five or more** inventory changes.
 
 ### 0.9.48 (2026-09-22)
 

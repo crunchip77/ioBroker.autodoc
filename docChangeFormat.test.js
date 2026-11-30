@@ -2,7 +2,12 @@
 
 const { expect } = require('chai');
 const I18n = require('./lib/i18n');
-const { buildDocChangeSinceLastRun, localizeCompareSummary, shouldShowUserFriendlyDocChange } = require('./lib/docChangeFormat');
+const {
+	buildDocChangeSinceLastRun,
+	localizeCompareSummary,
+	shouldShowUserFriendlyDocChange,
+	shouldShowGuestInventoryNotice,
+} = require('./lib/docChangeFormat');
 
 describe('docChangeFormat', () => {
 	it('returns skip when changeData is missing', () => {
@@ -61,6 +66,14 @@ describe('docChangeFormat', () => {
 		expect(shouldShowUserFriendlyDocChange(null)).to.equal(false);
 		expect(shouldShowUserFriendlyDocChange({ isInitial: true, changes: [{ type: 'x' }] })).to.equal(false);
 		expect(shouldShowUserFriendlyDocChange({ isInitial: false, changes: [] })).to.equal(false);
-		expect(shouldShowUserFriendlyDocChange({ isInitial: false, changes: [{ type: 'state_objects' }] })).to.equal(true);
+		expect(shouldShowUserFriendlyDocChange({ isInitial: false, changes: [{ type: 'state_objects' }] })).to.equal(
+			true,
+		);
+	});
+
+	it('shouldShowGuestInventoryNotice erst ab 5 Änderungen', () => {
+		expect(shouldShowGuestInventoryNotice({ isInitial: false, changes: [{}, {}, {}, {}] })).to.equal(false);
+		expect(shouldShowGuestInventoryNotice({ isInitial: false, changes: [{}, {}, {}, {}, {}] })).to.equal(true);
+		expect(shouldShowGuestInventoryNotice({ isInitial: true, changes: [{}, {}, {}, {}, {}] })).to.equal(false);
 	});
 });

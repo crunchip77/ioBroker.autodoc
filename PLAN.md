@@ -200,9 +200,10 @@ Forum ([Test Adapter autodoc](https://forum.iobroker.net/topic/84267/test-adapte
 
 **Noch offen / nur stückweise:**
 
-- Automatisierungs-Semantik über Skripte hinaus (Szenen, Node-RED, …) — **Best Effort** + Transparenz. Admin-Kapitel **Automatisierung im Überblick** ✅ 0.9.48.
+- Automatisierungs-Semantik über Skripte hinaus (Szenen, Node-RED, …) — **Best Effort** + Transparenz. Admin-Kapitel **Automatisierung im Überblick** ✅ 0.9.48; Familie nennt die Regel-Engine-Adapter, nicht die Flows.
 - Kuratierte „Warum“-Ebene: Objekt-Reiter AutoDoc (Paket 8) ✅; native-Notizen bleiben.
-- User-Zeile `alive`/`connected`; Zeitplan-Landkarte vertiefen.
+- Leere Räume / Notizen ohne Treffer und Instanz-`alive`/`connected` (nur wenn der State da ist) ✅ auf `dev`.
+- Gäste: ein Satz bei **≥ 5** Inventar-Deltas ✅ auf `dev`.
 - Weitere Diagnose-Signale nur bei harten Daten.
 
 **Plattform-Brücken** (DM, `system.ai`, Context-Pack, `sendTo`) sind auf **`dev`** — Rest in [TODO § 3.2–3.3](TODO.md#admin-react) (Cutover, `diskSelector`).
