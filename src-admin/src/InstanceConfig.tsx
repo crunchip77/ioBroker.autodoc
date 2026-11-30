@@ -1,5 +1,5 @@
 import type React from 'react';
-import { Box, Link, Stack, Tab, Tabs, Typography } from '@mui/material';
+import { Box, FormControlLabel, Link, Stack, Switch, Tab, Tabs, Typography } from '@mui/material';
 import { ConfigGeneric, type ConfigGenericProps, type ConfigGenericState } from '@iobroker/json-config';
 
 import AdvancedSettings from './AdvancedSettings';
@@ -14,14 +14,16 @@ import HtmlStyling from './HtmlStyling';
 import ManualDocs from './ManualDocs';
 import NotesTable from './NotesTable';
 import NotifySettings from './NotifySettings';
+import { asFlag } from './widgetForm';
 import { adminInheritSx } from './widgetChrome';
 import { widgetT } from './widgetI18n';
 
-type TabId = 'basic' | 'manual' | 'advanced' | 'layout' | 'notify' | 'ai';
+/** Tabs nach Job, nicht nach internem Modul — PLAN Doku-Modell. */
+type TabId = 'run' | 'house' | 'guest' | 'look' | 'extra';
 
 type ShellState = ConfigGenericState & { tab: TabId };
 
-const TABS: TabId[] = ['basic', 'manual', 'advanced', 'layout', 'notify', 'ai'];
+const TABS: TabId[] = ['run', 'house', 'guest', 'look', 'extra'];
 
 const README_JSON = 'https://github.com/crunchip77/ioBroker.autodoc/blob/main/README.md#json-cookbook-snippets';
 const README_CSS = 'https://github.com/crunchip77/ioBroker.autodoc/blob/main/README.md#html-custom-css-examples';
@@ -37,8 +39,8 @@ const WIKI_SECTIONS =
 const CHILD_SCHEMA: ConfigGenericProps['schema'] = {
 	type: 'custom',
 	i18n: true,
-	url: 'custom/customComponents.19.js',
-	name: 'AutodocSet19/Components/InstanceConfig',
+	url: 'custom/customComponents.20.js',
+	name: 'AutodocSet20/Components/InstanceConfig',
 	guiApi: 2,
 	newLine: true,
 	xs: 12,
@@ -57,12 +59,12 @@ function childProps(parent: ConfigGenericProps, attr: string): ConfigGenericProp
 }
 
 /**
- * Eine React-Instanzseite: dieselben Tabs wie bisher jsonConfig, ein native-Datenobjekt.
+ * Eine React-Instanzseite: Tabs nach Job, ein native-Datenobjekt.
  */
 export default class InstanceConfig extends ConfigGeneric<ConfigGenericProps, ShellState> {
 	constructor(props: ConfigGenericProps) {
 		super(props);
-		this.state = { ...this.state, tab: 'basic' };
+		this.state = { ...this.state, tab: 'run' };
 	}
 
 	t(key: string): string {
@@ -103,18 +105,19 @@ export default class InstanceConfig extends ConfigGeneric<ConfigGenericProps, Sh
 		);
 	}
 
-	panelBasic(disabled: boolean): React.JSX.Element {
+	panelRun(disabled: boolean): React.JSX.Element {
 		void disabled;
 		return (
 			<Stack spacing={2}>
 				{this.wrap('_basicSettings', BasicSettings)}
 				{this.wrap('_generateStatus', GenerateStatus)}
 				{this.wrap('_forumCard', ForumCard)}
+				{this.wrap('_advancedSettings', AdvancedSettings)}
 			</Stack>
 		);
 	}
 
-	panelManual(): React.JSX.Element {
+	panelHouse(): React.JSX.Element {
 		return (
 			<Stack spacing={2}>
 				{this.wrap('_manualDocs', ManualDocs)}
@@ -124,6 +127,36 @@ export default class InstanceConfig extends ConfigGeneric<ConfigGenericProps, Sh
 				{this.wrap('adapterNotes', NotesTable)}
 				{this.header('notes_key_room')}
 				{this.wrap('roomNotes', NotesTable)}
+			</Stack>
+		);
+	}
+
+	panelGuest(disabled: boolean): React.JSX.Element {
+		const showScripts = asFlag(
+			ConfigGeneric.getValue(this.props.data, 'onboardingGuestShowScriptNames'),
+			false,
+		);
+		return (
+			<Stack spacing={2}>
+				<Typography variant="body2">{this.t('inst_guest_intro')}</Typography>
+				<FormControlLabel
+					control={
+						<Switch
+							checked={showScripts}
+							disabled={disabled}
+							onChange={event => {
+								void this.onChange('onboardingGuestShowScriptNames', event.target.checked);
+							}}
+						/>
+					}
+					label={this.t('man_guest_scripts')}
+				/>
+				<Typography
+					variant="caption"
+					color="text.secondary"
+				>
+					{this.t('man_guest_scripts_help')}
+				</Typography>
 				{this.header('inst_hide_onboarding')}
 				<Typography variant="body2">{this.t('inst_hide_onboarding_help')}</Typography>
 				{this.wrap('onboardingHideRooms', NotesTable)}
@@ -132,17 +165,16 @@ export default class InstanceConfig extends ConfigGeneric<ConfigGenericProps, Sh
 				<Typography variant="body2">{this.t('inst_hide_user_help')}</Typography>
 				{this.wrap('userHideRooms', NotesTable)}
 				{this.wrap('userHideAdapters', NotesTable)}
+				{this.header('inst_chapters_onboarding')}
+				{this.wrap('onboardingChapterOrderJson', ChapterLayout)}
 			</Stack>
 		);
 	}
 
-	panelAdvanced(): React.JSX.Element {
-		return this.wrap('_advancedSettings', AdvancedSettings);
-	}
-
-	panelLayout(): React.JSX.Element {
+	panelLook(): React.JSX.Element {
 		return (
 			<Stack spacing={2}>
+				<Typography variant="body2">{this.t('inst_look_intro')}</Typography>
 				{this.wrap('_htmlAppearance', HtmlAppearance)}
 				{this.header('inst_styling')}
 				{this.wrap('_htmlStyling', HtmlStyling)}
@@ -153,8 +185,6 @@ export default class InstanceConfig extends ConfigGeneric<ConfigGenericProps, Sh
 				{this.wrap('adminChapterOrderJson', ChapterLayout)}
 				{this.header('inst_chapters_user')}
 				{this.wrap('userChapterOrderJson', ChapterLayout)}
-				{this.header('inst_chapters_onboarding')}
-				{this.wrap('onboardingChapterOrderJson', ChapterLayout)}
 				{this.header('inst_custom_sections')}
 				{this.docLink(WIKI_SECTIONS, 'inst_link_wiki_sections')}
 				{this.wrap('customDocSectionsJson', CustomDocSections)}
@@ -162,16 +192,20 @@ export default class InstanceConfig extends ConfigGeneric<ConfigGenericProps, Sh
 		);
 	}
 
-	panelNotify(): React.JSX.Element {
-		return this.wrap('_notifySettings', NotifySettings);
-	}
-
-	panelAi(): React.JSX.Element {
-		return this.wrap('_aiSettings', AiSettings);
+	panelExtra(): React.JSX.Element {
+		return (
+			<Stack spacing={2}>
+				<Typography variant="body2">{this.t('inst_extra_intro')}</Typography>
+				{this.wrap('_notifySettings', NotifySettings)}
+				{this.wrap('_aiSettings', AiSettings)}
+			</Stack>
+		);
 	}
 
 	renderItem(_error: string, disabled: boolean): React.JSX.Element {
-		const tab = this.state.tab;
+		const guestOn = asFlag(ConfigGeneric.getValue(this.props.data, 'onboardingHtmlEnabled'), true);
+		const tabs = guestOn ? TABS : TABS.filter(id => id !== 'guest');
+		const tab = this.state.tab === 'guest' && !guestOn ? 'run' : this.state.tab;
 		return (
 			<Stack
 				spacing={1}
@@ -183,7 +217,7 @@ export default class InstanceConfig extends ConfigGeneric<ConfigGenericProps, Sh
 					variant="scrollable"
 					scrollButtons="auto"
 				>
-					{TABS.map(id => (
+					{tabs.map(id => (
 						<Tab
 							key={id}
 							value={id}
@@ -193,12 +227,11 @@ export default class InstanceConfig extends ConfigGeneric<ConfigGenericProps, Sh
 					))}
 				</Tabs>
 				<Box sx={{ pt: 1, minWidth: 0 }}>
-					{tab === 'basic' ? this.panelBasic(disabled) : null}
-					{tab === 'manual' ? this.panelManual() : null}
-					{tab === 'advanced' ? this.panelAdvanced() : null}
-					{tab === 'layout' ? this.panelLayout() : null}
-					{tab === 'notify' ? this.panelNotify() : null}
-					{tab === 'ai' ? this.panelAi() : null}
+					{tab === 'run' ? this.panelRun(disabled) : null}
+					{tab === 'house' ? this.panelHouse() : null}
+					{tab === 'guest' && guestOn ? this.panelGuest(disabled) : null}
+					{tab === 'look' ? this.panelLook() : null}
+					{tab === 'extra' ? this.panelExtra() : null}
 				</Box>
 			</Stack>
 		);

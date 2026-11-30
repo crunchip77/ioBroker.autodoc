@@ -4,6 +4,8 @@
 
 **Nicht** bei jedem Patch-Release automatisch neue PNGs erwarten: Solange Tabs und **sichtbare** Feldreihenfolge zum bestehenden Screenshot passen, genügt oft eine **angepasste Bildunterschrift** (AutoDoc-Version aus **`package.json`**, Datum).
 
+**2026-11-30:** Instanz-Tabs heißen **Erzeugen / Hauswissen / Gäste / Darstellung / Extra**. Bestehende PNGs zeigen noch die alten Namen — Bildunterschriften + Wiki-Liste gelten; **neu aufnehmen**, sobald die Shots irreführen.
+
 **Neu aufnehmen oder gezielt ersetzen**, wenn:
 
 - sich **Tab-Namen**, große **Blöcke** oder **Defaults** im Admin merklich ändern und die alten Bilder **irreführen**;

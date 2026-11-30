@@ -203,6 +203,7 @@
     "onboardingHideRooms": [],
     "onboardingHideAdapters": [],
     "onboardingGuestShowScriptNames": false,
+    "onboardingHtmlEnabled": true,
     "userHideRooms": [],
     "userHideAdapters": [],
     "targetSystem": "ioBroker",

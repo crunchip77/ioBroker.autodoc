@@ -2,11 +2,13 @@
 
 ## Vision
 
-AutoDoc macht aus einer ioBroker-Installation automatisch eine **lesbare, aktuelle Dokumentation** — ohne Dauerpflege. Drei Sprachen, eine Datenbasis:
+AutoDoc macht aus einer Installation automatisch eine **lesbare, aktuelle Dokumentation** — ohne Dauerpflege. **Eine** Wissensbasis, **drei Sichten** (nicht drei Adapter):
 
-- **Admin** — technische Tiefe (warum passiert X, wenn Y)
-- **User / Familie** — Alltag, kein JSON
-- **Onboarding / Gäste** — Bedienung des Hauses, null Technik
+- **Admin** — Archiv: Zusammenhänge, Ausfall, Neueinrichtung, Inventar
+- **Familie** — dieselben Fakten alltagstauglich, falls der Admin weg ist
+- **Gäste** — nur Bedienung; hier wird **weggelassen** (Hide-Listen)
+
+Die Doku geht **über ioBroker hinaus**: Strom, Netz, physische Bedienung, Absicht. Der Scan liefert den digitalen Teil; Instanz-Notizen, Object-Reiter, Custom-Abschnitte, Mermaid ergänzen den Rest.
 
 AutoDoc ist **periodisches Systemgedächtnis** (HTML + kompaktes JSON). Admin-Assistent und MCP sind **Gespräch und Aktion**. Kein zweites Chat, kein eigener MCP-Adapter.
 
@@ -81,6 +83,30 @@ Produkt-Roadmap lebt in **TODO/PLAN**, nicht als GitHub-Issue-Kopie.
 | Device Manager / type-detector | ✅ Best Effort: Kanal-`role` + `@iobroker/type-detector`; `common.custom.autodoc` extra |
 | `common.custom.autodoc` | ✅ Objekt-Reiter jsonCustom; native-Notizen Fallback |
 | Backup / KI-B | ⬜ zurückgestellt |
+
+---
+
+<a id="doku-modell-ui-2026-11-30"></a>
+
+## Festlegung — Doku-Modell und Instanz-UI (2026-11-30)
+
+Kein Rückschritt: Hauswissen (Notizen, Notfall, Routinen, Adapter/Raum, Mermaid) bleibt vollständig. Nicht auf 1–2 Felder kürzen.
+
+**Sichten:** Admin = Vollständigkeit; Familie = Lesbarkeit derselben Fakten; Gäste = Zurückhalten. Hide-Listen und Gäste-Kapitel nur, wenn Gäste-HTML **an** ist (Default an = bestehendes Verhalten).
+
+**Instanz-Tabs nach Job** (nicht nach internem Modul):
+
+| Tab | Inhalt |
+| --- | --- |
+| **Erzeugen** | Generate, Links, Sprache, Wann, Forum-Karte, Scan-Filter/URL/PDF |
+| **Hauswissen** | *Meine Dokumentation* unverändert (ohne Ausblenden) |
+| **Gäste** | Hide-Räume/Adapter, Skriptnamen, Onboarding-Kapitel — nur sichtbar wenn Gäste an |
+| **Darstellung** | Theme, Kapitel Admin/Familie, CSS, Custom-Abschnitte |
+| **Extra** | Benachrichtigung + KI |
+
+Profil-Dropdown steuert **nicht** mehr „welche HTML existiert“. HTML-Dateien: Admin und Familie immer; Gäste optional.
+
+Reihenfolge: [TODO § 3.5](TODO.md#instanz-ui-jobs).
 
 ---
 

@@ -17,11 +17,13 @@ Install via [npm **`iobroker.autodoc`**](https://www.npmjs.com/package/iobroker.
 
 ## Admin tabs (what to configure first)
 
-1. **Basic settings** — project name, documentation language, markdown profile preference, timers and triggers (“Generate …”).  
-2. **Manual documentation (“My documentation”)** — human text for households and guests (`guestHelpNote`, playbook, troubleshooting quick lines). Optional **Mermaid** diagrams: see field help there (embedded SVG vs. browser/CDN fallback).  
-3. **Advanced** — optional **Filesystem export path**, optional **PDF after each run** (needs **`puppeteer`**), **`documentation.exportHashes`** (summarised below); large exports always under **`/files/`** (see Admin hint).  
-4. **HTML export & extra sections** — themes, chapter visibility/order, custom sections; the intro text on that tab also points to **PDF** settings (they live under **Advanced**).  
-5. **Notifications** / **AI** — optional; opt-in only.
+1. **Generate** — project name, documentation language, Markdown focus (not “which HTML”), guest-HTML switch, timers, scan limits, QR base URL, optional PDF.  
+2. **Home knowledge** — house playbook (`guestHelpNote`, notes, troubleshooting lines, optional Mermaid). Hide lists are **not** here.  
+3. **Guests** — only if guest HTML is on: withhold rooms/adapters, guest chapters.  
+4. **Appearance** — theme, Admin/family chapters, custom Markdown; PDF stays on **Generate**.  
+5. **Extra** — optional notifications and System AI.
+
+PNGs below may still show the previous tab names until reshot ([`SCREENSHOTS.md`](assets/SCREENSHOTS.md)).
 
 ### Figures
 

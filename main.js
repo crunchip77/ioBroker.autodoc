@@ -25,6 +25,7 @@ const { buildSendToHelpReply } = require('./lib/sendToHelp');
 const { normalizeMessageUser, groupsAllowObjectWrite } = require('./lib/sendToSenderAcl');
 const { buildGenerationStatus } = require('./lib/generationStatus');
 const { localizeCompareSummary } = require('./lib/docChangeFormat');
+const { htmlProfileIds, isOnboardingHtmlEnabled } = require('./lib/htmlProfiles');
 
 /** Large exports live under adapter /files only; `documentation.*` body states use placeholders (see below). */
 const DOCS_STATE_METADATA_PLACEHOLDER =
@@ -802,8 +803,7 @@ class Autodoc extends utils.Adapter {
 			const jsonFilename = `autodoc-${timestamp}.json`;
 			await this.writeFileAsync(basePath, jsonFilename, json);
 
-			// Save all three HTML profiles (timestamped)
-			const profiles = ['admin', 'user', 'onboarding'];
+			const profiles = htmlProfileIds(this.config);
 			for (const profile of profiles) {
 				const content = htmlAll[profile];
 				if (content) {
@@ -818,7 +818,15 @@ class Autodoc extends utils.Adapter {
 			await this.writeFileAsync(basePath, 'autodoc-latest.json', json);
 			await this.writeFileAsync(basePath, 'autodoc-admin.html', htmlAll.admin);
 			await this.writeFileAsync(basePath, 'autodoc-user.html', htmlAll.user);
-			await this.writeFileAsync(basePath, 'autodoc-onboarding.html', htmlAll.onboarding);
+			if (isOnboardingHtmlEnabled(this.config) && htmlAll.onboarding) {
+				await this.writeFileAsync(basePath, 'autodoc-onboarding.html', htmlAll.onboarding);
+			} else {
+				try {
+					await this.delFileAsync(basePath, 'autodoc-onboarding.html');
+				} catch {
+					// Datei war schon weg
+				}
+			}
 			// Keep autodoc-latest.html pointing to the admin profile for backward compat
 			await this.writeFileAsync(basePath, 'autodoc-latest.html', htmlAll.admin);
 
@@ -839,7 +847,10 @@ class Autodoc extends utils.Adapter {
 			await this.setStateAsync('info.htmlUrlAdmin', { val: `${baseUrl}${filePath('admin')}`, ack: true });
 			await this.setStateAsync('info.htmlUrlUser', { val: `${baseUrl}${filePath('user')}`, ack: true });
 			await this.setStateAsync('info.htmlUrlOnboarding', {
-				val: `${baseUrl}${filePath('onboarding')}`,
+				val:
+					isOnboardingHtmlEnabled(this.config) && htmlAll.onboarding
+						? `${baseUrl}${filePath('onboarding')}`
+						: '',
 				ack: true,
 			});
 			// Legacy state: keep pointing to admin
@@ -950,7 +961,7 @@ class Autodoc extends utils.Adapter {
 
 		try {
 			await fs.promises.mkdir(exportPath, { recursive: true });
-			const profiles = ['admin', 'user', 'onboarding'];
+			const profiles = htmlProfileIds(this.config);
 			for (const profile of profiles) {
 				const content = htmlAll[profile];
 				if (!content) {
@@ -1112,10 +1123,11 @@ class Autodoc extends utils.Adapter {
 			this.log.info(`Documentation generation (${trigger}): 2/5 — building document model…`);
 			const baseUrl = await this.buildBaseUrl();
 			const profileFilePath = profile => `/files/${this.namespace}.files/autodoc-${profile}.html`;
+			const guestOn = isOnboardingHtmlEnabled(this.config);
 			const publicDocUrls = {
 				admin: baseUrl ? `${baseUrl}${profileFilePath('admin')}` : '',
 				user: baseUrl ? `${baseUrl}${profileFilePath('user')}` : '',
-				onboarding: baseUrl ? `${baseUrl}${profileFilePath('onboarding')}` : '',
+				onboarding: guestOn && baseUrl ? `${baseUrl}${profileFilePath('onboarding')}` : '',
 			};
 			const docModel = await this.documentModel.buildDocumentModel(rawData, trigger, { publicDocUrls });
 

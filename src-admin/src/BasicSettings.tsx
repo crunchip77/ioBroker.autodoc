@@ -28,6 +28,36 @@ export default class BasicSettings extends ConfigGeneric<ConfigGenericProps, Con
 		return widgetT(this.props.oContext, key);
 	}
 
+	/** Gäste-HTML aus: Markdown-Fokus darf nicht auf Onboarding stehen bleiben. */
+	swGuestHtml(disabled: boolean): React.JSX.Element {
+		return (
+			<Stack spacing={0.25}>
+				<FormControlLabel
+					control={
+						<Switch
+							checked={asFlag(ConfigGeneric.getValue(this.props.data, 'onboardingHtmlEnabled'), true)}
+							disabled={disabled}
+							onChange={event => {
+								const on = event.target.checked;
+								void this.onChange('onboardingHtmlEnabled', on);
+								if (!on && ConfigGeneric.getValue(this.props.data, 'profile') === 'onboarding') {
+									void this.onChange('profile', 'admin');
+								}
+							}}
+						/>
+					}
+					label={this.t('bas_guest_html')}
+				/>
+				<Typography
+					variant="caption"
+					color="text.secondary"
+				>
+					{this.t('bas_guest_html_help')}
+				</Typography>
+			</Stack>
+		);
+	}
+
 	sw(attr: string, labelKey: string, helpKey: string, disabled: boolean, defaultOn: boolean): React.JSX.Element {
 		return (
 			<Stack spacing={0.25}>
@@ -61,7 +91,10 @@ export default class BasicSettings extends ConfigGeneric<ConfigGenericProps, Con
 		fallback: string,
 	): React.JSX.Element {
 		const raw = ConfigGeneric.getValue(this.props.data, attr);
-		const value = typeof raw === 'string' && raw ? raw : fallback;
+		let value = typeof raw === 'string' && raw ? raw : fallback;
+		if (!options.some(opt => opt.value === value)) {
+			value = fallback;
+		}
 		return (
 			<FormControl
 				size="small"
@@ -91,6 +124,14 @@ export default class BasicSettings extends ConfigGeneric<ConfigGenericProps, Con
 
 	renderItem(_error: string, disabled: boolean): React.JSX.Element {
 		const hours = asNum(ConfigGeneric.getValue(this.props.data, 'autoGenerateInterval'), 0);
+		const guestOn = asFlag(ConfigGeneric.getValue(this.props.data, 'onboardingHtmlEnabled'), true);
+		const profileOpts = [
+			{ value: 'admin', labelKey: 'bas_profile_admin' },
+			{ value: 'user', labelKey: 'bas_profile_user' },
+		];
+		if (guestOn) {
+			profileOpts.push({ value: 'onboarding', labelKey: 'bas_profile_onboarding' });
+		}
 		return (
 			<Stack
 				spacing={2}
@@ -111,17 +152,7 @@ export default class BasicSettings extends ConfigGeneric<ConfigGenericProps, Con
 						direction="row"
 						sx={{ flexWrap: 'wrap', gap: 1.5 }}
 					>
-						{this.sel(
-							'profile',
-							'bas_profile',
-							disabled,
-							[
-								{ value: 'admin', labelKey: 'bas_profile_admin' },
-								{ value: 'user', labelKey: 'bas_profile_user' },
-								{ value: 'onboarding', labelKey: 'bas_profile_onboarding' },
-							],
-							'admin',
-						)}
+						{this.sel('profile', 'bas_profile', disabled, profileOpts, 'admin')}
 						{this.sel(
 							'language',
 							'bas_language',
@@ -148,6 +179,7 @@ export default class BasicSettings extends ConfigGeneric<ConfigGenericProps, Con
 					>
 						{this.t('bas_docs_lang')}
 					</Link>
+					{this.swGuestHtml(disabled)}
 				</Stack>
 				<Stack
 					spacing={1.5}

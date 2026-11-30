@@ -45,14 +45,14 @@ Die **sieben** dokumentierten Hauptthemen im **Schnellzugriff** unten (**vier** 
 
 <h2 id="wiki-admin-doc-lang">Kurz vom Haupt-README (Betrieb)</h2>
 
-- **Dokumentationssprache** (Grundeinstellungen): steuert Überschriften und feste Texte in **allen HTML-Profilen** und im Markdown; auch die **Kurzzeilen** für Inventarvergleich („changes since last run“) und für **Changelog**-Karten beim erneuten Erzeugen — ältere gespeicherte Changelog-Zeilen erscheinen in der **aktuellen** Export-Sprache. Details: gleicher GitHub-Sprung wie unter **„Schnellzugriff“** → *Dokumentationssprache & Deltas*.
-- **Erweitert → Ausblenden „Änderungen seit letztem Lauf“** (`hideAdminDeltaSinceLastRun`): blendet nur die **gelbe Delta-Box** in der **Admin**-HTML-Systemübersicht und den passenden Block im **Admin**-Markdown aus; **Changelog-Kapitel**, User und Onboarding bleiben unverändert.
+- **Dokumentationssprache** (Tab **Erzeugen**): steuert Überschriften und feste Texte in **allen HTML-Profilen** und im Markdown; auch die **Kurzzeilen** für Inventarvergleich („changes since last run“) und für **Changelog**-Karten beim erneuten Erzeugen — ältere gespeicherte Changelog-Zeilen erscheinen in der **aktuellen** Export-Sprache. Details: gleicher GitHub-Sprung wie unter **„Schnellzugriff“** → *Dokumentationssprache & Deltas*.
+- **Erzeugen → Ausblenden „Änderungen seit letztem Lauf“** (`hideAdminDeltaSinceLastRun`): blendet nur die **gelbe Delta-Box** in der **Admin**-HTML-Systemübersicht und den passenden Block im **Admin**-Markdown aus; **Changelog-Kapitel**, Familie- und Gäste-HTML bleiben unverändert.
 - **User/Familie**: bei **echten** Inventaränderungen seit dem letzten Schnappschuss (nicht beim ersten Lauf) erscheint ein kurzer **Alltagssatz** unter dem Titelblock — **Onboarding** nicht.
 - **Basis-URL / QR / „Link kopieren“**: dieselbe Einstellung wie der Browser-Zugang zum Admin, **ohne** Slash am Ende; nach Änderung **Dokumentation erzeugen**. Ausführlich: **„Schnellzugriff“** → *Öffentliche Basis-URL / QR*.
 
 <h3 id="wiki-admin-pdf-export">PDF-Export (Puppeteer)</h3>
 
-- **PDF**: optional **`puppeteer`** im **Adapterverzeichnis**; Schalter unter **Erweitert** oder Datenpunkt **`action.exportPdf`**. Siehe **„Schnellzugriff“** → *PDF-Export (Puppeteer)*.
+- **PDF**: optional **`puppeteer`** im **Adapterverzeichnis**; Schalter unter **Erzeugen** oder Datenpunkt **`action.exportPdf`**. Siehe **„Schnellzugriff“** → *PDF-Export (Puppeteer)*.
 - **Dateisystem-Export / Docker**: Host-Ordner einbinden und im Adapter den **Container-Pfad** eintragen — Kurzhinweis auch in der Feldhilfe.
 - **Große Bilder / Redis:** Große Bilder oder Binärdateien **nicht** als **State-Werte** in der **Objektdatenbank** ablegen — bei Backend **Redis** treiben große Blobs den RAM hoch. Lieber **externe URLs** oder kleine **SVG**. AutoDoc legt Volltext ohnehin nur unter **`/files/`** ab; **`documentation.markdown` / `.html` / `.json`** sind **kurze Platzhalter** (kein Ersatz für Medienspeicher) — siehe [PLAN.md — Medien (MVP)](../../PLAN.md#architektur-medien-mvp).
 
@@ -60,12 +60,13 @@ Die **sieben** dokumentierten Hauptthemen im **Schnellzugriff** unten (**vier** 
 
 <h2 id="wiki-overview-registerkarten">Registerkarten — was gehört wohin?</h2>
 
-1. **Grundeinstellungen** — **Projektname** und **Dokumentationssprache** (alle Exporte); welches **Markdown-Profil** standardmäßig erzeugt wird; **wann** neu generiert wird (Start, Zeitplan, Adapteränderungen).
-2. **Meine Dokumentation** — **Leser-Texte** für Familie und Gäste (Notizen, Abläufe, Playbook); optionale **Notfall-Kurzzeilen**; optional **Mermaid** und **Auto-Host-Topologie**; Filter „was ausblenden“ für User vs. Onboarding.
-3. **Erweitert** — **Basis-URL** für QR/Links; Grenzen (z. B. nur aktivierte Instanzen); **Export nach Dateisystem**; optional **PDF**; **Doku-Setup-Score**; Hinweis: volle Exporte liegen unter **`/files`**, States nur Platzhalter.
-4. **HTML-Export & Zusatzkapitel** — **Erscheinungsbild** (Theme, Logo); **Kapitelreihenfolge und Ausblenden** je Profil (**JSON**); **eigene Markdown-Kapitel** (`customDocSectionsJson`); optional **Schriftart** (`htmlFontStack`) und **zusätzliches CSS** (`htmlExtraCss`, nur exportiertes HTML) — Beispiele und Selektoren: **„Schnellzugriff“** → *HTML — Schrift & CSS*; PDF-Schalter unter **Erweitert**.
-5. **Benachrichtigungen** — optional Nachricht nach erfolgreicher Generierung (abhängig vom Messaging-Adapter).
-6. **KI-Dokumentation** — nur relevant, wenn ein **Anbieter aktiv** ist; sonst bleiben die Felder ohne KI-Wirkung.
+1. **Erzeugen** — **Projektname** und **Dokumentationssprache**; **Markdown-Fokus** (nicht „welche HTML“); **Gäste-HTML** an/aus (Default an); **wann** neu generiert wird; Scan-Grenzen; **Basis-URL** / QR; optional **PDF**.
+2. **Hauswissen** — Playbook jenseits von ioBroker (Notizen, Abläufe, Mermaid, Notfall-Kurzzeilen). Ausblenden-Listen gehören **nicht** hierher.
+3. **Gäste** — nur wenn Gäste-HTML an: was Gäste (und optional Familie) nicht sehen; Gäste-Kapitel. Admin-HTML bleibt das volle Archiv.
+4. **Darstellung** — Theme, Kapitel Admin/Familie, eigene Markdown-Blöcke, Schrift/CSS. Gäste-Kapitel im Tab Gäste. PDF unter **Erzeugen**.
+5. **Extra** — optionale Benachrichtigung und **Aus \| System-KI**. Beides ist für die Doku nicht Pflicht.
+
+Screenshots darunter können noch die **alten** Tab-Namen zeigen, bis sie neu aufgenommen sind ([`SCREENSHOTS.md`](assets/SCREENSHOTS.md)).
 
 Nach inhaltlichen Änderungen: **Dokumentation generieren** (Button oder Datenpunkt **`action.generate`**) auslösen oder den eingestellten Timer abwarten.
 
@@ -191,14 +192,14 @@ Nach inhaltlichen Änderungen: **Dokumentation generieren** (Button oder Datenpu
 - Dokumentationssprache: **DE**.
 - Nach Änderungen mindestens einmal **Dokumentation erzeugen**.
 
-### Schritt 2 — Gäste & Familie (Tab „Meine Dokumentation“)
+### Schritt 2 — Gäste & Familie (Tab **Hauswissen**; Ausblenden unter **Gäste**)
 
 - **`guestHelpNote`**: Stichworte (**Notfallkontakt**, **Sicherungen**, **Gäste-WLAN getrennt vom Hauptnetz** — nur das, was ihr wirklich so dokumentieren wollt).
 - Optional **Kurzzeilen** WLAN/Strom/Wasser.
 - **`ownerPlaybookNote`**: wenige Stichpunkte aus dem Alltag (z. B. **Warmwasser** erst nach …).
 - Felder dürfen **leer** bleiben — ohne eure Texte füllt sich nichts von alleine.
 
-<h3 id="wiki-step3-qr-base-url">Schritt 3 — QR &amp; Link (Tab Erweitert)</h3>
+<h3 id="wiki-step3-qr-base-url">Schritt 3 — QR &amp; Link (Tab Erzeugen)</h3>
 
 **Basis-URL** = genau die Adresse, mit der **ihr** den Admin im Browser öffnet (**https://…** oder **http://host:8081**), **ohne** Schrägstrich am Ende. Danach wieder **Dokumentation erzeugen**. Test zuerst im **Heim-WLAN**, nicht öffentlich exponieren. Ausführlicher: **„Schnellzugriff“** oben → *Öffentliche Basis-URL / QR*.
 
@@ -220,7 +221,7 @@ Im Feld: gültiges **JSON-Array** mit Objekten `title`, `body`, optional `profil
 
 Maximal **12** Einträge; sehr lange Texte werden beim Erzeugen gekürzt.
 
-<h3 id="wiki-step5-mermaid">Schritt 5 — Optional Mermaid (Tab „Meine Dokumentation“)</h3>
+<h3 id="wiki-step5-mermaid">Schritt 5 — Optional Mermaid (Tab Hauswissen)</h3>
 
 Zuerst die Checkbox **Mermaid-Diagramm in die Dokumentation aufnehmen** einschalten, dann Platzhalter überschreiben. **Copy-Paste-Diagramme:** **„Schnellzugriff“** → *Mermaid-Kochbuch*.
 

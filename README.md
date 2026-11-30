@@ -17,13 +17,13 @@ Automatically generates structured documentation (HTML, Markdown, JSON) for your
 
 ## What it does
 
-One run scans adapters, hosts, rooms, functions, scripts, aliases, userdata, and related metadata, then writes **three profiles**:
+One knowledge base, three views. A run scans adapters, hosts, rooms, functions, scripts, aliases, userdata — and you add what ioBroker cannot see (power, network, intent).
 
 | Profile | Audience | Focus |
 | --- | --- | --- |
-| **Admin** | Operators | Instances, hosts, resources, scripts, maintenance hints, diagnosis |
-| **User** | Household | Rooms, devices, automations in plain language |
-| **Onboarding** | Guests | Welcome, capabilities, QR / link to the latest HTML |
+| **Admin** | Operators | Full archive: instances, hosts, scripts, maintenance, diagnosis |
+| **User / family** | Household | Same house, readable language |
+| **Onboarding / guests** | Visitors | Welcome, QR / latest HTML; **opt-in** (default on). Hide lists apply here |
 
 Files land under `/files/autodoc.<instance>/` (latest HTML plus rotated `.md` / `.html` / `.json`). Optional notifications and **opt-in AI** (Admin **System → AI**) can enrich the text.
 
@@ -50,15 +50,25 @@ No other adapters are required. Optional: a **web** adapter to open generated fi
 
 ## Configuration
 
-Configure the instance in **ioBroker Admin** (basics, manual notes, advanced, notifications, AI). Generation: manual, on startup, on a timer, or after adapter changes (debounced).
+Configure the instance in **ioBroker Admin** by job:
 
-Optional **why**-line: **Objects** → object → **AutoDoc** tab (jsonCustom) — one short sentence. Instance **room / adapter notes** under *My documentation* remain the fallback if the object has no tab note. Userdata and aliases show that note in the HTML tables.
+| Tab | Job |
+| --- | --- |
+| **Generate** | Language, when to run, Markdown focus, guest-HTML switch, filters, QR base URL, optional PDF |
+| **Home knowledge** | House playbook (beyond ioBroker), notes, Mermaid — not the hide lists |
+| **Guests** | Only if guest HTML is on: withhold rooms/adapters, guest chapters |
+| **Appearance** | Theme, Admin/family chapters, extra Markdown |
+| **Extra** | Optional notifications and System AI |
+
+Generation: button, startup, timer, or after adapter changes (debounced).
+
+Optional **why**-line: **Objects** → object → **AutoDoc** tab (jsonCustom) — one short sentence. Instance **room / adapter notes** under *Home knowledge* remain the fallback if the object has no tab note. Userdata and aliases show that note in the HTML tables.
 
 ### Documentation instance overview
 
-**Documentation language** (Basic settings) sets headings and fixed wording in **all HTML profiles** and in Markdown. Inventory-comparison and **changelog** summary lines use that language on each regenerate — older stored changelog rows are shown in the **current** export language.
+**Documentation language** (Generate tab) sets headings and fixed wording in **all HTML profiles** and in Markdown. Inventory-comparison and **changelog** summary lines use that language on each regenerate — older stored changelog rows are shown in the **current** export language.
 
-**Advanced → What to include & limits → Hide “changes since last run”** removes only the yellow delta box in **Admin** HTML/Markdown. Changelog, User, and Onboarding are unchanged. The **User / Family** profile adds a short everyday sentence when at least one inventory change was found (skipped on the first run). **Onboarding** has no such notice.
+**Generate → What to include & limits → Hide “changes since last run”** removes only the yellow delta box in **Admin** HTML/Markdown. Changelog, family, and guest HTML are unchanged. The **family** profile adds a short everyday sentence when at least one inventory change was found (skipped on the first run). **Guests** have no such notice.
 
 | State | Role |
 | --- | --- |
@@ -234,7 +244,7 @@ h2 { border-bottom-color: var(--link); }
 - **Mermaid:** removed auto host topology (`autoMermaidHostGraph`). Manual diagram is **opt-in** (`enableManualMermaid`); existing instances that already have diagram text keep it until they turn the option off. `io-package.json` no longer defaults the flag to `false` (that would wipe diagrams on Git/npm upgrade).
 - **Context-Pack:** each generate writes compact `autodoc-context.json` under `/files/` (inventory, delta, rooms, forum card, maintenance gaps). Full model stays `autodoc-latest.json`.
 - **`sendTo`:** `help` (English command list for assistants), `getContextPack`, `getExportMeta`, `getRoomBrief`, `generateNow`, `getStatus`, `getForumCard`. `generateNow` needs group **object.write** when the controller sets `obj.user`. js-controller minimum **≥ 7.2.5**. `common.supportedMessages.help` is for js-controller 8 agents; 7.2.5 ignores the flag.
-- **Admin React:** one instance page (`InstanceConfig` tabs) behind jsonConfig (`adminUI.config` stays `json`). Chapter order/visibility is a list (drag or arrows), still stored as the same JSON strings. Needs **Admin 8**. `generateNow` / forum card / script-KI cancel use `sendTo` on this instance.
+- **Admin React:** instance tabs by job (Generate / home knowledge / guests / appearance / extra). Guest HTML is a switch (default on); when off, that file is not written and the Guests tab is hidden. The profile dropdown is **Markdown focus** only (Admin/Family HTML always). jsonConfig shell, Admin 8, same native keys.
 - **system.ai:** instance AI is **Off** or **System-KI** (`aiCredentialType: system`) via `@iobroker/ai-core`. Provider, model and key come only from Admin → System → AI. Leftover instance `aiProvider` / `aiModel` are ignored (no silent inherit). Optional instance timeout only (batch generate).
 - **Script KI:** opt-in summaries prefer **comments / `common.desc`**; full `common.source` only when that intent is thin. Blockly/Rules: name only.
 - **Devices:** room cards use Device Manager / type-detector kinds (`rgb`, `blind`, …) when present; otherwise ChannelDetector on the channel. Enum membership is unchanged.
