@@ -79,6 +79,7 @@ Produkt-Roadmap lebt in **TODO/PLAN**, nicht als GitHub-Issue-Kopie.
 | `sendTo` Lesen (`getContextPack` / Meta / Raum) | ✅ |
 | `sendTo` `generateNow` Absender | ✅ User nur wenn Controller ihn setzt (`object.write`) |
 | React-Instanz (Cutover) | 🟡 `InstanceConfig`-Tabs; jsonConfig-Hülle; `adminUI.config` weiter `json` (Admin kennt kein `react`) |
+| Instanz-UI nach Jobs, Setup-Score, Scan-Sätze, optionale KI-Notizen | ✅ geprüfter Stand **`e52cae1`** — bereit für `main` (kein npm) |
 | `system.ai` | ✅ nur **Aus \| System-KI**; Keys/Anbieter/**Modell** in Admin → System → KI. Kein stilles Erben. |
 | Device Manager / type-detector | ✅ Best Effort: Kanal-`role` + `@iobroker/type-detector`; `common.custom.autodoc` extra |
 | `common.custom.autodoc` | ✅ Objekt-Reiter jsonCustom; native-Notizen Fallback |
@@ -90,16 +91,16 @@ Produkt-Roadmap lebt in **TODO/PLAN**, nicht als GitHub-Issue-Kopie.
 
 ## Festlegung — Doku-Modell und Instanz-UI (2026-11-30)
 
-Kein Rückschritt: Hauswissen (Notizen, Notfall, Routinen, Adapter/Raum, Mermaid) bleibt vollständig. Nicht auf 1–2 Felder kürzen.
+Kein Rückschritt: Hauswissen (Notizen, Notfall, Routinen, Adapter/Raum, Mermaid) bleibt vollständig. Nicht auf 1–2 Felder kürzen. **Standardweg:** einmal Generate — HTML ist ohne ausgefülltes Hauswissen lesbar. Extra-Texte und System-KI-Vorschläge (`suggestHouseNotes`) sind opt-in.
 
-**Sichten:** Admin = Vollständigkeit; Familie = Lesbarkeit derselben Fakten; Gäste = Zurückhalten. Hide-Listen und Gäste-Kapitel nur, wenn Gäste-HTML **an** ist (Default an = bestehendes Verhalten).
+**Sichten:** Admin = Vollständigkeit; Familie = Lesbarkeit derselben Fakten (Scan-Sätze ohne Pflichtnotizen); Gäste = Zurückhalten. Hide-Listen und Gäste-Kapitel nur, wenn Gäste-HTML **an** ist (Default an = bestehendes Verhalten).
 
 **Instanz-Tabs nach Job** (nicht nach internem Modul):
 
 | Tab | Inhalt |
 | --- | --- |
-| **Erzeugen** | Generate, Links, Sprache, Wann, Forum-Karte, Scan-Filter/URL/PDF |
-| **Hauswissen** | Playbook, Notizen (Adapter / Raum / Funktion), Mermaid — ohne Ausblenden |
+| **Erzeugen** | Generate, HTML-Links, Sprache, Wann; Forum-Karte / Filter / PDF unter Weitere Einstellungen |
+| **Hauswissen** | Playbook, Notizen (Adapter / Raum / Funktion), optionale KI-Vorschläge, Mermaid — ohne Ausblenden |
 | **Gäste** | Hide-Räume/Adapter, Skriptnamen, Onboarding-Kapitel — nur sichtbar wenn Gäste an |
 | **Darstellung** | Theme, Kapitel Admin/Familie, CSS, Custom-Abschnitte |
 | **Extra** | Benachrichtigung + KI |
@@ -202,13 +203,13 @@ Forum ([Test Adapter autodoc](https://forum.iobroker.net/topic/84267/test-adapte
 
 - Automatisierungs-Semantik über Skripte hinaus (Szenen, Node-RED, …) — **Best Effort** + Transparenz. Admin-Kapitel **Automatisierung im Überblick** ✅ 0.9.48; Familie nennt die Regel-Engine-Adapter, nicht die Flows.
 - Kuratierte „Warum“-Ebene: Objekt-Reiter AutoDoc (Paket 8) ✅; native-Notizen bleiben.
-- Leere Räume / Notizen ohne Treffer und Instanz-`alive`/`connected` (nur wenn der State da ist) ✅ auf `dev`.
-- Gäste: ein Satz bei **≥ 5** Inventar-Deltas ✅ auf `dev`.
-- Setup-Punktzahl nur manuelle Felder; Scan/Tiefe ohne Mittelwert; KI nicht in der Note ✅ auf `dev`.
-- Erstlauf: Erzeugen + Links; Forum/PDF eingeklappt. Familie-Sätze aus dem Scan. KI-Notizen nur Vorschlag zum Übernehmen ✅ auf `dev`.
+- Leere Räume / Notizen ohne Treffer und Instanz-`alive`/`connected` (nur wenn der State da ist) ✅.
+- Gäste: ein Satz bei **≥ 5** Inventar-Deltas ✅.
+- Setup-Punktzahl nur manuelle Felder; Scan/Tiefe ohne Mittelwert; KI nicht in der Note ✅.
+- Erstlauf: Erzeugen + Links; Forum/PDF eingeklappt. Familie-Sätze aus dem Scan. KI-Notizen nur Vorschlag zum Übernehmen ✅.
 - Weitere Diagnose-Signale nur bei harten Daten.
 
-**Plattform-Brücken** (DM, `system.ai`, Context-Pack, `sendTo`) sind auf **`dev`** — Rest in [TODO § 3.2–3.3](TODO.md#admin-react) (Cutover, `diskSelector`).
+**Plattform-Brücken** (DM, `system.ai`, Context-Pack, `sendTo`) sind der **geprüfte Stand** — `main`/npm extra. Rest in [TODO § 3.2–3.3](TODO.md#admin-react) (Cutover, `diskSelector`).
 
 ---
 

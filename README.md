@@ -29,7 +29,8 @@ Files land under `/files/autodoc.<instance>/` (latest HTML plus rotated `.md` / 
 
 - Standalone HTML per profile (search, dark mode, responsive layout)
 - Markdown + JSON export with configurable rotation
-- Maintenance hints (documentation score for open checklist items; disabled instances listed as inventory, not penalized)
+- Maintenance hints (setup score from texts/base URL only; scan listed separately; disabled instances as inventory, not penalized)
+- Family HTML describes rooms from the scan without typed notes; extra house text is optional
 - Admin UI: **EN / DE / FR** complete; other locales use English until translated ([CONTRIBUTING](CONTRIBUTING.md#admin-ui-translations-i18n)). Generated wording follows **Documentation language**
 - Optional AI via Admin **System → AI** — strict opt-in (Off unless you choose System-KI)
 
@@ -54,8 +55,8 @@ Configure the instance in **ioBroker Admin** by job:
 
 | Tab | Job |
 | --- | --- |
-| **Generate** | Language, when to run, Markdown focus, guest-HTML switch, filters, QR base URL, optional PDF |
-| **Home knowledge** | House playbook (beyond ioBroker), notes, Mermaid — not the hide lists |
+| **Generate** | Language, when to run, Markdown focus, guest-HTML switch, HTML links after a run. Forum card, filters, QR base URL, PDF under **More settings** |
+| **Home knowledge** | Optional playbook and notes (beyond ioBroker), Mermaid. System-KI can draft short lines to apply — not the hide lists |
 | **Guests** | Only if guest HTML is on: withhold rooms/adapters, guest chapters |
 | **Appearance** | Theme, Admin/family chapters, extra Markdown |
 | **Extra** | Optional notifications and System AI |
@@ -90,7 +91,9 @@ Optional **why**-line: **Objects** → object → **AutoDoc** tab (jsonCustom) �
 | `getRoomBrief` | optional payload `Wohnzimmer` or `{ room: 'Wohnzimmer' }` → `{ result, query, items }` |
 | `getForumCard` | **string** (forum plaintext; jsonConfig) |
 | `generateNow` | `{ result: 'ok' }` or `{ result: 'error', error: 'forbidden' }` if `obj.user` is set and that user lacks group **object.write**. No `user` (older controller / script / adapter) → same as before |
-| `getStatus` | `{ text, lastGeneration, nextGeneration, lastTrigger, running }` (`text` is the old one-line string) |
+| `getStatus` | `{ text, lastGeneration, nextGeneration, lastTrigger, running, htmlUrlAdmin, htmlUrlUser, htmlUrlOnboarding }` (`text` is the old one-line string) |
+| `getPickNames` | `{ result, rooms, functions, adapters }` for Admin type-ahead |
+| `suggestHouseNotes` | `{ result, suggestions }` drafts from System-KI + last context pack; does not save. `{ result: 'error', error: 'ai_off' \| 'no_pack' \| 'empty' \| 'failed' }` |
 | `help` | `{ help, commands: [{ command, write }] }` for assistants (js-controller 8 reads `supportedMessages.help`; 7.2.5 still answers the command) |
 | `cancelScriptSourceAi` | as before |
 
@@ -241,9 +244,11 @@ h2 { border-bottom-color: var(--link); }
 
 ### **WORK IN PROGRESS**
 
+Next **`main`** cut after npm **0.9.48** (Git `e52cae1` on `dev`). Registry version stays **0.9.48** until a separate release.
+
 - **Mermaid:** removed auto host topology (`autoMermaidHostGraph`). Manual diagram is **opt-in** (`enableManualMermaid`); existing instances that already have diagram text keep it until they turn the option off. `io-package.json` no longer defaults the flag to `false` (that would wipe diagrams on Git/npm upgrade).
 - **Context-Pack:** each generate writes compact `autodoc-context.json` under `/files/` (inventory, delta, rooms, forum card, maintenance gaps). Full model stays `autodoc-latest.json`.
-- **`sendTo`:** `help` (English command list for assistants), `getContextPack`, `getExportMeta`, `getRoomBrief`, `generateNow`, `getStatus`, `getForumCard`, `getPickNames`. `generateNow` needs group **object.write** when the controller sets `obj.user`. js-controller minimum **≥ 7.2.5**. `common.supportedMessages.help` is for js-controller 8 agents; 7.2.5 ignores the flag.
+- **`sendTo`:** `help` (English command list for assistants), `getContextPack`, `getExportMeta`, `getRoomBrief`, `generateNow`, `getStatus`, `getForumCard`, `getPickNames`, `suggestHouseNotes`. `generateNow` needs group **object.write** when the controller sets `obj.user`. js-controller minimum **≥ 7.2.5**. `common.supportedMessages.help` is for js-controller 8 agents; 7.2.5 ignores the flag.
 - **Admin React:** instance tabs by job (Generate / home knowledge / guests / appearance / extra). Guest HTML is a switch (default on); when off, that file is not written and the Guests tab is hidden. The profile dropdown is **Markdown focus** only (Admin/Family HTML always). jsonConfig shell, Admin 8, same native keys.
 - **Home knowledge:** optional **function notes** (`enum.functions`, same table as room/adapter). No hide-by-function. Room/function/adapter names type-ahead via `sendTo getPickNames` (free text still allowed).
 - **system.ai:** instance AI is **Off** or **System-KI** (`aiCredentialType: system`) via `@iobroker/ai-core`. Provider, model and key come only from Admin → System → AI. Leftover instance `aiProvider` / `aiModel` are ignored (no silent inherit). Optional instance timeout only (batch generate).

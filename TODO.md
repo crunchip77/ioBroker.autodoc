@@ -2,7 +2,7 @@
 
 Arbeitsliste: **offen oben**, Erledigtes nur als Kurzüberblick. **Warum** und Architektur: [PLAN.md](PLAN.md). **Nutzer-Changelog:** [README.md](README.md). **Release/Checker-Details:** [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Stand **2026-11-30**, Version **`0.9.48`** (npm). Produktstand inkl. Plattform-Scheibe auf **`dev`**. **`main`** / npm = extra Schritt ([CONTRIBUTING](CONTRIBUTING.md#maintainer-checklist-release-order)).
+Stand **2026-11-30**, npm weiter **`0.9.48`**. Geprüfter Produktstand **`e52cae1`** (Instanz-UI 1–9, Setup-Score, Scan-Sätze, optional KI-Notizen) — **bereit für `main`** (Fast-forward nach grüner CI). Merge und **`npm run release`** bleiben getrennte Schritte.
 
 | Datei | Rolle |
 | ----- | ----- |
@@ -38,9 +38,10 @@ Stand **2026-11-30**, Version **`0.9.48`** (npm). Produktstand inkl. Plattform-S
 | **`pull_request_target`** | ✅ Workflow `pull_request` | [#66](https://github.com/crunchip77/ioBroker.autodoc/issues/66) |
 | **Bot-PR Auto-Merge Dependabot** | ✅ gemerged | [PR #75](https://github.com/crunchip77/ioBroker.autodoc/pull/75) |
 | **Dependabot** mermaid-cli 11.17.1 | ✅ gemerged | [PR #83](https://github.com/crunchip77/ioBroker.autodoc/pull/83) |
-| **Plattform** 1–8 | ✅ auf `dev` | [§ 3.1](#plattform-2026-11), [PLAN](PLAN.md#plattform-ki-mcp-2026-11) |
+| **`main`-Merge** | ⬜ bereit (`e52cae1`, Fast-forward nach grüner CI) | nicht npm |
+| **Plattform** 1–8 | ✅ geprüfter Stand | [§ 3.1](#plattform-2026-11), [PLAN](PLAN.md#plattform-ki-mcp-2026-11) |
 | **React-Instanz** | 🟡 Tabs live; Cutover wartet auf Admin-`react` | [§ 3.2](#admin-react) |
-| **Instanz-UI nach Jobs** | ✅ 1–6 auf `dev` | [§ 3.5](#instanz-ui-jobs), [PLAN](PLAN.md#doku-modell-ui-2026-11-30) |
+| **Instanz-UI nach Jobs** | ✅ 1–9 | [§ 3.5](#instanz-ui-jobs), [PLAN](PLAN.md#doku-modell-ui-2026-11-30) |
 | **js-controller 8 / Min. 7.2.5** | 🟡 Min. gesetzt; `help` da; Rest 8.x | [§ 3.3](#js-controller-8) |
 | **CI `@iobroker/testing`** | ✅ **6.3.4** auf `dev` und `main` | [§ 3.4](#iobroker-testing-ci) |
 | **Backup / KI-Skript B** | ⬜ bewusst später | [§ 4](#zurueckgestellt) |
@@ -93,7 +94,7 @@ Vollständige Reihenfolge: [CONTRIBUTING — Maintainer checklist](CONTRIBUTING.
 
 ## 3. Plattform und Rest
 
-**3.1** (Pakete 1–8) ist auf **`dev`**. Offen nur Cutover / Controller-8-Felder. Begründung: [PLAN — Plattform](PLAN.md#plattform-ki-mcp-2026-11). **Nicht bauen:** eigener MCP-Server, zweites Chat-UI.
+**3.1** (Pakete 1–8) ist der **geprüfte Stand** für `main`. Offen nur Cutover / Controller-8-Felder. Begründung: [PLAN — Plattform](PLAN.md#plattform-ki-mcp-2026-11). **Nicht bauen:** eigener MCP-Server, zweites Chat-UI.
 
 <a id="plattform-2026-11"></a>
 
@@ -228,4 +229,5 @@ Einzelne Checkbox-Historie liegt im **Git** und im **README-Changelog**. Hier nu
 | Phase B Doku-UX, Delta-UX, Automatisierung im Überblick | ✅ **0.9.48** |
 | npm + GitHub Releases + Provenance | ✅ **0.9.48** |
 | Checker-Runde **#60** (E4052, E6034, CI Node 26) | ✅ geschlossen |
-| Plattform 2026-11 (Context-Pack, `sendTo`, React-Tabs, `system.ai`, Geräte, Objekt-Notiz) | ✅ auf `dev` |
+| Plattform 2026-11 (Context-Pack, `sendTo`, React-Tabs, `system.ai`, Geräte, Objekt-Notiz) | ✅ |
+| Instanz-UI nach Jobs, Setup-Score, Scan-Sätze, `suggestHouseNotes` | ✅ geprüfter Stand **`e52cae1`** |
