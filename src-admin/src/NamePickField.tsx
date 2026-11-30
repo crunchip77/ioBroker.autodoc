@@ -44,7 +44,6 @@ export default function NamePickField(props: Props): React.JSX.Element {
 		<Autocomplete
 			freeSolo
 			autoHighlight
-			openOnFocus={false}
 			disabled={disabled}
 			options={options}
 			filterOptions={startFilter}

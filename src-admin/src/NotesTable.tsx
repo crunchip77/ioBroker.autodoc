@@ -13,17 +13,15 @@ import { widgetAddSx, widgetPanelSx, widgetRowSx } from './widgetChrome';
 import { widgetT } from './widgetI18n';
 
 const { modeFromAttr, parseRows, emptyRow, sanitizeRows } = notes;
-const { namesFromEnumRows, adapterNamesFromInstanceRows } = pickNames;
+const { namesFromEnumRows, adapterNamesFromInstanceRows, viewToRows } = pickNames;
 
 type NotesState = ConfigGenericState & { draft: string; picks: string[] };
 
 type ViewSocket = {
-	getObjectView?: (
-		design: string,
-		search: string,
-		params: { startkey: string; endkey: string },
-	) => Promise<{ rows?: unknown[] }>;
-	getObjectViewSystem?: (type: string, start: string, end: string) => Promise<{ rows?: unknown[] }>;
+	/** Admin: (type, start, end) → Map id→Objekt, nicht Couch-rows. */
+	getObjectViewSystem?: (type: string, start: string, end: string) => Promise<unknown>;
+	/** Veraltet: (start, end, type). */
+	getObjectView?: (start: string, end: string, type: string) => Promise<unknown>;
 };
 
 /**
@@ -75,15 +73,11 @@ export default class NotesTable extends ConfigGeneric<ConfigGenericProps, NotesS
 			return [];
 		}
 		try {
-			if (typeof sock.getObjectView === 'function') {
-				const result = await sock.getObjectView('system', type, { startkey: start, endkey: end });
-				const rows = result && result.rows;
-				return Array.isArray(rows) ? rows : [];
-			}
 			if (typeof sock.getObjectViewSystem === 'function') {
-				const result = await sock.getObjectViewSystem(type, start, end);
-				const rows = result && result.rows;
-				return Array.isArray(rows) ? rows : [];
+				return viewToRows(await sock.getObjectViewSystem(type, start, end));
+			}
+			if (typeof sock.getObjectView === 'function') {
+				return viewToRows(await sock.getObjectView(start, end, type));
 			}
 		} catch {
 			return [];

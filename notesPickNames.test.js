@@ -28,4 +28,12 @@ describe('notesPickNames', () => {
 		];
 		expect(adapterNamesFromInstanceRows(rows)).to.deep.equal(['hue', 'telegram']);
 	});
+
+	it('liest Admin-Socket-Map (id→Objekt) wie getObjectViewSystem', () => {
+		const map = {
+			'system.adapter.shelly.0': { common: { name: 'shelly' } },
+			'system.adapter.javascript.0': { common: { name: 'javascript' } },
+		};
+		expect(adapterNamesFromInstanceRows(map)).to.deep.equal(['javascript', 'shelly']);
+	});
 });
