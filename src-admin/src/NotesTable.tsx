@@ -1,18 +1,30 @@
 import type React from 'react';
-import { Box, Button, Chip, IconButton, Stack, TextField, Typography } from '@mui/material';
+import { Box, Button, Chip, IconButton, Stack, Typography } from '@mui/material';
 import Add from '@mui/icons-material/Add';
 import Delete from '@mui/icons-material/Delete';
 import { ConfigGeneric, type ConfigGenericProps, type ConfigGenericState } from '@iobroker/json-config';
 
 import notes from '../../lib/notesTableState.js';
+import pickNames from '../../lib/notesPickNames.js';
 import troubleshoot from '../../lib/troubleshootLines.js';
+import NamePickField from './NamePickField';
 import NativeTextField from './NativeTextField';
 import { widgetAddSx, widgetPanelSx, widgetRowSx } from './widgetChrome';
 import { widgetT } from './widgetI18n';
 
 const { modeFromAttr, parseRows, emptyRow, sanitizeRows } = notes;
+const { namesFromEnumRows, adapterNamesFromInstanceRows } = pickNames;
 
-type NotesState = ConfigGenericState & { draft: string };
+type NotesState = ConfigGenericState & { draft: string; picks: string[] };
+
+type ViewSocket = {
+	getObjectView?: (
+		design: string,
+		search: string,
+		params: { startkey: string; endkey: string },
+	) => Promise<{ rows?: unknown[] }>;
+	getObjectViewSystem?: (type: string, start: string, end: string) => Promise<{ rows?: unknown[] }>;
+};
 
 /**
  * jsonConfig-Custom: Notizen als Karten, Ausblenden als Chips.
@@ -21,11 +33,12 @@ type NotesState = ConfigGenericState & { draft: string };
 export default class NotesTable extends ConfigGeneric<ConfigGenericProps, NotesState> {
 	constructor(props: ConfigGenericProps) {
 		super(props);
-		this.state = { ...this.state, draft: '' };
+		this.state = { ...this.state, draft: '', picks: [] };
 	}
 
 	async componentDidMount(): Promise<void> {
 		await super.componentDidMount();
+		void this.loadPicks();
 		// Alte WLAN/Strom-Felder einmal in die Liste übernehmen, sonst löscht „+“ sie.
 		if (this.mode().keyField !== 'title') {
 			return;
@@ -43,6 +56,61 @@ export default class NotesTable extends ConfigGeneric<ConfigGenericProps, NotesS
 		return widgetT(this.props.oContext, key);
 	}
 
+	docLang(): string {
+		const raw = ConfigGeneric.getValue(this.props.data, 'language');
+		return typeof raw === 'string' && raw ? raw : 'en';
+	}
+
+	socket(): ViewSocket | null {
+		const sock = this.props.oContext.socket as unknown as ViewSocket | undefined;
+		if (!sock) {
+			return null;
+		}
+		return sock;
+	}
+
+	async fetchView(type: string, start: string, end: string): Promise<unknown[]> {
+		const sock = this.socket();
+		if (!sock) {
+			return [];
+		}
+		try {
+			if (typeof sock.getObjectView === 'function') {
+				const result = await sock.getObjectView('system', type, { startkey: start, endkey: end });
+				const rows = result && result.rows;
+				return Array.isArray(rows) ? rows : [];
+			}
+			if (typeof sock.getObjectViewSystem === 'function') {
+				const result = await sock.getObjectViewSystem(type, start, end);
+				const rows = result && result.rows;
+				return Array.isArray(rows) ? rows : [];
+			}
+		} catch {
+			return [];
+		}
+		return [];
+	}
+
+	async loadPicks(): Promise<void> {
+		const field = this.mode().keyField;
+		if (field === 'title') {
+			return;
+		}
+		const lang = this.docLang();
+		let list: string[] = [];
+		if (field === 'adapter') {
+			const rows = await this.fetchView('instance', 'system.adapter.', 'system.adapter.\u9999');
+			list = adapterNamesFromInstanceRows(rows);
+		} else if (field === 'function') {
+			const rows = await this.fetchView('enum', 'enum.functions.', 'enum.functions.\u9999');
+			list = namesFromEnumRows(rows, lang, 'enum.functions');
+		} else {
+			const rows = await this.fetchView('enum', 'enum.rooms.', 'enum.rooms.\u9999');
+			list = namesFromEnumRows(rows, lang, 'enum.rooms');
+		}
+		this.setState({ picks: list });
+	}
+
 	mode(): ReturnType<typeof modeFromAttr> {
 		return modeFromAttr(this.props.attr);
 	}
@@ -55,9 +123,23 @@ export default class NotesTable extends ConfigGeneric<ConfigGenericProps, NotesS
 		void this.onChange(this.props.attr, sanitizeRows(next, this.mode()));
 	}
 
-	addChip(): void {
+	keyLabel(): string {
+		const field = this.mode().keyField;
+		if (field === 'adapter') {
+			return this.t('notes_key_adapter');
+		}
+		if (field === 'title') {
+			return this.t('notes_key_title');
+		}
+		if (field === 'function') {
+			return this.t('notes_key_function');
+		}
+		return this.t('notes_key_room');
+	}
+
+	addChip(name?: string): void {
 		const mode = this.mode();
-		const value = this.state.draft.trim();
+		const value = (name != null ? name : this.state.draft).trim();
 		if (!value) {
 			return;
 		}
@@ -76,7 +158,8 @@ export default class NotesTable extends ConfigGeneric<ConfigGenericProps, NotesS
 		const mode = this.mode();
 		const rows = this.rows();
 		const keys = rows.map(row => (row[mode.keyField] || '').trim()).filter(Boolean);
-		const placeholder = mode.keyField === 'adapter' ? this.t('notes_key_adapter') : this.t('notes_key_room');
+		const used = new Set(keys.map(k => k.toLowerCase()));
+		const options = this.state.picks.filter(n => !used.has(n.toLowerCase()));
 
 		return (
 			<Stack
@@ -88,6 +171,12 @@ export default class NotesTable extends ConfigGeneric<ConfigGenericProps, NotesS
 					color="text.secondary"
 				>
 					{this.t(mode.hintKey)}
+				</Typography>
+				<Typography
+					variant="caption"
+					color="text.secondary"
+				>
+					{this.t('notes_typeahead')}
 				</Typography>
 				<Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, alignItems: 'center' }}>
 					{keys.map(name => (
@@ -103,18 +192,14 @@ export default class NotesTable extends ConfigGeneric<ConfigGenericProps, NotesS
 							}
 						/>
 					))}
-					<TextField
-						size="small"
+					<NamePickField
 						disabled={disabled || rows.length >= this.mode().maxRows}
-						placeholder={placeholder}
+						placeholder={this.keyLabel()}
+						options={options}
 						value={this.state.draft}
-						onChange={event => this.setState({ draft: event.target.value })}
-						onKeyDown={event => {
-							if (event.key === 'Enter') {
-								event.preventDefault();
-								this.addChip();
-							}
-						}}
+						onValueChange={next => this.setState({ draft: next })}
+						onEnter={() => this.addChip()}
+						onPick={next => this.addChip(next)}
 						sx={{ minWidth: 160, flex: '1 1 160px' }}
 					/>
 				</Box>
@@ -126,14 +211,8 @@ export default class NotesTable extends ConfigGeneric<ConfigGenericProps, NotesS
 		const mode = this.mode();
 		const rows = this.rows();
 		const canAdd = !disabled && rows.length < mode.maxRows;
-		const keyLabel =
-			mode.keyField === 'adapter'
-				? this.t('notes_key_adapter')
-				: mode.keyField === 'title'
-					? this.t('notes_key_title')
-					: mode.keyField === 'function'
-						? this.t('notes_key_function')
-						: this.t('notes_key_room');
+		const keyLabel = this.keyLabel();
+		const usePick = mode.keyField !== 'title';
 
 		return (
 			<Stack
@@ -146,6 +225,14 @@ export default class NotesTable extends ConfigGeneric<ConfigGenericProps, NotesS
 				>
 					{this.t(mode.hintKey)}
 				</Typography>
+				{usePick ? (
+					<Typography
+						variant="caption"
+						color="text.secondary"
+					>
+						{this.t('notes_typeahead')}
+					</Typography>
+				) : null}
 				{rows.length === 0 ? (
 					<Typography
 						variant="body2"
@@ -161,20 +248,35 @@ export default class NotesTable extends ConfigGeneric<ConfigGenericProps, NotesS
 						spacing={1}
 						sx={widgetRowSx}
 					>
-						<NativeTextField
-							size="small"
-							variant="filled"
-							hiddenLabel
-							placeholder={keyLabel}
-							disabled={disabled}
-							value={row[mode.keyField] || ''}
-							onValueChange={value => {
-								const next = rows.slice();
-								next[index] = { ...row, [mode.keyField]: value };
-								this.write(next);
-							}}
-							sx={{ flex: '0 0 28%', minWidth: 140 }}
-						/>
+						{usePick ? (
+							<NamePickField
+								placeholder={keyLabel}
+								disabled={disabled}
+								options={this.state.picks}
+								value={row[mode.keyField] || ''}
+								onValueChange={value => {
+									const next = rows.slice();
+									next[index] = { ...row, [mode.keyField]: value };
+									this.write(next);
+								}}
+								sx={{ flex: '0 0 28%', minWidth: 140 }}
+							/>
+						) : (
+							<NativeTextField
+								size="small"
+								variant="filled"
+								hiddenLabel
+								placeholder={keyLabel}
+								disabled={disabled}
+								value={row[mode.keyField] || ''}
+								onValueChange={value => {
+									const next = rows.slice();
+									next[index] = { ...row, [mode.keyField]: value };
+									this.write(next);
+								}}
+								sx={{ flex: '0 0 28%', minWidth: 140 }}
+							/>
+						)}
 						<NativeTextField
 							size="small"
 							variant="filled"

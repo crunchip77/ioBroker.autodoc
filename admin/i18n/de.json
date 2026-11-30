@@ -537,5 +537,6 @@
   "inst_look_intro": "Aussehen der HTML und welche Kapitel Admin und Familie bekommen. Gäste-Kapitel liegen im Tab Gäste.",
   "inst_extra_intro": "Benachrichtigung und optionale KI. Beides ist für die Doku nicht Pflicht.",
   "notes_hint_function": "Notiz pro Funktion (exakter Name aus enum.functions, z. B. Heizung). Steht an der Gruppe in Admin-, Familie- und Gäste-HTML.",
-  "notes_key_function": "Funktion"
+  "notes_key_function": "Funktion",
+  "notes_typeahead": "Erste Buchstaben tippen — passende Namen erscheinen. Freitext bleibt möglich."
 }

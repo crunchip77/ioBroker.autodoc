@@ -273,5 +273,6 @@
 	"inst_look_intro": "How the HTML looks and which chapters Admin and family get. Guest chapter order is on the Guests tab.",
 	"inst_extra_intro": "Notifications and optional AI. Neither is required for documentation.",
 	"notes_hint_function": "One note per function (exact enum.functions name, e.g. heating). Shown with that group in Admin, family, and guest HTML.",
-	"notes_key_function": "Function"
+	"notes_key_function": "Function",
+	"notes_typeahead": "Type the first letters — matching names appear. You can still enter a name by hand."
 }

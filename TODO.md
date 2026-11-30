@@ -40,7 +40,7 @@ Stand **2026-11-30**, Version **`0.9.48`** (npm). Produktstand inkl. Plattform-S
 | **Dependabot** mermaid-cli 11.17.1 | ✅ gemerged | [PR #83](https://github.com/crunchip77/ioBroker.autodoc/pull/83) |
 | **Plattform** 1–8 | ✅ auf `dev` | [§ 3.1](#plattform-2026-11), [PLAN](PLAN.md#plattform-ki-mcp-2026-11) |
 | **React-Instanz** | 🟡 Tabs live; Cutover wartet auf Admin-`react` | [§ 3.2](#admin-react) |
-| **Instanz-UI nach Jobs** | ✅ 1–4 auf `dev`; 5 Funktions-Notizen lokal | [§ 3.5](#instanz-ui-jobs), [PLAN](PLAN.md#doku-modell-ui-2026-11-30) |
+| **Instanz-UI nach Jobs** | ✅ 1–5 auf `dev`; 6 Type-ahead lokal | [§ 3.5](#instanz-ui-jobs), [PLAN](PLAN.md#doku-modell-ui-2026-11-30) |
 | **js-controller 8 / Min. 7.2.5** | 🟡 Min. gesetzt; `help` da; Rest 8.x | [§ 3.3](#js-controller-8) |
 | **CI `@iobroker/testing`** | ✅ **6.3.4** auf `dev` und `main` | [§ 3.4](#iobroker-testing-ci) |
 | **Backup / KI-Skript B** | ⬜ bewusst später | [§ 4](#zurueckgestellt) |
@@ -139,7 +139,8 @@ jsonConfig bleibt bis Cutover die laufende UI. [PLAN](PLAN.md#admin-ui-react-zie
 - [x] **2 — Gäste opt-in:** Flag (Default **an**). Tab und Hide-UI nur wenn an. Generate schreibt Onboarding-HTML nur dann.
 - [x] **3 — Profil-Dropdown:** Markdown-Fokus (nicht „welche HTML“). Gäste-Option nur wenn Gäste-HTML an.
 - [x] **4 — Texte:** Tab-Labels und Intros an die Jobs; README/Wiki kurz. Screenshots folgen später.
-- [x] **5 — Funktions-Notizen:** Tabelle analog Raum/Adapter in Hauswissen; kein Ausblenden nach Funktion. Commit wartet auf **ja**.
+- [x] **5 — Funktions-Notizen:** Tabelle analog Raum/Adapter in Hauswissen; kein Ausblenden nach Funktion.
+- [x] **6 — Type-ahead:** Raum/Funktion/Adapter-Namen aus Enums/Instanzen (wie Generate); Gäste-Hide-Chips (Räume/Adapter) gleich. Kein Funktions-Hide. Commit wartet auf **ja**.
 
 <a id="js-controller-8"></a>
 

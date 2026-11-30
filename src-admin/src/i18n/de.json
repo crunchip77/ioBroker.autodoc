@@ -67,6 +67,7 @@
 	"notes_add": "Zeile hinzufügen",
 	"notes_remove": "Zeile entfernen",
 	"notes_empty": "Noch keine Notizen — unten eine Zeile anlegen.",
+	"notes_typeahead": "Erste Buchstaben tippen — passende Namen erscheinen. Freitext bleibt möglich.",
 	"style_hint": "Optional. Leere Felder lassen Theme und Schrift der HTML-Doku unverändert. CSS gilt nur für die exportierten Seiten, nicht für diese Admin-Ansicht.",
 	"style_preview_title": "Vorschau der Schrift",
 	"style_preview_body": "Beispiel: Wohnzimmer · 21,5 °C · Licht an",
