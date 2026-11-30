@@ -37,8 +37,8 @@ const WIKI_SECTIONS =
 const CHILD_SCHEMA: ConfigGenericProps['schema'] = {
 	type: 'custom',
 	i18n: true,
-	url: 'custom/customComponents.18.js',
-	name: 'AutodocSet18/Components/InstanceConfig',
+	url: 'custom/customComponents.19.js',
+	name: 'AutodocSet19/Components/InstanceConfig',
 	guiApi: 2,
 	newLine: true,
 	xs: 12,

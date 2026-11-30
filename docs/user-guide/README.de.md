@@ -155,13 +155,13 @@ Nach inhaltlichen Änderungen: **Dokumentation generieren** (Button oder Datenpu
 
 *Echte Admin-Oberfläche — Tab **KI-Dokumentation**, langer Scroll; **zwei Screenshots von oben nach unten** (Demo). Die **Datenschutz-** und **Hardware-Hinweise** im UI sind Bestandteil des Adapters — Cloud‑Anbieter nur nutzen, wenn das für euch passt.*
 
-**1/2 —** Anbieter & Modell, **Ollama-Basis-URL**, Anfrage‑Timeout.
+**1/2 —** Zugang **Aus | System-KI** (Admin → System → KI); optionales Timeout.
 
 ![KI-Dokumentation — Screenshot (1/2)](assets/screen-ki-dokumentation-admin.png)
 
 *Aufnahme: AutoDoc **0.9.43**, ioBroker Admin **≥ 7.6.20** (Stand **2026-05**).*
 
-**2/2 —** **KI-Kontexthinweise** (nur für die Anfrage); **Temperatur**; Opt-in **„KI erklärt JavaScript-Skripte“**.
+**2/2 —** **KI-Kontexthinweise** (nur für die Anfrage); Opt-in **„KI erklärt JavaScript-Skripte“**.
 
 ![KI-Dokumentation — Screenshot (2/2)](assets/screen-ki-dokumentation-admin-2.png)
 

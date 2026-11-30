@@ -146,33 +146,6 @@ export default class AiSettings extends ConfigGeneric<ConfigGenericProps, AiStat
 								void this.onChange('aiOwnerHints', value);
 							}}
 						/>
-						<Stack
-							direction="row"
-							sx={{ flexWrap: 'wrap', gap: 1.5 }}
-						>
-							<NativeTextField
-								size="small"
-								label={this.t('ai_temp_user')}
-								helperText={this.t('ai_temp_user_help')}
-								disabled={disabled}
-								value={asText(ConfigGeneric.getValue(this.props.data, 'aiTemperatureUser'))}
-								onValueChange={value => {
-									void this.onChange('aiTemperatureUser', value);
-								}}
-								sx={{ flex: '1 1 200px' }}
-							/>
-							<NativeTextField
-								size="small"
-								label={this.t('ai_temp_onb')}
-								helperText={this.t('ai_temp_onb_help')}
-								disabled={disabled}
-								value={asText(ConfigGeneric.getValue(this.props.data, 'aiTemperatureOnboarding'))}
-								onValueChange={value => {
-									void this.onChange('aiTemperatureOnboarding', value);
-								}}
-								sx={{ flex: '1 1 200px' }}
-							/>
-						</Stack>
 					</Stack>
 				) : null}
 				{on ? (
