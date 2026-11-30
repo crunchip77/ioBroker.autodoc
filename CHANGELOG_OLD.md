@@ -2,7 +2,11 @@
 
 Histories for versions **no longer** in the **7-version** window shared by `common.news` in `io-package.json` and the main [`README.md`](README.md#changelog) changelog (Adapter Checker / **ioBroker.repositories**).
 
-The following **`###`** blocks were archived from **`README.md`** when **0.9.45** (or earlier) shipped so the main changelog lists **only** the same semver headings as **`common.news`**.
+The following **`###`** blocks were archived from **`README.md`** when they left the **7-version** window so the main changelog lists **only** the same semver headings as **`common.news`**.
+
+### 0.9.42 (2026-05-13)
+
+- **npm / process:** Patch **0.9.42** — **no functional change** vs **0.9.38** (previous tarball on npm before **0.9.42**); `package.json` / `io-package.json` / README **`Version:`** aligned for npm publish only (release-script housekeeping).
 
 ### 0.9.38 (2026-05-12)
 
@@ -178,6 +182,7 @@ The following **`###`** blocks were archived from **`README.md`** when **0.9.45*
 ### Earlier releases
 
 Changes for **0.9.4** and older: see **`git log`** and this file’s history in Git, or archived tags.
+
 ## 0.9.37 (2026-05-10)
 
 - **Tooling:** `runPdfExport` initializes the PDF digest map with a typed empty collection so **`npm run check`** (TypeScript) passes; no change to PDF export behavior.

@@ -4,7 +4,7 @@
 
 Automatically generates structured documentation (HTML, Markdown, JSON) for your ioBroker installation — on demand, on a schedule, or when the system changes.
 
-**Version:** 0.9.48 · [Repository](https://github.com/crunchip77/ioBroker.autodoc) · [Issues](https://github.com/crunchip77/ioBroker.autodoc/issues) · ![Test and Release](https://github.com/crunchip77/ioBroker.autodoc/workflows/Test%20and%20Release/badge.svg)
+**Version:** 0.10.0 · [Repository](https://github.com/crunchip77/ioBroker.autodoc) · [Issues](https://github.com/crunchip77/ioBroker.autodoc/issues) · ![Test and Release](https://github.com/crunchip77/ioBroker.autodoc/workflows/Test%20and%20Release/badge.svg)
 
 ## Contents
 
@@ -242,9 +242,9 @@ h2 { border-bottom-color: var(--link); }
 
 **Admin `common.news`** in `io-package.json` lists only versions **published on npm** (Adapter Checker **E2004**). The detailed sections below are the **user-facing** changelog (Git-era releases plus npm); older entries are in [`CHANGELOG_OLD.md`](CHANGELOG_OLD.md).
 
-### **WORK IN PROGRESS**
+### 0.10.0 (2026-11-30)
 
-Next **`main`** cut after npm **0.9.48** (Git `e52cae1` on `dev`). Registry version stays **0.9.48** until a separate release.
+Minor after **0.9.48**: job-based Admin tabs, optional guest HTML, System-KI only, and clearer first-run / family docs.
 
 - **Mermaid:** removed auto host topology (`autoMermaidHostGraph`). Manual diagram is **opt-in** (`enableManualMermaid`); existing instances that already have diagram text keep it until they turn the option off. `io-package.json` no longer defaults the flag to `false` (that would wipe diagrams on Git/npm upgrade).
 - **Context-Pack:** each generate writes compact `autodoc-context.json` under `/files/` (inventory, delta, rooms, forum card, maintenance gaps). Full model stays `autodoc-latest.json`.
@@ -306,13 +306,7 @@ Next **`main`** cut after npm **0.9.48** (Git `e52cae1` on `dev`). Registry vers
 - **`common.news` copy:** **0.9.42** admin news now compares against **0.9.38** (last npm release before **0.9.42**).
 - **Runtime:** unchanged.
 
-### 0.9.42 (2026-05-13)
-
-- **npm / process:** Patch **0.9.42** — **no functional change** vs **0.9.38** (previous tarball on npm before **0.9.42**); `package.json` / `io-package.json` / README **`Version:`** aligned for npm publish only (release-script housekeeping).
-
 [Older changelogs can be found there](CHANGELOG_OLD.md)
-
-<!-- Maintainer: Admin staticLinks — under chapter visibility: English README `#json-cookbook-snippets`, Wiki DE `#wiki-admin-json-cookbook`. Schnellzugriff in README.de; SCREENSHOTS table for PNG drift; Sync jsonConfig/i18n if URLs change. -->
 
 ## License
 

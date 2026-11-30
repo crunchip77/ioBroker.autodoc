@@ -1,6 +1,6 @@
 {
   "name": "iobroker.autodoc",
-  "version": "0.9.48",
+  "version": "0.10.0",
   "description": "On-demand documentation for ioBroker",
   "author": {
     "name": "crunchip77",
