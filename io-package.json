@@ -200,6 +200,7 @@
     "troubleshootLines": [],
     "adapterNotes": [],
     "roomNotes": [],
+    "functionNotes": [],
     "onboardingHideRooms": [],
     "onboardingHideAdapters": [],
     "onboardingGuestShowScriptNames": false,

@@ -7,6 +7,11 @@ describe('notesTableState', () => {
 	it('modeFromAttr erkennt Notizen vs. Ausblenden nur am Feldnamen', () => {
 		expect(modeFromAttr('adapterNotes')).to.deep.include({ keyField: 'adapter', hasNote: true });
 		expect(modeFromAttr('roomNotes')).to.deep.include({ keyField: 'room', hasNote: true });
+		expect(modeFromAttr('functionNotes')).to.deep.include({
+			keyField: 'function',
+			hasNote: true,
+			hintKey: 'notes_hint_function',
+		});
 		expect(modeFromAttr('onboardingHideRooms')).to.deep.include({ keyField: 'room', hasNote: false });
 		expect(modeFromAttr('userHideAdapters')).to.deep.include({ keyField: 'adapter', hasNote: false });
 		expect(modeFromAttr('troubleshootLines')).to.deep.include({
@@ -26,6 +31,7 @@ describe('notesTableState', () => {
 
 	it('emptyRow und sanitizeRows halten die native-Form', () => {
 		const hide = modeFromAttr('userHideRooms');
+		expect(emptyRow(modeFromAttr('functionNotes'))).to.deep.equal({ function: '', note: '' });
 		expect(emptyRow(hide)).to.deep.equal({ room: '' });
 		expect(sanitizeRows([{ room: 'Küche' }], hide)).to.deep.equal([{ room: 'Küche' }]);
 		expect(parseRows([{ room: 'Küche' }, 1], hide)).to.deep.equal([{ room: 'Küche' }]);

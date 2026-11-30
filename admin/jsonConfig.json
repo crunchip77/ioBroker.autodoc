@@ -190,6 +190,21 @@
 			"xl": 12,
 			"hidden": true
 		},
+		"functionNotes": {
+			"type": "custom",
+			"i18n": true,
+			"url": "custom/customComponents.20.js",
+			"name": "AutodocSet20/Components/NotesTable",
+			"guiApi": 2,
+			"label": "Function notes",
+			"newLine": true,
+			"xs": 12,
+			"sm": 12,
+			"md": 12,
+			"lg": 12,
+			"xl": 12,
+			"hidden": true
+		},
 		"onboardingHideRooms": {
 			"type": "custom",
 			"i18n": true,

@@ -127,6 +127,8 @@ export default class InstanceConfig extends ConfigGeneric<ConfigGenericProps, Sh
 				{this.wrap('adapterNotes', NotesTable)}
 				{this.header('notes_key_room')}
 				{this.wrap('roomNotes', NotesTable)}
+				{this.header('notes_key_function')}
+				{this.wrap('functionNotes', NotesTable)}
 			</Stack>
 		);
 	}

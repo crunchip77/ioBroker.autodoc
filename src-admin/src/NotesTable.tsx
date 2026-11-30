@@ -131,7 +131,9 @@ export default class NotesTable extends ConfigGeneric<ConfigGenericProps, NotesS
 				? this.t('notes_key_adapter')
 				: mode.keyField === 'title'
 					? this.t('notes_key_title')
-					: this.t('notes_key_room');
+					: mode.keyField === 'function'
+						? this.t('notes_key_function')
+						: this.t('notes_key_room');
 
 		return (
 			<Stack

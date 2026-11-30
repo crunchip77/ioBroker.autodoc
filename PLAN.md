@@ -99,7 +99,7 @@ Kein Rückschritt: Hauswissen (Notizen, Notfall, Routinen, Adapter/Raum, Mermaid
 | Tab | Inhalt |
 | --- | --- |
 | **Erzeugen** | Generate, Links, Sprache, Wann, Forum-Karte, Scan-Filter/URL/PDF |
-| **Hauswissen** | *Meine Dokumentation* unverändert (ohne Ausblenden) |
+| **Hauswissen** | Playbook, Notizen (Adapter / Raum / Funktion), Mermaid — ohne Ausblenden |
 | **Gäste** | Hide-Räume/Adapter, Skriptnamen, Onboarding-Kapitel — nur sichtbar wenn Gäste an |
 | **Darstellung** | Theme, Kapitel Admin/Familie, CSS, Custom-Abschnitte |
 | **Extra** | Benachrichtigung + KI |
