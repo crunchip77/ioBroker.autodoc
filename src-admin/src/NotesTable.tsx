@@ -63,6 +63,11 @@ export default class NotesTable extends ConfigGeneric<ConfigGenericProps, NotesS
 	async componentDidMount(): Promise<void> {
 		await super.componentDidMount();
 		void this.loadPicks();
+		window.setTimeout(() => {
+			if (this.state.picks.length === 0) {
+				void this.loadPicks();
+			}
+		}, 2500);
 		// Alte WLAN/Strom-Felder einmal in die Liste übernehmen, sonst löscht „+“ sie.
 		if (this.mode().keyField !== 'title') {
 			return;
@@ -81,8 +86,9 @@ export default class NotesTable extends ConfigGeneric<ConfigGenericProps, NotesS
 	}
 
 	pickHint(): string {
-		if (this.state.picks.length > 0) {
-			return this.t('notes_pick_ready');
+		const n = this.state.picks.length;
+		if (n > 0) {
+			return `${String(n)} ${this.t('notes_pick_ready')}`;
 		}
 		return this.t('notes_pick_empty');
 	}
@@ -106,19 +112,28 @@ export default class NotesTable extends ConfigGeneric<ConfigGenericProps, NotesS
 			return;
 		}
 		const sock = this.socket();
-		if (!sock) {
+		if (!sock || this.props.alive === false) {
 			return;
 		}
 		try {
-			const raw = await sock.sendTo(this.instanceId(), 'getPickNames', null);
+			const raw = await Promise.race([
+				sock.sendTo(this.instanceId(), 'getPickNames', null),
+				new Promise<never>((_resolve, reject) => {
+					setTimeout(() => reject(new Error('timeout')), 12000);
+				}),
+			]);
 			const payload = pickPayload(raw);
+			const nested =
+				payload.result && typeof payload.result === 'object' && !Array.isArray(payload.result)
+					? (payload.result as Record<string, unknown>)
+					: payload;
 			let list: string[] = [];
 			if (field === 'adapter') {
-				list = asNameList(payload.adapters);
+				list = asNameList(nested.adapters);
 			} else if (field === 'function') {
-				list = asNameList(payload.functions);
+				list = asNameList(nested.functions);
 			} else {
-				list = asNameList(payload.rooms);
+				list = asNameList(nested.rooms);
 			}
 			this.setState({ picks: list });
 		} catch {

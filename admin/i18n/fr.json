@@ -538,7 +538,7 @@
   "inst_extra_intro": "Notifications et IA optionnelle. Ni l’un ni l’autre n’est obligatoire pour la doc.",
   "notes_hint_function": "Une note par fonction (nom exact enum.functions, p. ex. chauffage). Visible sur le groupe en HTML admin, famille et invités.",
   "notes_key_function": "Fonction",
-  "notes_typeahead": "Tapez les premières lettres — les noms correspondants apparaissent. Saisie libre possible.",
-  "notes_pick_ready": "Liste de noms chargée.",
+  "notes_typeahead": "Tapez les premières lettres — les noms apparaissent sous le champ. Saisie libre possible.",
+  "notes_pick_ready": "noms chargés.",
   "notes_pick_empty": "Pas encore de noms — l’instance doit tourner. Saisie libre possible."
 }

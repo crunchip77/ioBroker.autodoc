@@ -1,12 +1,8 @@
 import type React from 'react';
-import { useRef, useState } from 'react';
-import Autocomplete, { createFilterOptions } from '@mui/material/Autocomplete';
-import TextField, { type TextFieldProps } from '@mui/material/TextField';
+import { Box, Chip } from '@mui/material';
+import type { TextFieldProps } from '@mui/material/TextField';
 
-const startFilter = createFilterOptions<string>({
-	matchFrom: 'start',
-	stringify: option => option,
-});
+import NativeTextField from './NativeTextField';
 
 type Props = Omit<TextFieldProps, 'value' | 'onChange'> & {
 	value: string;
@@ -18,81 +14,67 @@ type Props = Omit<TextFieldProps, 'value' | 'onChange'> & {
 	onPick?: (value: string) => void;
 };
 
+function matchesFor(query: string, options: string[]): string[] {
+	const q = query.trim().toLowerCase();
+	if (!q) {
+		return [];
+	}
+	const start = options.filter(name => name.toLowerCase().startsWith(q));
+	if (start.length > 0) {
+		return start.slice(0, 12);
+	}
+	return options.filter(name => name.toLowerCase().includes(q)).slice(0, 12);
+}
+
 /**
  * Namensfeld mit Type-ahead.
- * Warum Autocomplete statt extra-Menü: die ersten Buchstaben filtern die ioBroker-Namen
- * (gleicher Wortlaut wie Generate). Freitext bleibt, falls die Liste fehlt oder ein Name neu ist.
- * Lokaler inputValue wie NativeTextField, sonst springt der Cursor beim jsonConfig-Clone.
+ * Warum keine Autocomplete-Dropdown: jsonConfig klont bei jedem Buchstaben das Formular,
+ * die MUI-Liste schließt dann sofort (und liegt oft hinter dem Admin-Dialog).
+ * Die Treffer liegen als Chips unter dem Feld — sichtbar, klickbar, Freitext bleibt.
  */
 export default function NamePickField(props: Props): React.JSX.Element {
 	const { value, options, onValueChange, onEnter, onPick, variant, sx, placeholder, disabled, ...rest } = props;
-	const [local, setLocal] = useState(value);
-	const prevTyped = useRef(value);
+	const matches = matchesFor(value, options);
 
-	if (value !== local && value !== prevTyped.current) {
-		setLocal(value);
-		prevTyped.current = value;
-	}
-
-	const setBoth = (next: string): void => {
-		prevTyped.current = local;
-		setLocal(next);
-		onValueChange(next);
+	const choose = (name: string): void => {
+		onValueChange(name);
+		if (onPick) {
+			onPick(name);
+		}
 	};
 
 	return (
-		<Autocomplete
-			freeSolo
-			autoHighlight
-			openOnFocus
-			disablePortal
-			disabled={disabled}
-			options={options}
-			filterOptions={startFilter}
-			inputValue={local}
-			onInputChange={(_event, next, reason) => {
-				if (reason === 'reset') {
-					return;
-				}
-				setBoth(next);
-			}}
-			onChange={(_event, next) => {
-				const name = next == null ? '' : String(next);
-				setBoth(name);
-				if (name && onPick) {
-					onPick(name);
-				}
-			}}
-			slotProps={{
-				popper: {
-					sx: { zIndex: 20000 },
-				},
-				paper: {
-					sx: {
-						bgcolor: 'background.paper',
-						backgroundImage: 'none',
-						color: 'text.primary',
-					},
-				},
-			}}
-			renderInput={params => (
-				<TextField
-					{...params}
-					{...rest}
-					placeholder={placeholder}
-					disabled={disabled}
-					variant={variant ?? 'filled'}
-					hiddenLabel
-					size="small"
-					onKeyDown={event => {
-						if (event.key === 'Enter' && onEnter) {
-							event.preventDefault();
-							onEnter();
-						}
-					}}
-				/>
-			)}
-			sx={{ color: 'inherit', ...(sx as object) }}
-		/>
+		<Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.75, minWidth: 0, ...(sx as object) }}>
+			<NativeTextField
+				{...rest}
+				placeholder={placeholder}
+				disabled={disabled}
+				variant={variant ?? 'filled'}
+				hiddenLabel
+				size="small"
+				value={value}
+				onValueChange={onValueChange}
+				onKeyDown={event => {
+					if (event.key === 'Enter' && onEnter) {
+						event.preventDefault();
+						onEnter();
+					}
+				}}
+				sx={{ width: '100%' }}
+			/>
+			{matches.length > 0 ? (
+				<Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
+					{matches.map(name => (
+						<Chip
+							key={name}
+							size="small"
+							label={name}
+							onClick={disabled ? undefined : () => choose(name)}
+							sx={{ color: 'inherit' }}
+						/>
+					))}
+				</Box>
+			) : null}
+		</Box>
 	);
 }
