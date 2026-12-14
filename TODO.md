@@ -2,7 +2,7 @@
 
 Arbeitsliste: **offen oben**, Erledigtes nur als Kurzüberblick. **Warum** und Architektur: [PLAN.md](PLAN.md). **Nutzer-Changelog:** [README.md](README.md). **Release/Checker-Details:** [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Stand **2026-11-30**, npm weiter **`0.9.48`**. Geprüfter Produktstand **`e52cae1`** (Instanz-UI 1–9, Setup-Score, Scan-Sätze, optional KI-Notizen) — **bereit für `main`** (Fast-forward nach grüner CI). Merge und **`npm run release`** bleiben getrennte Schritte.
+Stand **2026-12-14**, npm **`0.10.0`** (`main` **`f6918e1`**, Provenance via CI). Nächste Checker-Punkte (**E1144**, **W0069**) beim nächsten **dev→main** / Patch mitziehen, kein Extra-Release nur dafür.
 
 | Datei | Rolle |
 | ----- | ----- |
@@ -31,14 +31,14 @@ Stand **2026-11-30**, npm weiter **`0.9.48`**. Geprüfter Produktstand **`e52cae
 
 | Thema | Status | Wo |
 | ----- | ------ | --- |
-| **npm** `iobroker.autodoc` **0.9.48** + Provenance | ✅ | CONTRIBUTING Release-Checkliste |
+| **npm** `iobroker.autodoc` **0.10.0** + Provenance | ✅ | CONTRIBUTING Release-Checkliste |
 | **latest**-Liste (`sources-dist.json`) | ✅ Eintrag **`autodoc`** vorhanden | kein W4001-Nachbau |
 | **stable**-Liste | ⬜ zurückgestellt (zu wenige Tester) | [#74](https://github.com/crunchip77/ioBroker.autodoc/issues/74) — **nicht** manuell schließen |
-| **Checker-Bot** | 🟡 Recheck **2026-11-30**; offen nur W5042 + S4047 | [#65](https://github.com/crunchip77/ioBroker.autodoc/issues/65) — **nicht** schließen |
+| **Checker-Bot** | 🟡 Recheck **2026-12-04**; bewusst **W5042** + **S4047**; **E1144**/**W0069** mit nächstem Release | [#65](https://github.com/crunchip77/ioBroker.autodoc/issues/65) — **nicht** schließen |
 | **`pull_request_target`** | ✅ Workflow `pull_request` | [#66](https://github.com/crunchip77/ioBroker.autodoc/issues/66) |
 | **Bot-PR Auto-Merge Dependabot** | ✅ gemerged | [PR #75](https://github.com/crunchip77/ioBroker.autodoc/pull/75) |
 | **Dependabot** mermaid-cli 11.17.1 | ✅ gemerged | [PR #83](https://github.com/crunchip77/ioBroker.autodoc/pull/83) |
-| **`main`-Merge** | ⬜ bereit (`e52cae1`, Fast-forward nach grüner CI) | nicht npm |
+| **`main`-Merge** | ✅ **`f6918e1`** (0.10.0) | weiter auf **`dev`** |
 | **Plattform** 1–8 | ✅ geprüfter Stand | [§ 3.1](#plattform-2026-11), [PLAN](PLAN.md#plattform-ki-mcp-2026-11) |
 | **React-Instanz** | 🟡 Tabs live; Cutover wartet auf Admin-`react` | [§ 3.2](#admin-react) |
 | **Instanz-UI nach Jobs** | ✅ 1–9 | [§ 3.5](#instanz-ui-jobs), [PLAN](PLAN.md#doku-modell-ui-2026-11-30) |
@@ -65,10 +65,11 @@ Stand **2026-11-30**, npm weiter **`0.9.48`**. Geprüfter Produktstand **`e52cae
 
 Offen:
 
-- [ ] **[#65](https://github.com/crunchip77/ioBroker.autodoc/issues/65)** Recheck **2026-11-30** (`main` `ac00036`). Vermeidbare Punkte erledigt. **Nicht** schließen. Bleibt:
+- [ ] **[#65](https://github.com/crunchip77/ioBroker.autodoc/issues/65)** Recheck **2026-12-04** (`main`/`npm` **0.10.0**, `f6918e1`). Bot: **W2002** / **W2004** / **W8005** erledigt. **Nicht** schließen. Bleibt:
   - **W5042** `puppeteer`: **bewusst** `optionalDependencies` ([CONTRIBUTING](CONTRIBUTING.md#optional-puppeteer-mermaid-cli)).
   - **S4047** = **stable** — wie [#74](#prozess).
-  - Nach **Produkt-Merge `dev`→`main`:** erneut `recheck` (Widget-i18n: englischer Lückenfüller → **W5606** möglich).
+  - **E1144** / **W0069** — mit nächstem **dev→main**-Release ([`package.json`](package.json), [`io-package.json`](io-package.json)).
+  - **W5606** / jsonConfig-**W5507**/**W5612** — bewusst / Kosmetik; kein Pflicht-Fix.
 - [x] **[#66](https://github.com/crunchip77/ioBroker.autodoc/issues/66)** `pull_request_target` — erledigt mit PR **#75**.
 
 Nach Fixes: im Issue **`@iobroker-bot recheck`** oder **`recreate`**. Issues **nicht** „leer schließen“, um die Liste sauber zu machen.
@@ -86,7 +87,7 @@ Feature-PRs: kurz, nur der Diff — [.cursor/rules/concise-pr-and-comments.mdc](
 Vollständige Reihenfolge: [CONTRIBUTING — Maintainer checklist](CONTRIBUTING.md#maintainer-checklist-release-order). Kurz: Tests → `main` → Tag/`deploy` (Provenance) → GitHub Release → `dev` sync. **`npm publish` allein ist unvollständig.**
 
 - [x] Trusted Publishing / **E2008** ab **0.9.48**
-- [x] Vermeidbare Checker-Errors auf `main` (Recheck 2026-11-30); **W5042** bleibt dokumentiert
+- [x] npm/GitHub-Parität **0.10.0** (Recheck 2026-12-04); **W5042** bleibt dokumentiert
 
 ---
 
@@ -227,7 +228,7 @@ Einzelne Checkbox-Historie liegt im **Git** und im **README-Changelog**. Hier nu
 | PDF 0.9.33, States nur Platzhalter ab 0.9.39, exportHashes | ✅ |
 | Dokumentations-Score Setup-only (Scan/Hinweise ohne Mittelwert), Admin-MD Diagnose | ✅ |
 | Phase B Doku-UX, Delta-UX, Automatisierung im Überblick | ✅ **0.9.48** |
-| npm + GitHub Releases + Provenance | ✅ **0.9.48** |
+| npm + GitHub Releases + Provenance | ✅ **0.10.0** |
 | Checker-Runde **#60** (E4052, E6034, CI Node 26) | ✅ geschlossen |
 | Plattform 2026-11 (Context-Pack, `sendTo`, React-Tabs, `system.ai`, Geräte, Objekt-Notiz) | ✅ |
-| Instanz-UI nach Jobs, Setup-Score, Scan-Sätze, `suggestHouseNotes` | ✅ geprüfter Stand **`e52cae1`** |
+| Instanz-UI nach Jobs, Setup-Score, Scan-Sätze, `suggestHouseNotes` | ✅ in **0.10.0** |
