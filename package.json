@@ -37,7 +37,7 @@
     "@iobroker/adapter-core": "^3.4.3",
     "@iobroker/ai-core": "^0.0.6",
     "@iobroker/type-detector": "^6.2.0",
-    "markdown-it": "^15.0.3",
+    "markdown-it": "^15.1.0",
     "qrcode": "^1.5.4"
   },
   "optionalDependencies": {
