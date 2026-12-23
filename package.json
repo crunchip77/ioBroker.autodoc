@@ -37,7 +37,7 @@
     "@iobroker/adapter-core": "^3.4.3",
     "@iobroker/ai-core": "^0.0.6",
     "@iobroker/type-detector": "^6.2.0",
-    "markdown-it": "^15.0.3",
+    "markdown-it": "^15.1.0",
     "qrcode": "^1.5.4"
   },
   "optionalDependencies": {
@@ -59,7 +59,7 @@
     "@types/node": "^22.20.5",
     "cytoscape": "^3.35.0",
     "d3-selection": "^3.0.1",
-    "devtools-protocol": "^0.0.1744848",
+    "devtools-protocol": "^0.0.1772697",
     "typescript": "~6.0.3"
   },
   "main": "main.js",
