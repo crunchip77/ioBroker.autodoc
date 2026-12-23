@@ -55,7 +55,7 @@
     "@iobroker/testing": "^6.3.6",
     "@iobroker/types": "^8.0.0",
     "@tsconfig/node22": "^22.0.8",
-    "@types/iobroker": "npm:@iobroker/types@^7.1.2",
+    "@types/iobroker": "npm:@iobroker/types@^8.0.0",
     "@types/node": "^22.20.8",
     "cytoscape": "^3.35.1",
     "d3-selection": "^3.0.1",

@@ -19,7 +19,7 @@
 		"@mui/material": "^9.2.0",
 		"@types/node": "^22.20.5",
 		"@types/react": "^19.2.17",
-		"@iobroker/types": "^7.2.5",
+		"@iobroker/types": "^8.0.0",
 		"@types/react-dom": "^19.2.3",
 		"@vitejs/plugin-react": "^6.0.4",
 		"react": "^19.2.8",
