@@ -312,6 +312,6 @@ Minor after **0.9.48**: job-based Admin tabs, optional guest HTML, System-KI onl
 
 MIT License
 
-Copyright (c) 2026 crunchip77 <crunchip77@gmail.com>
+Copyright (c) 2026-2027 crunchip77 <crunchip77@gmail.com>
 
 The complete license text is in the [LICENSE](./LICENSE) file.
